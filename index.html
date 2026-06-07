@@ -403,31 +403,129 @@
             <label id="menu-overlay" for="menu-toggle" class="fixed inset-0 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 z-40 xl:hidden"></label>
 
             <!-- Mobile Menu -->
-            <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-[85vw] bg-white border-l border-gray-200 p-6 shadow-2xl transition-transform duration-300 ease-in-out z-40 xl:hidden flex flex-col justify-between overflow-y-auto">
-                <nav class="flex flex-col gap-3 pt-16 text-xs font-bold uppercase tracking-wider text-gray-700">
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('home');" class="text-[#FACC15]">HOME</a>
-                    <hr class="border-gray-200 my-1">
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">BRANDING & DESIGN <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('logo-design');">Logo Design</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('brand-identity');">Brand Identity</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('stationery');">Stationery & Merchandising</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media-design');">Social Media Design</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('packaging-design');">Packaging Design</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">DIGITAL MARKETING <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('seo');">SEO</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ppc');">PPC</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media');">Social Media</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('email-marketing');">Email Marketing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('analytics');">Analytics & Reporting</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">MEDIA PRODUCTION <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('animation');">Animation</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('motion-graphics');">Motion Graphics</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('commercials');">Commercials</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">E-BOOK <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('writing');">Writing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ghostwriting');">Ghostwriting</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('editing');">Editing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('formatting');">Formatting</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('cover-design');">Cover Design</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">WEBSITE DEVELOPMENT <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('business-websites');">Business Websites</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ecommerce');">eCommerce</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('custom-development');">Custom Development</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('landing-pages');">Landing Pages</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('website-redesign');">Website Redesign</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('maintenance');">Maintenance</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">MOBILE APP <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('mobile-app');">Mobile App</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-maintenance');">App Maintenance</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-deployment');">App Deployment</a></div></details>
-                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">CRM SOLUTIONS <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-development');">CRM Development</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-implementation');">CRM Implementation</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('lead-management');">Lead Management</a></div></details>
-                    <hr class="border-gray-200 my-2">
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('contact');" class="text-[#FACC15] hover:text-gray-800">CONTACT US</a>
-                    <hr class="border-gray-200 my-1">
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('terms');" class="hover:text-[#FACC15]">TERMS & CONDITIONS</a>
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('privacy');" class="hover:text-[#FACC15]">PRIVACY POLICY</a>
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('executive-summary');" class="hover:text-[#FACC15]">EXECUTIVE SUMMARY</a>
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('company-profile');" class="hover:text-[#FACC15]">COMPANY PROFILE</a>
-                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('pricing');" class="hover:text-[#FACC15]">PRICING</a>
-                </nav>
-                <div class="pt-8 border-t border-gray-200 text-center">
-                    <img src="logo.png" alt="BizBlooms" class="h-10 w-auto mx-auto opacity-70" onerror="this.style.display='none'">
-                    <p class="text-[9px] text-gray-500 mt-3">BIZBLOOMS</p>
-                </div>
+            <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-full bg-[#050505]/95 backdrop-blur-md p-6 sm:p-10 shadow-2xl transition-transform duration-300 ease-in-out z-40 xl:hidden flex flex-col justify-between overflow-y-auto">
+    
+    <div class="flex justify-end mb-4">
+        <label for="menu-toggle" class="cursor-pointer p-2 text-zinc-400 hover:text-[#FACC15] transition-colors">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </label>
+    </div>
+
+    <nav class="flex flex-col gap-4 text-sm font-bold uppercase tracking-widest text-zinc-300 pb-12">
+        <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('home');" class="text-[#FACC15] text-lg mb-2">HOME</a>
+        <hr class="border-zinc-800 my-1">
+        
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                BRANDING & DESIGN 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('logo-design');" class="block hover:text-white transition-colors">Logo Design</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('brand-identity');" class="block hover:text-white transition-colors">Brand Identity</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('stationery');" class="block hover:text-white transition-colors">Stationery & Merchandising</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media-design');" class="block hover:text-white transition-colors">Social Media Design</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('packaging-design');" class="block hover:text-white transition-colors">Packaging Design</a>
             </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                DIGITAL MARKETING 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('seo');" class="block hover:text-white transition-colors">SEO</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ppc');" class="block hover:text-white transition-colors">PPC</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media');" class="block hover:text-white transition-colors">Social Media</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('email-marketing');" class="block hover:text-white transition-colors">Email Marketing</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('analytics');" class="block hover:text-white transition-colors">Analytics & Reporting</a>
+            </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                MEDIA PRODUCTION 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('animation');" class="block hover:text-white transition-colors">Animation</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('motion-graphics');" class="block hover:text-white transition-colors">Motion Graphics</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('commercials');" class="block hover:text-white transition-colors">Commercials</a>
+            </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                E-BOOK 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('writing');" class="block hover:text-white transition-colors">Writing</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ghostwriting');" class="block hover:text-white transition-colors">Ghostwriting</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('editing');" class="block hover:text-white transition-colors">Editing</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('formatting');" class="block hover:text-white transition-colors">Formatting</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('cover-design');" class="block hover:text-white transition-colors">Cover Design</a>
+            </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                WEBSITE DEVELOPMENT 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('business-websites');" class="block hover:text-white transition-colors">Business Websites</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ecommerce');" class="block hover:text-white transition-colors">eCommerce</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('custom-development');" class="block hover:text-white transition-colors">Custom Development</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('landing-pages');" class="block hover:text-white transition-colors">Landing Pages</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('website-redesign');" class="block hover:text-white transition-colors">Website Redesign</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('maintenance');" class="block hover:text-white transition-colors">Maintenance</a>
+            </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                MOBILE APP 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('mobile-app');" class="block hover:text-white transition-colors">Mobile App</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-maintenance');" class="block hover:text-white transition-colors">App Maintenance</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-deployment');" class="block hover:text-white transition-colors">App Deployment</a>
+            </div>
+        </details>
+
+        <details class="group">
+            <summary class="cursor-pointer py-3 hover:text-[#FACC15] transition-colors flex justify-between items-center text-base">
+                CRM SOLUTIONS 
+                <span class="text-[#FACC15] text-lg transform group-open:rotate-90 transition-transform duration-200">▶</span>
+            </summary>
+            <div class="pl-4 mt-2 mb-2 space-y-4 text-[11px] font-semibold tracking-wider text-zinc-400 border-l border-zinc-800 ml-2">
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-development');" class="block hover:text-white transition-colors">CRM Development</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-implementation');" class="block hover:text-white transition-colors">CRM Implementation</a>
+                <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('lead-management');" class="block hover:text-white transition-colors">Lead Management</a>
+            </div>
+        </details>
+
+        <hr class="border-zinc-800 my-4">
+        
+        <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('contact');" class="text-[#FACC15] hover:text-white transition-colors text-base">CONTACT US</a>
+        
+        <div class="flex flex-col gap-3 mt-4 text-[10px] text-zinc-500">
+            <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('terms');" class="hover:text-white transition-colors">TERMS & CONDITIONS</a>
+            <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('privacy');" class="hover:text-white transition-colors">PRIVACY POLICY</a>
+            <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('executive-summary');" class="hover:text-white transition-colors">EXECUTIVE SUMMARY</a>
+            <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('company-profile');" class="hover:text-white transition-colors">COMPANY PROFILE</a>
+            <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('pricing');" class="hover:text-white transition-colors">PRICING</a>
+        </div>
+    </nav>
+    
+    <div class="pt-6 border-t border-zinc-800 text-center pb-8">
+        <img src="logo.png" alt="BizBlooms" class="h-10 w-auto mx-auto opacity-80" onerror="this.style.display='none'">
+        <p class="text-[10px] text-zinc-600 mt-4 tracking-widest">POWERING DIGITAL GROWTH</p>
+    </div>
+</div>
         </div>
     </header>
 
@@ -1430,37 +1528,36 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
     };
 </script>
 <script>
-        // Mobile Menu Toggle & Interactions
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const iconPath = btn.querySelector('path');
-        const mobileLinks = menu.querySelectorAll('a, button'); // Grabs all links and the CTA button inside the menu
+    // --- Mobile Menu Logic ---
+    const openBtn = document.getElementById('mobile-menu-btn'); // The hamburger button in your main header
+    const closeBtn = document.getElementById('close-menu-btn'); // The new X button inside the overlay
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link'); // Grabs all links inside the menu
 
-        // Function to handle opening and closing
-        function toggleMenu() {
-            menu.classList.toggle('hidden');
-            
-            // Swap the icon between Hamburger and 'X'
-            if (menu.classList.contains('hidden')) {
-                // Hamburger Icon
-                iconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
-            } else {
-                // 'X' Close Icon
-                iconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
-            }
-        }
+    // Function to Open the Menu
+    function openMobileMenu() {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        // Stop the underlying page from scrolling while the menu is open
+        document.body.style.overflow = 'hidden'; 
+    }
 
-        // 1. Toggle menu when clicking the main button
-        btn.addEventListener('click', toggleMenu);
+    // Function to Close the Menu
+    function closeMobileMenu() {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        // Restore scrolling to the page
+        document.body.style.overflow = ''; 
+    }
 
-        // 2. Automatically close the menu when any link inside it is clicked
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                if (!menu.classList.contains('hidden')) {
-                    toggleMenu(); // Closes the menu and resets the icon
-                }
-            });
-        });
+    // Event Listeners
+    if (openBtn) openBtn.addEventListener('click', openMobileMenu);
+    if (closeBtn) closeBtn.addEventListener('click', closeMobileMenu);
+
+    // Ensure the menu closes when ANY link inside it is clicked
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', closeMobileMenu);
+    });
 </script>
 </body>
 </html>

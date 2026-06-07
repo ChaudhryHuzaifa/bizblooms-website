@@ -1429,5 +1429,38 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
         setTimeout(initAllSlideshows, 100);
     };
 </script>
+<script>
+        // Mobile Menu Toggle & Interactions
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+        const iconPath = btn.querySelector('path');
+        const mobileLinks = menu.querySelectorAll('a, button'); // Grabs all links and the CTA button inside the menu
+
+        // Function to handle opening and closing
+        function toggleMenu() {
+            menu.classList.toggle('hidden');
+            
+            // Swap the icon between Hamburger and 'X'
+            if (menu.classList.contains('hidden')) {
+                // Hamburger Icon
+                iconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+            } else {
+                // 'X' Close Icon
+                iconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12');
+            }
+        }
+
+        // 1. Toggle menu when clicking the main button
+        btn.addEventListener('click', toggleMenu);
+
+        // 2. Automatically close the menu when any link inside it is clicked
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!menu.classList.contains('hidden')) {
+                    toggleMenu(); // Closes the menu and resets the icon
+                }
+            });
+        });
+</script>
 </body>
 </html>

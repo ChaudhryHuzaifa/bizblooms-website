@@ -22,7 +22,13 @@
         .custom-scrollbar::-webkit-scrollbar-track { background: #1a1a1a; }
         .custom-scrollbar::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 2px; }
         
-        #menu-toggle:checked ~ #mobile-menu { transform: translateX(100%); }
+        #mobile-menu {
+    transform: translateX(100%);
+}
+
+#menu-toggle:checked ~ #mobile-menu {
+    transform: translateX(0);
+}
         #menu-toggle:checked ~ #menu-overlay { opacity: 1; pointer-events: auto; }
 
         .corporate-card {

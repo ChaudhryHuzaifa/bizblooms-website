@@ -1,0 +1,701 @@
+/* --- Global Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    overflow-x: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* --- Colors --- */
+:root {
+    --primary-black: #1a1a1a;
+    --darker-black: #0d0d0d;
+    --white: #ffffff;
+    --off-white: #f7f7f7;
+    --light-grey: #e0e0e0;
+    --mid-grey: #a0a0a0;
+    --primary-yellow: #ffc107;
+    --dark-yellow: #ff9800;
+}
+
+/* --- Buttons --- */
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.btn-primary {
+    background-color: var(--primary-yellow);
+    color: var(--primary-black);
+}
+
+.btn-primary:hover {
+    background-color: var(--dark-yellow);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    border: 1px solid var(--mid-grey);
+    color: var(--mid-grey);
+}
+
+.btn-secondary:hover {
+    color: var(--white);
+    border-color: var(--white);
+}
+
+.hero-buttons .btn-secondary i {
+    margin-right: 5px;
+}
+
+/* --- Common Section Styles --- */
+section {
+    padding: 60px 0;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.section-title span {
+    color: var(--primary-yellow);
+}
+
+.section-subtitle {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 40px;
+    color: #666;
+}
+
+/* --- Header --- */
+header {
+    background-color: var(--primary-black);
+    color: var(--white);
+    padding: 20px 0;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--white);
+}
+
+.logo span {
+    display: block;
+    font-size: 0.6rem;
+    color: #a0a0a0;
+    margin-top: 2px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--white);
+    font-size: 0.7rem;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary-yellow);
+}
+
+.header-customer-service i {
+    font-size: 1.2rem;
+    color: var(--primary-yellow);
+}
+
+/* --- Hero Section --- */
+.hero {
+    background-color: var(--primary-black);
+    color: var(--white);
+    padding: 140px 0 60px; /* Adjust top padding for fixed header */
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    flex: 1;
+    padding-right: 40px;
+}
+
+.welcome {
+    color: var(--primary-yellow);
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.hero-content h1 span {
+    color: var(--primary-yellow);
+}
+
+.hero-content .description {
+    color: var(--mid-grey);
+    margin-bottom: 30px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.trusted {
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.hero-visuals {
+    flex: 1;
+    position: relative;
+}
+
+/* Add a placeholder image path for the visual representation in images/desktop.png */
+.hero-image {
+    max-width: 100%;
+}
+
+/* --- Introduction Section --- */
+.introduction {
+    background-color: var(--white);
+}
+
+.intro-features {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    text-align: center;
+}
+
+.feature-item {
+    background-color: var(--white);
+    border: 1px solid var(--light-grey);
+    padding: 20px 10px;
+    border-radius: 10px;
+    transition: box-shadow 0.3s;
+}
+
+.feature-item:hover {
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+}
+
+.feature-item i {
+    font-size: 1.5rem;
+    color: var(--dark-yellow);
+    margin-bottom: 15px;
+}
+
+.feature-item h4 {
+    font-size: 0.8rem;
+    color: var(--primary-black);
+}
+
+/* --- What We Do Section --- */
+.what-we-do {
+    background-color: var(--off-white);
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.service-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid var(--light-grey);
+    transition: transform 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+}
+
+.service-card .icon {
+    font-size: 2.5rem;
+    color: var(--dark-yellow);
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.1rem;
+    color: var(--primary-black);
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+/* Adjust span/grid columns for the last two cards to center them */
+.service-card:nth-last-child(-n+3) {
+    grid-column: span 1.333; /* rough centering technique, requires careful gap/margin tweaking or separate grid container for last row */
+}
+
+/* Better way to center the last 3 items in a dynamic grid might involve flexbox or other tools not covered here for simplicity */
+
+/* --- How We Help Section --- */
+.how-we-help {
+    background-color: #fceec7; /* Yellowish background */
+}
+
+.how-we-help-container {
+    display: flex;
+    align-items: center;
+}
+
+.video-placeholder {
+    flex: 1.2;
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    margin-right: 40px;
+    position: relative;
+    border: 3px solid var(--primary-yellow);
+}
+
+/* Place for video thumbnail: image/placeholder_video.png */
+.video-thumbnail {
+    width: 100%;
+}
+
+.video-placeholder::after {
+    content: '\f144'; /* Font Awesome video play icon */
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 3rem;
+    color: var(--white);
+}
+
+.help-content {
+    flex: 1;
+}
+
+.help-content h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.help-content p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.benefits-list {
+    list-style: none;
+}
+
+.benefits-list li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+}
+
+.benefits-list li i {
+    color: var(--dark-yellow);
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+/* --- Stats Section --- */
+.stats {
+    background-color: var(--primary-black);
+    color: var(--white);
+}
+
+.stats .section-title {
+    color: var(--white);
+}
+
+.stats .section-title span {
+    color: var(--primary-yellow);
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    text-align: center;
+}
+
+.stat-item i {
+    font-size: 1.8rem;
+    color: var(--primary-yellow);
+    margin-bottom: 15px;
+}
+
+.stat-item h3 {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--white);
+    margin-bottom: 5px;
+}
+
+.stat-item p {
+    font-size: 0.8rem;
+    color: var(--mid-grey);
+}
+
+/* --- Satisfied Clients Section --- */
+.clients {
+    background-color: var(--white);
+}
+
+.clients-slider {
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.slider-btn {
+    background: transparent;
+    border: 1px solid var(--light-grey);
+    color: #666;
+    font-size: 1rem;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    position: absolute;
+    z-index: 10;
+}
+
+.slider-btn:hover {
+    background-color: var(--off-white);
+}
+
+.prev {
+    left: 0;
+}
+
+.next {
+    right: 0;
+}
+
+.client-logos {
+    display: flex;
+    gap: 30px;
+    overflow-x: auto;
+    width: calc(100% - 80px);
+    margin: 0 auto;
+    justify-content: space-around;
+}
+
+/* Hide scrollbar for client-logos */
+.client-logos::-webkit-scrollbar {
+    display: none;
+}
+
+.client-logo {
+    min-width: 100px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ddd;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    /* Place actual logos images here in production e.g. background-image: url('images/logo1.png'); */
+}
+
+/* --- Digital Presence Section --- */
+.digital-presence {
+    background-color: var(--off-white);
+}
+
+.dp-container {
+    display: flex;
+    align-items: center;
+}
+
+.dp-content {
+    flex: 1.2;
+    padding-right: 40px;
+}
+
+.dp-content h2 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.dp-content h2 span {
+    color: var(--primary-yellow);
+}
+
+.dp-content p {
+    color: #666;
+    margin-bottom: 30px;
+}
+
+.dp-benefits {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 40px;
+}
+
+.dp-benefits li {
+    display: flex;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+.dp-benefits li i {
+    color: var(--dark-yellow);
+    font-size: 1.2rem;
+    margin-right: 15px;
+}
+
+.btn-grow {
+    padding: 12px 30px;
+    border-radius: 25px;
+}
+
+.dp-visuals {
+    flex: 1;
+}
+
+/* Path placeholder for image in visuals: image/placeholder_hand.png */
+.dp-image {
+    max-width: 100%;
+}
+
+/* --- Footer Section --- */
+footer {
+    background-color: var(--darker-black);
+    color: var(--white);
+    padding: 60px 0 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.footer-left {
+    flex: 1;
+}
+
+.footer-socials {
+    margin-top: 30px;
+    display: flex;
+    gap: 15px;
+}
+
+.footer-socials a {
+    color: var(--mid-grey);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: color 0.3s;
+}
+
+.footer-socials a:hover {
+    color: var(--white);
+}
+
+.footer-contact {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+}
+
+.contact-item .icon {
+    font-size: 1.5rem;
+    color: var(--primary-yellow);
+    margin-right: 15px;
+}
+
+.contact-item .text p {
+    font-size: 0.7rem;
+    color: var(--mid-grey);
+}
+
+.contact-item .text p.detail {
+    font-size: 0.8rem;
+    color: var(--white);
+    font-weight: bold;
+}
+
+.contact-btn {
+    padding: 8px 15px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+}
+
+.bottom-bar {
+    border-top: 1px solid #333;
+    padding: 20px 0;
+}
+
+.bottom-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+.footer-links li a {
+    text-decoration: none;
+    color: var(--mid-grey);
+    font-size: 0.7rem;
+    transition: color 0.3s;
+}
+
+.footer-links li a:hover {
+    color: var(--white);
+}
+
+.copyright {
+    font-size: 0.7rem;
+    color: var(--mid-grey);
+}
+
+/* --- Responsiveness (Basic) --- */
+@media (max-width: 1024px) {
+    nav ul {
+        gap: 10px;
+    }
+    nav ul li a {
+        font-size: 0.6rem;
+    }
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .service-card:nth-last-child(-n+3) {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 10px 0;
+    }
+    .header-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .hero-container, .how-we-help-container, .dp-container, .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero {
+        padding-top: 180px; /* Adjust top padding for higher dynamic header */
+    }
+    .hero-content {
+        padding-right: 0;
+        margin-bottom: 40px;
+    }
+    .hero-buttons {
+        justify-content: center;
+    }
+    .intro-features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .video-placeholder, .dp-content {
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+    .stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .dp-benefits {
+        grid-template-columns: 1fr;
+    }
+    .footer-contact {
+        flex-direction: column;
+        gap: 20px;
+    }
+    .bottom-container {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .footer-links {
+        justify-content: center;
+    }
+}

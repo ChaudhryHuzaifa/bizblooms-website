@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BizBlooms | Powering Your Digital Growth</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #1a1a1a; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 2px; }
+        
+        #menu-toggle:checked ~ #mobile-menu { transform: translateX(100%); }
+        #menu-toggle:checked ~ #menu-overlay { opacity: 1; pointer-events: auto; }
+
+        .corporate-card {
+            transition: all 0.3s ease;
+        }
+        .corporate-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Services Dropdown Styles - White background */
+        .services-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: #ffffff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0.75rem 0;
+            min-width: 220px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.2s ease;
+            z-index: 100;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .services-dropdown a {
+            display: block;
+            padding: 0.5rem 1.25rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #1f2937;
+            transition: all 0.15s ease;
+        }
+
+        .services-dropdown a:hover {
+            background: #000000;
+            color: #FACC15;
+        }
+
+        .services-trigger:hover .services-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Navigation bar hover effect - Black background with yellow text */
+        .services-trigger:hover button {
+            background-color: #000000 !important;
+            color: #FACC15 !important;
+            padding: 0.5rem 0.75rem !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        .white-header nav a:not(.text-[#FACC15]):hover {
+            background-color: #000000 !important;
+            color: #FACC15 !important;
+            padding: 0.5rem 0.75rem !important;
+            border-radius: 8px !important;
+            transition: all 0.2s ease !important;
+        }
+
+        /* Remove hover effect from logo - IMPORTANT */
+        .white-header a:first-child:hover,
+        header a:first-child:hover,
+        a[onclick*="showPage('home')"]:hover {
+            background-color: transparent !important;
+            padding: 0 !important;
+            color: inherit !important;
+            transform: none !important;
+        }
+        
+        .white-header a:first-child img {
+            pointer-events: none;
+        }
+
+        .social-icon {
+            transition: all 0.2s ease;
+        }
+        .social-icon:hover {
+            transform: translateY(-2px);
+            opacity: 0.8;
+        }
+        
+        /* Page routing */
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        
+        /* Client Logo Slideshow */
+        .client-logo-slide {
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        /* Hero hover effect for service pages */
+        .service-hero {
+            transition: all 0.5s ease;
+        }
+        .service-hero:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
+        }
+
+        /* White header styles */
+        .white-header {
+            background: #ffffff !important;
+            backdrop-filter: none !important;
+            border-bottom: 1px solid #e5e7eb !important;
+        }
+        .white-header a, .white-header button {
+            color: #1f2937 !important;
+        }
+        .white-header a:hover, .white-header button:hover {
+            background-color: #000000 !important;
+            color: #FACC15 !important;
+        }
+
+        /* Larger logo */
+        .logo-large {
+            height: 3.5rem !important;
+            width: auto !important;
+        }
+        @media (min-width: 1024px) {
+            .logo-large {
+                height: 4.5rem !important;
+            }
+        }
+
+        /* Footer styles */
+        .footer-text-large {
+            font-size: 0.8rem !important;
+            line-height: 1.5 !important;
+        }
+        .footer-links-large {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+        .footer-links-large a {
+            font-size: 0.7rem !important;
+            font-weight: 600 !important;
+        }
+        .copyright-large {
+            font-size: 0.7rem !important;
+            font-weight: 500 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.05em !important;
+        }
+
+        /* Introduction cards - black background, yellow text, hover effect */
+        .intro-card {
+            background-color: #1a1a1a !important;
+            border: 1px solid #2a2a2a !important;
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .intro-card h4 {
+            color: #FACC15 !important;
+        }
+        .intro-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
+            border-color: #FACC15 !important;
+        }
+
+        /* Content page styles */
+        .content-page {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 32px;
+        }
+        .content-page h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            color: #111827;
+        }
+        .content-page h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            color: #1f2937;
+        }
+        .content-page h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            color: #374151;
+        }
+        .content-page p {
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .content-page ul, .content-page ol {
+            margin: 1rem 0;
+            padding-left: 1.5rem;
+            color: #4b5563;
+        }
+        .content-page li {
+            margin-bottom: 0.5rem;
+        }
+        .content-page table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        .content-page th, .content-page td {
+            border: 1px solid #e5e7eb;
+            padding: 12px;
+            text-align: left;
+        }
+        .content-page th {
+            background-color: #f9fafb;
+            font-weight: 600;
+        }
+        .price-list-table {
+            font-size: 0.875rem;
+        }
+        .price-list-table td:last-child {
+            font-weight: 600;
+            color: #FACC15;
+        }
+
+        /* NEW: Modern Corporate Service Page Styles */
+        .service-gradient-bg {
+            background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-gradient-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: radial-gradient(circle at 100% 0%, rgba(250, 204, 21, 0.08), transparent);
+            pointer-events: none;
+        }
+        .corporate-service-card {
+            background: #FFFFFF;
+            border-radius: 28px;
+            transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid #F1F1F1;
+        }
+        .corporate-service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 40px -20px rgba(0, 0, 0, 0.12);
+            border-color: #FACC15;
+        }
+        .feature-badge {
+            background: rgba(250, 204, 21, 0.12);
+            backdrop-filter: blur(4px);
+            border-radius: 100px;
+            padding: 0.25rem 0.75rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            color: #FACC15;
+        }
+        .stat-card-modern {
+            background: #F8F9FC;
+            border-radius: 20px;
+            transition: all 0.25s ease;
+        }
+        .stat-card-modern:hover {
+            background: #FFFFFF;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.1);
+            border-color: #FACC15;
+        }
+        .process-step-modern {
+            position: relative;
+            background: #FFFFFF;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        .process-step-modern:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -12px rgba(0, 0, 0, 0.08);
+        }
+        .accent-line {
+            width: 50px;
+            height: 3px;
+            background: #FACC15;
+            border-radius: 3px;
+            margin: 1rem 0;
+        }
+        .service-icon-wrapper {
+            background: linear-gradient(135deg, #FACC15 0%, #EAB308 100%);
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000000;
+        }
+        .pricing-chip {
+            background: #FACC15;
+            color: #000000;
+            border-radius: 100px;
+            padding: 0.5rem 1.25rem;
+            font-weight: 700;
+            font-size: 0.85rem;
+            display: inline-block;
+        }
+    </style>
+</head>
+<body class="bg-[#1a1a1a] text-zinc-800 antialiased overflow-x-hidden selection:bg-[#FACC15] selection:text-black">
+
+    <!-- HEADER WITH WHITE BACKGROUND -->
+    <header class="sticky top-0 z-50 white-header shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-auto py-3 lg:h-24 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-3">
+            
+            <a href="#" onclick="showPage('home'); return false;" class="flex items-center select-none group">
+                <img src="logo.png" alt="BizBlooms Logo" 
+                     class="logo-large object-contain"
+                     onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-2xl font-extrabold tracking-tight text-gray-900 leading-none\'>BIZBL<span class=\'text-[#FACC15]\'>O</span>OMS</div>'">
+            </a>
+
+            <!-- Main Desktop Navigation - Simplified -->
+            <nav class="hidden xl:flex items-center gap-4 text-[10px] font-bold uppercase tracking-wider text-gray-700">
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">BRANDING & DESIGN <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('logo-design'); return false;">Logo Design</a><a href="#" onclick="showPage('brand-identity'); return false;">Brand Identity</a><a href="#" onclick="showPage('stationery'); return false;">Stationery & Merchandising</a><a href="#" onclick="showPage('social-media-design'); return false;">Social Media Design</a><a href="#" onclick="showPage('packaging-design'); return false;">Packaging Design</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">DIGITAL MARKETING <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('seo'); return false;">SEO</a><a href="#" onclick="showPage('ppc'); return false;">PPC</a><a href="#" onclick="showPage('social-media'); return false;">Social Media</a><a href="#" onclick="showPage('email-marketing'); return false;">Email Marketing</a><a href="#" onclick="showPage('analytics'); return false;">Analytics & Reporting</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">MEDIA PRODUCTION <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('animation'); return false;">Animation</a><a href="#" onclick="showPage('motion-graphics'); return false;">Motion Graphics</a><a href="#" onclick="showPage('commercials'); return false;">Commercials</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">E-BOOK <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('writing'); return false;">Writing</a><a href="#" onclick="showPage('ghostwriting'); return false;">Ghostwriting</a><a href="#" onclick="showPage('editing'); return false;">Editing</a><a href="#" onclick="showPage('formatting'); return false;">Formatting</a><a href="#" onclick="showPage('cover-design'); return false;">Cover Design</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">WEBSITE DEVELOPMENT <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('business-websites'); return false;">Business Websites</a><a href="#" onclick="showPage('ecommerce'); return false;">eCommerce</a><a href="#" onclick="showPage('custom-development'); return false;">Custom Development</a><a href="#" onclick="showPage('landing-pages'); return false;">Landing Pages</a><a href="#" onclick="showPage('website-redesign'); return false;">Website Redesign</a><a href="#" onclick="showPage('maintenance'); return false;">Maintenance</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">MOBILE APP <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('mobile-app'); return false;">Mobile App</a><a href="#" onclick="showPage('app-maintenance'); return false;">App Maintenance</a><a href="#" onclick="showPage('app-deployment'); return false;">App Deployment</a></div>
+                </div>
+                <div class="relative services-trigger">
+                    <button class="hover:text-[#FACC15] transition-colors flex items-center gap-1 cursor-pointer whitespace-nowrap">CRM SOLUTIONS <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg></button>
+                    <div class="services-dropdown"><a href="#" onclick="showPage('crm-development'); return false;">CRM Development</a><a href="#" onclick="showPage('crm-implementation'); return false;">CRM Implementation</a><a href="#" onclick="showPage('lead-management'); return false;">Lead Management</a></div>
+                </div>
+                <a href="#" onclick="showPage('contact'); return false;" class="text-[#FACC15] hover:underline whitespace-nowrap">CONTACT US</a>
+            </nav>
+
+            <div class="hidden xl:flex items-center">
+                <a href="https://wa.me/971567346526" target="_blank" class="text-[#FACC15] hover:text-yellow-500 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </a>
+            </div>
+
+            <input type="checkbox" id="menu-toggle" class="hidden" />
+            <label for="menu-toggle" class="flex xl:hidden flex-col gap-1.5 cursor-pointer z-50 p-2">
+                <span class="w-6 h-0.5 bg-gray-800 transition-all"></span>
+                <span class="w-6 h-0.5 bg-[#FACC15] transition-all"></span>
+                <span class="w-6 h-0.5 bg-gray-800 transition-all"></span>
+            </label>
+            <label id="menu-overlay" for="menu-toggle" class="fixed inset-0 bg-black/80 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300 z-40 xl:hidden"></label>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="fixed top-0 right-0 h-screen w-[85vw] bg-white border-l border-gray-200 p-6 shadow-2xl transition-transform duration-300 ease-in-out z-40 xl:hidden flex flex-col justify-between overflow-y-auto">
+                <nav class="flex flex-col gap-3 pt-16 text-xs font-bold uppercase tracking-wider text-gray-700">
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('home');" class="text-[#FACC15]">HOME</a>
+                    <hr class="border-gray-200 my-1">
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">BRANDING & DESIGN <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('logo-design');">Logo Design</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('brand-identity');">Brand Identity</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('stationery');">Stationery & Merchandising</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media-design');">Social Media Design</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('packaging-design');">Packaging Design</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">DIGITAL MARKETING <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('seo');">SEO</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ppc');">PPC</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('social-media');">Social Media</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('email-marketing');">Email Marketing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('analytics');">Analytics & Reporting</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">MEDIA PRODUCTION <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('animation');">Animation</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('motion-graphics');">Motion Graphics</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('commercials');">Commercials</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">E-BOOK <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('writing');">Writing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ghostwriting');">Ghostwriting</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('editing');">Editing</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('formatting');">Formatting</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('cover-design');">Cover Design</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">WEBSITE DEVELOPMENT <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('business-websites');">Business Websites</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('ecommerce');">eCommerce</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('custom-development');">Custom Development</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('landing-pages');">Landing Pages</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('website-redesign');">Website Redesign</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('maintenance');">Maintenance</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">MOBILE APP <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('mobile-app');">Mobile App</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-maintenance');">App Maintenance</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('app-deployment');">App Deployment</a></div></details>
+                    <details class="group"><summary class="cursor-pointer py-2 hover:text-[#FACC15]">CRM SOLUTIONS <span class="text-[#FACC15] float-right">▶</span></summary><div class="pl-4 mt-2 space-y-2 text-[10px] font-medium"><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-development');">CRM Development</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('crm-implementation');">CRM Implementation</a><a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('lead-management');">Lead Management</a></div></details>
+                    <hr class="border-gray-200 my-2">
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('contact');" class="text-[#FACC15] hover:text-gray-800">CONTACT US</a>
+                    <hr class="border-gray-200 my-1">
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('terms');" class="hover:text-[#FACC15]">TERMS & CONDITIONS</a>
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('privacy');" class="hover:text-[#FACC15]">PRIVACY POLICY</a>
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('executive-summary');" class="hover:text-[#FACC15]">EXECUTIVE SUMMARY</a>
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('company-profile');" class="hover:text-[#FACC15]">COMPANY PROFILE</a>
+                    <a href="#" onclick="document.getElementById('menu-toggle').checked = false; showPage('pricing');" class="hover:text-[#FACC15]">PRICING</a>
+                </nav>
+                <div class="pt-8 border-t border-gray-200 text-center">
+                    <img src="logo.png" alt="BizBlooms" class="h-10 w-auto mx-auto opacity-70" onerror="this.style.display='none'">
+                    <p class="text-[9px] text-gray-500 mt-3">BIZBLOOMS</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PAGE: HOME -->
+    <div id="page-home" class="page active">
+        <!-- HERO SECTION -->
+        <section class="relative w-full bg-[#1a1a1a] min-h-[85vh] lg:min-h-[calc(100vh-96px)] flex items-center overflow-hidden">
+            <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
+                <img src="hero-background.jpg" alt="BizBlooms Dashboard" class="w-full h-full object-cover object-right opacity-30 sm:opacity-50 lg:opacity-100 transition-opacity duration-500" onerror="this.onerror=null; this.parentElement.innerHTML=''">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/90 sm:via-[#1a1a1a]/70 lg:via-[#1a1a1a]/40 to-transparent z-10 pointer-events-none"></div>
+            <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 w-full">
+                <div class="w-full lg:w-1/2 space-y-6 text-left" data-aos="fade-right" data-aos-delay="100">
+                    <p class="text-[#FACC15] text-xs font-bold uppercase tracking-[0.2em]">WELCOME TO BIZBLOOMS</p>
+                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white uppercase">POWERING YOUR<br><span class="text-[#FACC15]">DIGITAL</span></h1>
+                    <div class="space-y-1"><p class="text-xl sm:text-2xl md:text-3xl font-bold text-white/90 tracking-tight">SOLUTIONS FOR</p><p class="text-2xl sm:text-3xl md:text-4xl font-black text-[#FACC15] tracking-tight">DIGITAL GROWTH</p><p class="text-sm text-zinc-400 font-medium tracking-wide flex items-center gap-2"><span class="w-2 h-2 bg-[#FACC15] rounded-full"></span> MODERN BUSINESS</p></div>
+                    <p class="text-zinc-300 text-sm sm:text-base max-w-lg leading-relaxed">We are a full-service digital solutions company helping businesses build their brand, reach more customers, and grow online.</p>
+                    <div class="flex flex-wrap items-center gap-4 pt-4"><button onclick="setTimeout(() => document.getElementById('what-we-do').scrollIntoView({behavior:'smooth'}), 100)" class="bg-[#FACC15] text-black font-bold uppercase tracking-wider text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-yellow-400 transition-all flex items-center gap-2 group cursor-pointer shadow-lg shadow-yellow-500/20">Get a Free Consultation <span class="group-hover:translate-x-1 transition-transform">→</span></button></div>
+                    <p class="text-zinc-500 text-xs font-medium pt-4 flex items-center gap-2"><span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>Trusted by businesses worldwide</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRODUCTION SECTION -->
+        <section id="introduction" class="bg-white text-zinc-900 py-20 border-b border-zinc-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+                <h2 class="text-3xl font-extrabold tracking-tight text-zinc-900 uppercase mb-4">INTRODUCTION TO <span class="text-amber-500">BIZBLOOMS</span></h2>
+                <p class="text-zinc-600 text-base md:text-lg max-w-3xl mx-auto leading-relaxed font-normal">BIZBLOOMS helps businesses establish, grow, and modernize their digital presence through creative and technology-driven solutions. With over ten years of industry experience, we provide comprehensive services including brand identity development, digital marketing strategies, website development, media production, mobile applications, hosting & technical support, CRM solutions, and more. Empowering businesses to build a strong and sustainable digital footprint.</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 mt-12">
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">Creative Strategy</h4></div>
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">Result Driven</h4></div>
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">Customer Focused</h4></div>
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">End-to-End Solutions</h4></div>
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">On-Time Delivery</h4></div>
+                    <div class="p-6 intro-card rounded-xl text-center"><h4 class="text-xs font-extrabold uppercase">Affordable Pricing</h4></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- WHAT WE DO -->
+        <section id="what-we-do" class="bg-[#f9fafb] text-zinc-900 py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-extrabold tracking-tight text-zinc-900 uppercase mb-4">CORE CAPABILITIES & <span class="text-amber-500">WHAT WE DO</span></h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div onclick="showPage('logo-design')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Branding & Design</h3><p class="text-xs text-zinc-500">Unique brand identities that create lasting impressions.</p></div>
+                    <div onclick="showPage('seo')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Digital Marketing</h3><p class="text-xs text-zinc-500">Data-driven strategies that boost visibility and conversions.</p></div>
+                    <div onclick="showPage('animation')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Media & Content</h3><p class="text-xs text-zinc-500">High-quality content that engages your audience.</p></div>
+                    <div onclick="showPage('writing')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Publishing & Writing</h3><p class="text-xs text-zinc-500">Compelling content that communicates your brand story.</p></div>
+                    <div onclick="showPage('business-websites')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Website Development</h3><p class="text-xs text-zinc-500">Modern, responsive websites engineered to convert.</p></div>
+                    <div onclick="showPage('mobile-app')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Mobile Applications</h3><p class="text-xs text-zinc-500">Custom mobile solutions delivering seamless experiences.</p></div>
+                    <div onclick="showPage('cloud-hosting')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">Hosting & Technical</h3><p class="text-xs text-zinc-500">Secure, reliable infrastructure for business continuity.</p></div>
+                    <div onclick="showPage('crm-development')" class="corporate-card p-8 bg-white border border-zinc-200/60 rounded-xl text-center space-y-3 shadow-sm hover:shadow-md transition-all cursor-pointer group"><div class="w-14 h-14 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-3"><svg class="w-7 h-7 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg></div><h3 class="text-sm font-extrabold tracking-wider uppercase text-zinc-900">CRM Solutions</h3><p class="text-xs text-zinc-500">Smart CRM systems that strengthen customer loyalty.</p></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW WE HELP -->
+        <section id="how-we-help" class="bg-[#FFF9E6] text-zinc-900 py-20 border-y border-yellow-200/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div data-aos="fade-right" class="lg:col-span-6">
+                    <div class="w-full rounded-2xl shadow-xl overflow-hidden bg-black aspect-video">
+                        <video class="w-full h-full" controls poster="video-poster.jpg">
+                            <source src="bizblooms-corporate-video.mp4" type="video/mp4">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                <div data-aos="fade-left" class="lg:col-span-6 space-y-6 text-left">
+                    <span class="text-base font-bold text-amber-600 tracking-widest uppercase">STRATEGIC APPROACH</span>
+                    <h2 class="text-3xl font-extrabold tracking-tight uppercase text-zinc-900">HOW WE HELP YOU</h2>
+                    <p class="text-zinc-600 text-sm leading-relaxed font-normal">We eliminate the complexity of digital transformation. From initial strategy through execution, we partner with you to attract, engage, and retain customers across every digital channel.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 font-semibold text-xs text-zinc-800 pt-2">
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Increase Brand Visibility</div>
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Improve Online Reputation</div>
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Generate Qualified Leads</div>
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Drive Sales & Growth</div>
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Boost Customer Engagement</div>
+                        <div class="flex items-center gap-3"><span class="text-amber-500 font-bold text-sm">✓</span> Achieve Long-Term Success</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRUST METRICS -->
+        <section id="trust-metrics" class="bg-[#141414] text-white py-16 border-b border-zinc-800">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center"><h2 class="text-2xl font-extrabold tracking-tight uppercase">WHY CLIENTS <span class="text-[#FACC15]">TRUST US</span></h2><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 mt-12"><div><div class="text-3xl font-black text-[#FACC15]">10+</div><div class="text-[10px] text-zinc-400 uppercase">Years of Experience</div></div><div><div class="text-3xl font-black text-[#FACC15]">250+</div><div class="text-[10px] text-zinc-400 uppercase">Projects Completed</div></div><div><div class="text-3xl font-black text-[#FACC15]">98%</div><div class="text-[10px] text-zinc-400 uppercase">Client Satisfaction</div></div><div><div class="text-3xl font-black text-[#FACC15]">50+</div><div class="text-[10px] text-zinc-400 uppercase">Expert Team Members</div></div><div><div class="text-3xl font-black text-[#FACC15]">24/7</div><div class="text-[10px] text-zinc-400 uppercase">Support Infrastructure</div></div><div><div class="text-3xl font-black text-[#FACC15]">Global</div><div class="text-[10px] text-zinc-400 uppercase">Client Footprint</div></div></div></div>
+        </section>
+
+        <!-- SATISFIED CLIENTS - 4 LOGOS AT A TIME SLIDESHOW -->
+        <section id="satisfied-clients" class="bg-white text-zinc-900 py-16 overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
+                <h2 class="text-xl font-extrabold tracking-tight uppercase text-zinc-900">SATISFIED <span class="text-amber-500">CLIENTS</span></h2>
+                <p class="text-zinc-400 text-xs mt-2 mb-8">Trusted by industry leaders worldwide</p>
+                <div class="relative">
+                    <div class="overflow-hidden">
+                        <div id="logo-slides-track" class="flex transition-transform duration-500 ease-in-out"></div>
+                    </div>
+                    <button onclick="prevLogoSlide()" class="absolute left-0 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-amber-500 text-zinc-700 hover:text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7 7-7-7"></path></svg>
+                    </button>
+                    <button onclick="nextLogoSlide()" class="absolute right-0 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-amber-500 text-zinc-700 hover:text-white rounded-full w-10 h-10 flex items-center justify-center shadow-md transition-all z-10">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                    <div class="flex justify-center gap-2 mt-8" id="logo-slide-dots"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DIGITAL PRESENCE -->
+        <section id="digital-presence" class="bg-[#f9fafb] text-zinc-900 py-20 border-t border-zinc-200/40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div data-aos="fade-right" class="lg:col-span-7 space-y-6 text-left"><h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight uppercase text-zinc-900 leading-snug">THE IMPERATIVE OF <br><span class="text-amber-500">DIGITAL PRESENCE</span></h2><p class="text-zinc-500 text-sm leading-relaxed">In today's digital-first economy, your customers are online. Without an optimized digital footprint, you forfeit critical opportunities for business acceleration and market leadership.</p><div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-semibold text-zinc-700"><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Builds Credibility & Trust</div><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Enhances Customer Engagement</div><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Expands Market Reach</div><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Enables Data-Driven Decisions</div><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Ensures 24/7 Availability</div><div class="flex items-center gap-3"><span class="text-amber-500">✓</span> Provides Competitive Advantage</div></div><div class="pt-4"><button onclick="setTimeout(() => document.getElementById('connect-footer').scrollIntoView(), 100)" class="bg-[#FACC15] text-black font-bold uppercase tracking-wider text-xs px-8 h-12 rounded-full hover:bg-yellow-400 transition-all shadow-md cursor-pointer">Start Your Growth Journey →</button></div></div>
+                <div data-aos="fade-left" class="lg:col-span-5"><img src="digital-presence.png" alt="Digital Presence Illustration" class="w-full rounded-2xl shadow-xl border border-zinc-200" onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-64 bg-gradient-to-br from-zinc-800 to-zinc-900 rounded-2xl shadow-xl flex items-center justify-center p-6 text-center text-white font-mono text-xs border border-zinc-700\'><div class=\'space-y-2\'><p class=\'text-emerald-400\'>SYSTEM CONNECTED</p><p class=\'text-zinc-500\'>Establishing secure digital parameters...</p><p class=\'text-[#FACC15] font-sans font-bold text-base mt-2\'>BIZBLOOMS DEPLOYMENT READY</p></div></div>'"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTENT PAGES: Terms, Privacy, Executive Summary, Company Profile, Pricing -->
+        <!-- CONTENT PAGES - Styled like service pages -->
+    
+    <!-- TERMS & CONDITIONS PAGE -->
+    <div id="page-terms" class="page">
+        <div class="bg-white min-h-screen">
+            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+    </button>
+</div>
+            
+            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-[#FACC15] text-xs font-bold mb-2">LEGAL</p>
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Terms & Conditions</h1>
+                    <p class="text-zinc-300 max-w-2xl mx-auto">Please read these terms carefully before using our services.</p>
+                </div>
+            </section>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Legal Contract Binding</h2>
+                        <p class="text-zinc-600 leading-relaxed">When a client purchases a service from BIZBLOOMS, they agree to the Legal Contract Binding, which includes handling responses to legal notices related to Trademark Services, Patents, and Lawsuits. If a customer decides to close their business, they are responsible for submitting the required cancellation documents to remove their legal name from the business records. This safeguards the business owner from any legal liabilities tied to the infringing business name. If the customer fails to provide the cancellation documentation, BIZBLOOMS will not be held liable and assumes no responsibility for any legal damages incurred by the business owner due to the infringement issue.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Revision Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed">The allotted number of revisions is based on your selected package, and you can request as many revisions as stated in your package details. We focus on providing the best services to our customers and will continue revising until your needs are met. You are not liable to pay additional fees if the design concepts are not changed. You will receive your revised design within 48 hours.</p>
+                        <p class="text-zinc-600 leading-relaxed mt-2">Any changes/revisions requested after the logo designs are finalized will be treated as a new order and charged separately.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Refund Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed mb-3">BIZBLOOMS' refund policy will be null and void if:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-zinc-600">
+                            <li>You have chosen a special package.</li>
+                            <li>The primary design concept has been approved.</li>
+                            <li>You have requested revisions.</li>
+                            <li>The cancellation is made for reasons unrelated to the company.</li>
+                            <li>The company has not been contacted for more than 2 weeks during the project.</li>
+                            <li>The company's policies have been violated.</li>
+                            <li>Another company or designer has been approached for the same project.</li>
+                            <li>The creative brief is lacking required information.</li>
+                            <li>A complete design change has been requested.</li>
+                            <li>The claim has passed the 'request for refund' time frame.</li>
+                            <li>The business is closing or changing its name or business type.</li>
+                            <li>Reasons such as 'change of mind', 'disagreement with a partner', or other reasons not directly related to the service will not be subject to refund under any circumstances.</li>
+                            <li>If a client subscribes to a service bundle and is dissatisfied with a particular service, the refund will only apply to that particular service and NOT the entire bundle.</li>
+                            <li>The client will not be entitled to any refunds after 7 days from the date of purchase.</li>
+                            <li>Services including but not limited to Social Media Marketing/Management, Search Engine Optimization (SEO), Domain Registration, Logo Copyrights & Trademarks, Web Hosting & Paid Plugins (SSL/DDoS) are not entitled to refunds under any circumstances.</li>
+                            <li>In case of websites, refunds will not be entertained once the client has approved the design and the website is sent for development.</li>
+                            <li>Refund requests will not be entertained once the logo/website designs are approved.</li>
+                            <li>A partial refund (not exceeding 25%) could be availed if the client fails to provide the initial brief for the logo/web design within 10 days of placing the order.</li>
+                        </ul>
+                        <p class="text-zinc-600 leading-relaxed mt-4"><strong class="text-zinc-900">IMPORTANT NOTE:</strong> BIZBLOOMS reserves the right to reject any project or cancel the contract whenever it deems necessary. After a refund, you will not have any rights to use the designs for any purpose; they will be the sole property of BIZBLOOMS. The company will be the rightful owner of the designs.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Claim Your Refund</h2>
+                        <p class="text-zinc-600 leading-relaxed mb-3">To claim your refund in accordance with our refund policy, follow these steps:</p>
+                        <ol class="list-decimal pl-6 space-y-2 text-zinc-600">
+                            <li>Contact us on the contact number mentioned on the website.</li>
+                            <li>Use Live Chat</li>
+                            <li>Send us an Email</li>
+                        </ol>
+                        <p class="text-zinc-600 leading-relaxed mt-3">Once we receive your refund request, we will respond at our earliest convenience. After the required analysis is completed, we will initiate the process. After you have received your refund, you will not have any rights to any designs submitted by BIZBLOOMS. The information will be submitted to the Copyright Acquisition of Government Copyright Agencies to maintain legality.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Quality Assurance Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed">We do our best to meet your requirements, and our designers work hard to fulfill your expectations. We believe in providing the best designs, and each of our designs is well researched and well crafted.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Satisfaction Guarantee</h2>
+                        <p class="text-zinc-600 leading-relaxed">Our unlimited revisions policy ensures that you are satisfied. We aim to exceed your expectations and strive to accomplish this goal. We do not stop our revisions until you are completely satisfied with your design (number of revisions will be based on your package).</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Delivery Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed">The complete order will be sent to the specified account on the date stated in the Order Confirmation, and a confirmation email will also be sent. The turnaround time will depend on the package, with the minimum required time being 2 business days. For urgent orders, contact our customer support team.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Record Maintenance</h2>
+                        <p class="text-zinc-600 leading-relaxed">BIZBLOOMS keeps records of finalized designs so that, in case of any misplaced orders, we can provide the exact file.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Customer Support</h2>
+                        <p class="text-zinc-600 leading-relaxed">Our customer support team is available 24/7 to answer all of your concerns and queries. We are here to assist you anytime.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Communication Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed">You agree that BIZBLOOMS is not liable for any correspondence from email addresses other than the ones followed by our official domain, i.e., "@bizblooms.com" or any toll-free number that is not mentioned on our website. BIZBLOOMS should not be held responsible for any damage(s) caused by such correspondence. We only take responsibility for communication through email addresses under our own domain or via toll-free numbers mentioned on our official website.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Others</h2>
+                        <p class="text-zinc-600 leading-relaxed">We are not responsible for any damages caused due to other contact details not provided by us. Project activation charges will apply if the client fails to respond within 45 days. We take full responsibility for all the information provided through our official domains.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRIVACY POLICY PAGE -->
+    <div id="page-privacy" class="page">
+        <div class="bg-white min-h-screen">
+            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+    </button>
+</div>
+            
+            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-[#FACC15] text-xs font-bold mb-2">PRIVACY</p>
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Privacy Policy</h1>
+                    <p class="text-zinc-300 max-w-2xl mx-auto">Your privacy is important to us. Learn how we protect your information.</p>
+                </div>
+            </section>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Information We Collect</h2>
+                        <p class="text-zinc-600 leading-relaxed">We may collect personal information that you voluntarily provide to us when you register for services, express interest in our offerings, participate in activities on our website, or contact us. This information may include your name, email address, phone number, company name, and payment information.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">How We Use Your Information</h2>
+                        <p class="text-zinc-600 leading-relaxed mb-3">We use the information we collect to:</p>
+                        <ul class="list-disc pl-6 space-y-2 text-zinc-600">
+                            <li>Process and complete your service requests</li>
+                            <li>Communicate with you about your orders, projects, and inquiries</li>
+                            <li>Send you updates, promotional materials, and service information (you may opt out at any time)</li>
+                            <li>Improve our website, services, and customer experience</li>
+                            <li>Comply with legal obligations</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Data Security</h2>
+                        <p class="text-zinc-600 leading-relaxed">We implement appropriate technical and organizational measures to protect your personal information against unauthorized access, alteration, disclosure, or destruction. However, no method of transmission over the Internet or electronic storage is 100% secure, and we cannot guarantee absolute security.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Third-Party Disclosure</h2>
+                        <p class="text-zinc-600 leading-relaxed">We do not sell, trade, or otherwise transfer your personal information to outside parties except as necessary to provide our services (e.g., payment processors, hosting providers) or as required by law.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Cookies</h2>
+                        <p class="text-zinc-600 leading-relaxed">Our website may use cookies to enhance your browsing experience. You may choose to disable cookies through your browser settings, but this may affect the functionality of our website.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Your Rights</h2>
+                        <p class="text-zinc-600 leading-relaxed">You have the right to access, correct, or delete your personal information that we hold. You may also request that we restrict or stop processing your information. To exercise these rights, please contact us at contactus@bizblooms.com.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Changes to This Policy</h2>
+                        <p class="text-zinc-600 leading-relaxed">We may update this Privacy Policy from time to time. Any changes will be posted on this page with an updated effective date. We encourage you to review this policy periodically.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Contact Us</h2>
+                        <p class="text-zinc-600 leading-relaxed">If you have any questions about this Privacy Policy, please contact us at contactus@bizblooms.com or call +971 56 841 0679.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXECUTIVE SUMMARY PAGE -->
+    <div id="page-executive-summary" class="page">
+        <div class="bg-white min-h-screen">
+            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+    </button>
+</div>
+            
+            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-[#FACC15] text-xs font-bold mb-2">OVERVIEW</p>
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Executive Summary</h1>
+                    <p class="text-zinc-300 max-w-2xl mx-auto">Transforming Ideas into Digital Growth</p>
+                </div>
+            </section>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Who We Are</h2>
+                        <p class="text-zinc-600 leading-relaxed">BIZBLOOMS is a dynamic full-service digital solutions and technology agency committed to empowering businesses with innovative, scalable, and result-driven solutions. We specialize in helping organizations establish, strengthen, and expand their digital presence by integrating creativity, advanced technology, and strategic execution into every solution we deliver.</p>
+                        <p class="text-zinc-600 leading-relaxed mt-3">In today's rapidly evolving digital landscape, businesses require more than traditional services—they need strategic partners capable of driving transformation and delivering measurable outcomes. BIZBLOOMS provides end-to-end digital solutions designed to help organizations adapt, innovate, and achieve sustainable growth in highly competitive markets.</p>
+                        <p class="text-zinc-600 leading-relaxed mt-3">With expertise across branding, digital technologies, marketing, content creation, and business development solutions, BIZBLOOMS works closely with startups, small and medium-sized enterprises (SMEs), and established organizations to create impactful digital ecosystems that enhance customer experiences, improve operational efficiency, and strengthen market positioning.</p>
+                        <p class="text-zinc-600 leading-relaxed mt-3">Driven by a passion for innovation and excellence, our team combines strategic thinking with cutting-edge technology to transform ideas into meaningful digital experiences that generate long-term business value.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Our Vision</h2>
+                        <p class="text-zinc-600 leading-relaxed">Empowering businesses worldwide through innovation, technology, and scalable digital solutions that drive sustainable growth. We envision a future where businesses of every size can leverage technology and creativity to unlock new opportunities, achieve operational excellence, and create lasting impact in the global marketplace.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Our Mission</h2>
+                        <p class="text-zinc-600 leading-relaxed">Our mission is to deliver high-quality, future-ready digital ecosystems that enhance brand identity, strengthen customer engagement, and accelerate business growth through strategic execution and modern technologies.</p>
+                        <p class="text-zinc-600 leading-relaxed mt-3">We are dedicated to helping organizations navigate digital transformation by delivering customized solutions that align with business goals, create measurable value, and support long-term success.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Core Services</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">Branding & Design</p><p class="text-sm text-zinc-600">Developing strong brand identities through strategic visual communication.</p></div>
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">Digital Marketing</p><p class="text-sm text-zinc-600">Performance-driven marketing strategies for measurable growth.</p></div>
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">Media & Content Production</p><p class="text-sm text-zinc-600">Compelling content that connects businesses with audiences.</p></div>
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">Website Development</p><p class="text-sm text-zinc-600">Modern, responsive, user-focused websites.</p></div>
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">Mobile Applications</p><p class="text-sm text-zinc-600">Scalable and innovative mobile solutions.</p></div>
+                            <div class="bg-amber-50 p-4 rounded-xl"><p class="font-semibold text-zinc-800">CRM Solutions</p><p class="text-sm text-zinc-600">Intelligent customer relationship management systems.</p></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Technology Expertise</h2>
+                        <p class="text-zinc-600 leading-relaxed">Our expertise includes Artificial Intelligence (AI), Internet of Things (IoT), Blockchain Technologies, Cloud Computing Solutions, Data Analytics & Business Intelligence, and Metaverse Technologies. By integrating advanced technologies into practical business applications, we help organizations improve efficiency, unlock opportunities, and create future-ready digital infrastructures.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Why Businesses Choose BIZBLOOMS</h2>
+                        <ul class="list-disc pl-6 space-y-2 text-zinc-600">
+                            <li>Comprehensive end-to-end digital transformation solutions</li>
+                            <li>Strategy-driven and client-centric methodologies</li>
+                            <li>Scalable and customized technology solutions</li>
+                            <li>Creative thinking combined with performance-focused execution</li>
+                            <li>Strong emphasis on measurable business outcomes</li>
+                            <li>Expertise across multiple industries and digital disciplines</li>
+                            <li>Long-term partnership approach focused on sustainable success</li>
+                        </ul>
+                        <p class="text-zinc-600 leading-relaxed mt-4">We prioritize understanding each client's objectives and challenges, enabling us to create tailored solutions that deliver both immediate impact and long-term value. At BIZBLOOMS, we do more than provide services—we create strategic partnerships that inspire innovation, enable transformation, and accelerate growth.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMPANY PROFILE PAGE -->
+    <div id="page-company-profile" class="page">
+        <div class="bg-white min-h-screen">
+            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+    </button>
+</div>
+            
+            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-[#FACC15] text-xs font-bold mb-2">ABOUT US</p>
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Company Profile</h1>
+                    <p class="text-zinc-300 max-w-2xl mx-auto">Transforming Ideas into Digital Growth</p>
+                </div>
+            </section>
+            
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-16">
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Who We Are</h2>
+                        <p class="text-zinc-600 leading-relaxed">BIZBLOOMS is a full-service digital solutions and technology agency dedicated to helping businesses thrive in the digital age. With a focus on innovation, quality, and measurable results, we provide comprehensive services that empower organizations to build strong brands, reach more customers, and achieve sustainable growth.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Our Expertise</h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Branding & Design</p><p class="text-sm text-zinc-600">Creating unique brand identities that leave lasting impressions.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Digital Marketing</p><p class="text-sm text-zinc-600">Data-driven strategies that boost visibility and conversions.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Media & Content Production</p><p class="text-sm text-zinc-600">High-quality content that engages, informs, and inspires.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Publishing & Writing</p><p class="text-sm text-zinc-600">Compelling, well-researched content that tells your story.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Website Development</p><p class="text-sm text-zinc-600">Modern, responsive websites engineered to convert.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Web Hosting & Technical</p><p class="text-sm text-zinc-600">Secure, reliable infrastructure for business continuity.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">Mobile Applications</p><p class="text-sm text-zinc-600">Custom mobile solutions delivering seamless experiences.</p></div>
+                            <div class="bg-zinc-50 p-4 rounded-xl border border-zinc-100"><p class="font-semibold text-zinc-800">CRM Solutions</p><p class="text-sm text-zinc-600">Smart CRM systems that strengthen customer loyalty.</p></div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Our Approach</h2>
+                        <p class="text-zinc-600 leading-relaxed">At BIZBLOOMS, we believe in a client-centric approach that prioritizes understanding your unique business objectives and challenges. We work closely with you to develop tailored solutions that deliver measurable outcomes and long-term value. Our team combines strategic thinking with technical expertise to transform ideas into impactful digital experiences.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Our Commitment</h2>
+                        <p class="text-zinc-600 leading-relaxed">We are committed to delivering enterprise-grade digital solutions with measurable results and unwavering commitment to excellence. From initial strategy through execution, we partner with you to attract, engage, and retain customers across every digital channel. Our satisfaction guarantee ensures that we continue revising until your needs are met, and our 24/7 customer support team is always available to assist you.</p>
+                    </div>
+                    
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-4">Contact Information</h2>
+                        <div class="bg-amber-50 p-6 rounded-xl">
+                            <p class="text-zinc-800"><strong>Phone:</strong> +971 56 841 0679</p>
+                            <p class="text-zinc-800 mt-2"><strong>Email:</strong> contactus@bizblooms.com</p>
+                            <p class="text-zinc-800 mt-2"><strong>WhatsApp:</strong> Connect with Sales</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRICING PAGE -->
+    <div id="page-pricing" class="page">
+        <div class="bg-white min-h-screen">
+            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+    </button>
+</div>
+            
+            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+                <div class="max-w-7xl mx-auto px-4 text-center">
+                    <p class="text-[#FACC15] text-xs font-bold mb-2">INVESTMENT</p>
+                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Pricing List</h1>
+                    <p class="text-zinc-300 max-w-2xl mx-auto">High-quality digital solutions at budget-friendly prices.</p>
+                </div>
+            </section>
+            
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+                <div class="space-y-12">
+                    <!-- Branding & Design -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Branding &amp; Design</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-zinc-50">
+                                    <tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr>
+                                </thead>
+                                <tbody class="divide-y divide-zinc-100">
+                                    <tr><td class="p-3 text-zinc-600">Basic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$199.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Wordmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Lettermark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$149.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Brandmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$229.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Combination Mark</td><td class="p-3 text-right font-semibold text-amber-600">$289.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Emblem Logo</td><td class="p-3 text-right font-semibold text-amber-600">$239.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Mascot Logo</td><td class="p-3 text-right font-semibold text-amber-600">$429.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Abstract Logo</td><td class="p-3 text-right font-semibold text-amber-600">$299.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Dynamic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$589.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Minimalist Logo</td><td class="p-3 text-right font-semibold text-amber-600">$139.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Stationery Design</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Stationery Printing</td><td class="p-3 text-right font-semibold text-amber-600">$189.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Merchandising Design</td><td class="p-3 text-right font-semibold text-amber-600">$286.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Marketing Material</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Book Cover Design</td><td class="p-3 text-right font-semibold text-amber-600">$139.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">E-Book Design</td><td class="p-3 text-right font-semibold text-amber-600">$169.99</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Digital Marketing -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Digital Marketing</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                                <tbody class="divide-y divide-zinc-100">
+                                    <tr><td class="p-3 text-zinc-600">Social Media Page Setup</td><td class="p-3 text-right font-semibold text-amber-600">$129.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Social Media Management</td><td class="p-3 text-right font-semibold text-amber-600">$549.99/month</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Social Media Marketing Campaigns</td><td class="p-3 text-right font-semibold text-amber-600">$1,029.99/month</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">PPC Advertising</td><td class="p-3 text-right font-semibold text-amber-600">$779.99/month</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">SEO</td><td class="p-3 text-right font-semibold text-amber-600">$869.99/month</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Content Writing</td><td class="p-3 text-right font-semibold text-amber-600">$29.99/article</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Media Production -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Media &amp; Content Production</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                                <tbody class="divide-y divide-zinc-100">
+                                    <tr><td class="p-3 text-zinc-600">Animated Clips</td><td class="p-3 text-right font-semibold text-amber-600">$239.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Animated Videos</td><td class="p-3 text-right font-semibold text-amber-600">$1,049.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Video Editing</td><td class="p-3 text-right font-semibold text-amber-600">$359.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Channel Monetization</td><td class="p-3 text-right font-semibold text-amber-600">$559.99</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Publishing & Writing -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Publishing &amp; Writing</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                                <tbody class="divide-y divide-zinc-100">
+                                    <tr><td class="p-3 text-zinc-600">E-Book Writing</td><td class="p-3 text-right font-semibold text-amber-600">$748.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">E-Book Publishing</td><td class="p-3 text-right font-semibold text-amber-600">$279.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Resume Writing</td><td class="p-3 text-right font-semibold text-amber-600">$49.99</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Website Development -->
+                    <div>
+                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Website Development</h2>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                                <tbody class="divide-y divide-zinc-100">
+                                    <tr><td class="p-3 text-zinc-600">Static Website</td><td class="p-3 text-right font-semibold text-amber-600">$499.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Dynamic Website</td><td class="p-3 text-right font-semibold text-amber-600">$1,389.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">E-Commerce Website</td><td class="p-3 text-right font-semibold text-amber-600">$2,699.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Business/Corporate Website</td><td class="p-3 text-right font-semibold text-amber-600">$1,599.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Portfolio Website</td><td class="p-3 text-right font-semibold text-amber-600">$589.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Landing Page</td><td class="p-3 text-right font-semibold text-amber-600">$229.99</td></tr>
+                                    <tr><td class="p-3 text-zinc-600">Web Applications</td><td class="p-3 text-right font-semibold text-amber-600">$8,499.99</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- More pricing sections... -->
+                    <div class="text-center pt-8">
+                        <p class="text-zinc-500 text-sm">* Prices are subject to change based on project requirements. Contact us for a custom quote.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="service-pages-container"></div>
+
+    <!-- FOOTER -->
+    <footer id="connect-footer" class="bg-[#0d0d0d] text-zinc-400 border-t border-zinc-800/80 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row items-start justify-between gap-12 pb-12 border-b border-zinc-800/60">
+            <div class="flex flex-col items-start justify-start text-left space-y-6 max-w-md">
+                <div class="-ml-1.5 p-0 block">
+                    <img src="logo1.png" alt="BizBlooms" class="h-10 w-auto object-contain block" onerror="this.style.display='none'">
+                </div>
+                <p class="footer-text-large text-zinc-400 text-left text-[15px] leading-relaxed m-0">Delivering enterprise-grade digital solutions with measurable results and unwavering commitment to excellence.</p>
+                <div class="flex items-center gap-5 pt-1">
+                    <a href="https://www.linkedin.com/company/bizblooms" target="_blank" class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.32 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.79M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/biz_blooms" target="_blank" class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <a href="https://www.youtube.com/@BizBlooms" target="_blank" class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.376.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93-.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.376-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <a href="https://x.com/biz_blooms" target="_blank" class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231z"/></svg>
+                    </a>
+                    <a href="https://www.tiktok.com/@bizblooms0" target="_blank" class="text-zinc-500 hover:text-zinc-300 transition-colors">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.589 6.686a4.503 4.503 0 0 1-2.838-1.51 4.48 4.48 0 0 1-1.262-3.176h-2.822v13.021a2.684 2.684 0 0 1-2.685 2.684 2.685 2.685 0 0 1-2.685-2.684c0-1.48 1.203-2.685 2.685-2.685.277 0 .54.045.79.128v-2.85a5.525 5.525 0 0 0-5.525 5.525 5.525 5.525 0 0 0 5.525 5.525 5.525 5.525 0 0 0 5.525-5.525V9.165a7.33 7.33 0 0 0 4.292 1.347V7.399c-1.137 0-2.16-.379-2.99-1.013z"/></svg>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 w-full lg:w-auto text-left lg:pt-2">
+                <div><p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">CONTACT</p><p class="text-sm text-white font-semibold mt-1">+971 56 841 0679</p></div>
+                <div><p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">EMAIL</p><a href="mailto:contactus@bizblooms.com" class="text-sm text-white font-semibold hover:text-[#FACC15] transition-colors break-all mt-1 block">contactus@bizblooms.com</a></div>
+                <div class="flex flex-col justify-between h-full min-h-[95px]">
+                    <div><p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">WHATSAPP</p><a href="https://wa.me/971567346526" target="_blank" class="text-sm text-[#FACC15] font-semibold hover:underline transition-colors break-all mt-1 block">GET CONNECTED</a></div>
+                    <div class="mt-4 pt-2"><p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-2">WE ACCEPT SECURE PAYMENTS</p><img src="payments.png" alt="We Accept Secure Payments" class="h-6 w-auto object-contain bg-white rounded p-0.5" onerror="this.style.display='none'"></div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-black py-6">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-center gap-6 footer-links-large">
+                    <a href="#" onclick="showPage('terms'); return false;" class="text-zinc-500 hover:text-white transition-colors">TERMS</a>
+                    <span class="text-zinc-700">|</span>
+                    <a href="#" onclick="showPage('privacy'); return false;" class="text-zinc-500 hover:text-white transition-colors">PRIVACY</a>
+                    <span class="text-zinc-700">|</span>
+                    <a href="#" onclick="showPage('executive-summary'); return false;" class="text-zinc-500 hover:text-white transition-colors">EXECUTIVE SUMMARY</a>
+                    <span class="text-zinc-700">|</span>
+                    <a href="#" onclick="showPage('company-profile'); return false;" class="text-zinc-500 hover:text-white transition-colors">COMPANY PROFILE</a>
+                    <span class="text-zinc-700">|</span>
+                    <a href="#" onclick="showPage('pricing'); return false;" class="text-zinc-500 hover:text-white transition-colors">PRICING</a>
+                </div>
+                <p class="copyright-large text-zinc-500">© 2026 BIZBLOOMS. ALL RIGHTS RESERVED.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/971567346526?text=Hello%20BizBlooms%20Team%2C%20I%20would%20like%20to%20discuss%20digital%20solutions%20for%20my%20business." target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#FACC15] text-black rounded-full shadow-2xl hover:scale-110 transition-transform"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.166.001 6.141 1.233 8.379 3.473 2.238 2.24 3.466 5.217 3.465 8.385-.004 6.581-5.34 11.93-11.873 11.93-2.007-.001-3.98-.51-5.725-1.486L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.405 0 9.801-4.394 9.804-9.799.002-2.618-1.015-5.08-2.864-6.932C16.406 4.022 13.947 3 11.332 3 5.928 3 1.532 7.394 1.53 12.8c-.001 1.637.428 3.237 1.242 4.65l-.993 3.627 3.72-.976s.013.007.148.053zM16.715 13.915c-.29-.145-1.713-.846-1.978-.942-.265-.096-.458-.145-.65.145-.192.291-.745.942-.913 1.134-.167.192-.335.215-.625.07-2.924-1.46-3.83-2.42-4.52-3.602-.167-.285-.018-.439.127-.584.13-.13.29-.34.435-.51.145-.17.192-.29.29-.485.097-.194.048-.364-.025-.51-.072-.145-.65-1.564-.89-2.14-.234-.563-.493-.487-.674-.496-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.07.149.194 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.713-.69 1.954-1.359.24-.669.24-1.243.168-1.359-.071-.117-.264-.19-.554-.334z"/></svg></a>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 800, once: true, offset: 30 });
+
+        // Client Logo Slideshow
+        const clientLogos = [
+            { src: "client1.png", name: "Client 1", alt: "" },
+            { src: "client2.png", name: "Client 2", alt: "" },
+            { src: "client3.png", name: "Client 3", alt: "" },
+            { src: "client4.png", name: "Client 4", alt: "" },
+            { src: "client5.png", name: "Client 5", alt: "" },
+            { src: "client6.png", name: "Client 6", alt: "" },
+            { src: "client7.png", name: "Client 7", alt: "" },
+            { src: "client8.png", name: "Client 8", alt: "" },
+            { src: "client9.png", name: "Client 9", alt: "" },
+            { src: "client10.png", name: "Client 10", alt: "" },
+            { src: "client11.png", name: "Client 11", alt: "" },
+            { src: "client12.png", name: "Client 12", alt: "" }
+        ];
+        
+        let currentLogoSlide = 0;
+        let logosPerSlide = 4;
+        let totalLogoSides = Math.ceil(clientLogos.length / logosPerSlide);
+        let logoTrack = document.getElementById('logo-slides-track');
+        let logoSlideInterval;
+        
+        function buildLogoSides() {
+            if (!logoTrack) return;
+            logoTrack.innerHTML = '';
+            for (let i = 0; i < totalLogoSides; i++) {
+                const slide = document.createElement('div');
+                slide.className = 'w-full flex-shrink-0 grid grid-cols-2 md:grid-cols-4 gap-6 px-4';
+                const startIdx = i * logosPerSlide;
+                const endIdx = Math.min(startIdx + logosPerSlide, clientLogos.length);
+                for (let j = startIdx; j < endIdx; j++) {
+                    const logo = clientLogos[j];
+                    const logoDiv = document.createElement('div');
+                    logoDiv.className = 'flex flex-col items-center justify-center p-4 bg-zinc-50 rounded-xl border border-zinc-200 shadow-sm hover:shadow-md transition-all';
+                    logoDiv.innerHTML = `<img src="${logo.src}" alt="${logo.alt}" class="h-16 w-auto object-contain mb-3" onerror="this.src='https://placehold.co/120x60/1a1a1a/FACC15?text=${logo.alt}'"><p class="text-xs font-semibold text-zinc-600">${logo.alt}</p>`;
+                    slide.appendChild(logoDiv);
+                }
+                logoTrack.appendChild(slide);
+            }
+        }
+        
+        function updateLogoSides() {
+            if (logoTrack) logoTrack.style.transform = `translateX(-${currentLogoSlide * 100}%)`;
+            const dots = document.querySelectorAll('#logo-slide-dots button');
+            dots.forEach((dot, idx) => {
+                if (idx === currentLogoSlide) {
+                    dot.classList.add('bg-amber-500', 'w-4');
+                    dot.classList.remove('bg-zinc-300', 'w-2');
+                } else {
+                    dot.classList.remove('bg-amber-500', 'w-4');
+                    dot.classList.add('bg-zinc-300', 'w-2');
+                }
+            });
+        }
+        
+        function buildLogoDots() {
+            const dotsContainer = document.getElementById('logo-slide-dots');
+            if (!dotsContainer) return;
+            dotsContainer.innerHTML = '';
+            for (let i = 0; i < totalLogoSides; i++) {
+                const dot = document.createElement('button');
+                dot.className = `h-2 rounded-full transition-all duration-300 ${i === currentLogoSlide ? 'bg-amber-500 w-4' : 'bg-zinc-300 w-2'}`;
+                dot.onclick = () => { currentLogoSlide = i; updateLogoSides(); resetLogoSlideInterval(); };
+                dotsContainer.appendChild(dot);
+            }
+        }
+        
+        function nextLogoSlide() { if (totalLogoSides) { currentLogoSlide = (currentLogoSlide + 1) % totalLogoSides; updateLogoSides(); resetLogoSlideInterval(); } }
+        function prevLogoSlide() { if (totalLogoSides) { currentLogoSlide = (currentLogoSlide - 1 + totalLogoSides) % totalLogoSides; updateLogoSides(); resetLogoSlideInterval(); } }
+        function startLogoSlideInterval() { if (logoSlideInterval) clearInterval(logoSlideInterval); logoSlideInterval = setInterval(nextLogoSlide, 5000); }
+        function resetLogoSlideInterval() { clearInterval(logoSlideInterval); startLogoSlideInterval(); }
+        
+        if (logoTrack) { buildLogoSides(); buildLogoDots(); startLogoSlideInterval(); }
+
+        // MODERN CORPORATE SERVICE PAGE GENERATOR
+       function generateModernServiceHTML(serviceId, s) {
+            // Helper to generate feature list
+            const featuresList = s.features && s.features.length ? s.features.map(f => `<div class="flex items-center gap-3"><div class="w-1.5 h-1.5 bg-[#FACC15] rounded-full"></div><span class="text-zinc-700 text-sm font-medium">${f}</span></div>`).join('') : '<div class="flex items-center gap-3"><div class="w-1.5 h-1.5 bg-[#FACC15] rounded-full"></div><span class="text-zinc-700 text-sm font-medium">Tailored to your brand</span></div>';
+// Generate 7 image names: e.g., logo-design-1.jpg ... logo-design-7.jpg
+const workSampleImages = [];
+for (let i = 1; i <= 7; i++) {
+    workSampleImages.push(`${serviceId}-${i}.jpg`);
+}
+const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
+            
+            // Sample portfolio images placeholder
+            const sampleImages = [
+                'https://placehold.co/600x400/f5f5f5/1a1a1a?text=Project+Showcase',
+                'https://placehold.co/600x400/f5f5f5/1a1a1a?text=Creative+Work',
+                'https://placehold.co/600x400/f5f5f5/1a1a1a?text=Digital+Excellence',
+                'https://placehold.co/600x400/f5f5f5/1a1a1a?text=Client+Success'
+            ];
+            
+            return `
+            <div class="bg-white min-h-screen">
+                <!-- Sophisticated Back Button -->
+                <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+                    <button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm font-medium hover:opacity-90 transition-all duration-300">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                        Back to Home
+                    </button>
+                </div>
+                
+                <!-- Hero Section - Premium Dark Gradient -->
+                <div class="service-gradient-bg text-white py-28 lg:py-36 relative">
+                    <div class="max-w-7xl mx-auto px-6 relative z-10">
+                        <div class="max-w-3xl" data-aos="fade-up">
+                            <span class="feature-badge inline-block mb-6">${s.category}</span>
+                            <h1 class="text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight">${s.title}</h1>
+                            <div class="accent-line my-6"></div>
+                            <p class="text-zinc-300 text-lg leading-relaxed max-w-xl">${s.desc}</p>
+                            <div class="flex flex-wrap gap-4 mt-8">
+                                <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-full px-6 py-2.5 text-sm font-semibold">⏱️ ${s.turnaround}</div>
+                                <div class="backdrop-blur-md bg-white/10 border border-white/20 rounded-full px-6 py-2.5 text-sm font-semibold">💰 ${s.price || 'Custom Quote'}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Why Choose Us + Stats Grid -->
+                <div class="py-24 border-b border-zinc-100">
+                    <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-start">
+                        <div data-aos="fade-right">
+                            <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6">Why Partner With Us</div>
+                            <h2 class="text-3xl font-bold text-zinc-900 mb-6">Strategic Vision,<br><span class="text-amber-500">Flawless Execution</span></h2>
+                            <p class="text-zinc-600 leading-relaxed text-base">${s.whyChoose}</p>
+                            <div class="grid grid-cols-2 gap-4 mt-8">
+                                <div class="stat-card-modern p-5 border border-zinc-100 rounded-2xl text-center">
+                                    <div class="text-2xl font-black text-amber-500">98%</div>
+                                    <div class="text-xs text-zinc-500 font-medium mt-1">Client Retention</div>
+                                </div>
+                                <div class="stat-card-modern p-5 border border-zinc-100 rounded-2xl text-center">
+                                    <div class="text-2xl font-black text-amber-500">250+</div>
+                                    <div class="text-xs text-zinc-500 font-medium mt-1">Projects Delivered</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-3xl p-8 corporate-service-card" data-aos="fade-left">
+                            <div class="service-icon-wrapper mb-6">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                            </div>
+                            <h3 class="text-xl font-bold mb-6">Service Inclusions</h3>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+                                ${featuresList}
+                            </div>
+                            <div class="pt-6 border-t border-zinc-100">
+                                <div class="pricing-chip inline-block mb-4">Starting at ${s.price || 'Contact for quote'}</div>
+                                <button onclick="showPage('contact')" class="w-full bg-black text-white font-bold py-3.5 rounded-xl hover:bg-amber-500 hover:text-black transition-all duration-300 mt-2">Request Detailed Proposal →</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                                
+                <!-- OUR WORK SAMPLES - 7‑image slideshow -->
+<!-- OUR WORK SAMPLES - 2 images per slide, responsive -->
+<!-- OUR WORK SAMPLES - 4 images on first slide, 3 on second -->
+<div class="py-16">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">OUR <span class="text-amber-500">WORK SAMPLES</span></h2>
+        <p class="text-zinc-500 mb-8">A glimpse into our creative excellence.</p>
+        <div class="relative max-w-5xl mx-auto">
+            <div class="overflow-hidden rounded-2xl">
+                <div id="${slideshowId}" class="flex transition-transform duration-500 ease-in-out">
+                    ${(() => {
+                        // Group images: first slide 4 images, second slide 3 images (total 7)
+                        const slides = [];
+                        if (workSampleImages.length >= 4) {
+                            const firstSlideImages = workSampleImages.slice(0, 4);
+                            slides.push(`<div class="w-full flex-shrink-0 px-2"><div class="grid grid-cols-2 md:grid-cols-4 gap-4">${firstSlideImages.map(img => `<div><img src="${img}" alt="Work Sample" class="w-full object-cover rounded-xl shadow-md" onerror="this.src='https://placehold.co/600x400/f5f5f5/9ca3af?text=Sample'"></div>`).join('')}</div></div>`);
+                        }
+                        if (workSampleImages.length >= 7) {
+                            const secondSlideImages = workSampleImages.slice(4, 7);
+                            slides.push(`<div class="w-full flex-shrink-0 px-2"><div class="grid grid-cols-1 md:grid-cols-3 gap-4">${secondSlideImages.map(img => `<div><img src="${img}" alt="Work Sample" class="w-full object-cover rounded-xl shadow-md" onerror="this.src='https://placehold.co/600x400/f5f5f5/9ca3af?text=Sample'"></div>`).join('')}</div></div>`);
+                        }
+                        return slides.join('');
+                    })()}
+                </div>
+            </div>
+            <button class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-amber-500 text-zinc-700 hover:text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition-all z-10" onclick="prevWorkSample('${slideshowId}')">‹</button>
+            <button class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 hover:bg-amber-500 text-zinc-700 hover:text-white rounded-full w-10 h-10 flex items-center justify-center shadow-lg transition-all z-10" onclick="nextWorkSample('${slideshowId}')">›</button>
+            <div class="flex justify-center gap-2 mt-6" id="dots-${slideshowId}"></div>
+        </div>
+    </div>
+</div>         
+                <!-- CTA Section -->
+                <div class="bg-gradient-to-r from-zinc-900 to-black text-white py-20">
+                    <div class="max-w-4xl mx-auto text-center px-6">
+                        <h3 class="text-3xl font-bold mb-4">Ready to Elevate Your <span class="text-amber-500">${s.title}</span>?</h3>
+                        <p class="text-zinc-300 mb-8 text-lg">Speak with a solutions architect and discover what's possible.</p>
+                        <button onclick="showPage('contact')" class="bg-[#FACC15] text-black px-8 py-3 rounded-full font-bold hover:bg-white transition-all duration-300 shadow-lg shadow-yellow-500/20">Start a Conversation →</button>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // Override service page generation with modern design
+        const allServices = {
+    'logo-design': { category: "Branding & Design", title: "Logo Design", desc: "Clean, modern, and memorable logos that serve as the professional face of your business.", whyChoose: "Your logo is the definitive face of your business and the foundation of your first impressions. At BizBlooms, we design clean, modern, and professional logos that match your brand identity and help your business stand out. We don't just sketch graphics; we engineer strategic visual marks rooted in market research. We craft icons that immediately communicate your company's core values, command industry authority, and remain unforgettable to your target audience.", turnaround: "3–5 Business Days", portfolio: ["TechNova Logo", "GreenLeaf Emblem", "FinEdge Symbol"], features: ["Custom Concepts", "Vector Files", "Full Ownership", "Revision Rounds"], price: "$199+" },
+    'brand-identity': { category: "Branding & Design", title: "Brand Identity", desc: "Comprehensive visual systems including custom color palettes, typography, and style guidelines.", whyChoose: "A premium brand identity goes far beyond a single logo—it is the entire visual and emotional ecosystem. We create strong and consistent brand identities that reflect your business values and connect with your target audience. We design comprehensive, cohesive corporate design systems, color theories, and typographic guidelines that guarantee your brand retains a striking, unified personality across all digital and print mediums.", turnaround: "3–5 Business Days", portfolio: ["Orionix Identity", "Leafora Visuals"], features: ["Color Palette", "Typography", "Brand Guidelines", "Asset Kit"], price: "$499+" },
+    'stationery': { category: "Branding & Design", title: "Stationery & Merchandising", desc: "Professional communication materials and impactful merchandise to boost physical brand visibility.", whyChoose: "Every physical asset your client touches should exude quality and professionalism. At BizBlooms, we create professional stationery and impactful merchandising designs that reflect your brand identity and help your business stand out across all platforms. Whether it is a premium business card or corporate gear, we ensure your real-world touchpoints leave an undeniably professional mark.", turnaround: "3–5 Business Days", portfolio: ["Corporate Kit", "Merchandise Set"], features: ["Business Cards", "Letterhead", "Envelopes", "Mockups"], price: "$159+" },
+    'social-media-design': { category: "Branding & Design", title: "Social Media Design", desc: "Eye-catching, cohesive graphics tailored to maximize audience interaction across digital platforms.", whyChoose: "In endlessly crowded social feeds, generic templates get scrolled past instantly. We create modern, eye-catching social media designs that strengthen your brand presence and help you connect with your audience. By balancing modern aesthetics with optimized layout hierarchies, we help your channels capture attention, drive higher engagement, and convert casual scrollers into loyal advocates.", turnaround: "3–5 Business Days", portfolio: ["Instagram Templates", "Facebook Covers"], features: ["Post Templates", "Story Designs", "Ad Creatives", "Carousels"], price: "$129+" },
+    'packaging-design': { category: "Branding & Design", title: "Packaging Design", desc: "Creative structural and graphic packaging built to stand out on the shelf and influence buyers.", whyChoose: "Product packaging is the ultimate unboxing experience and the silent salesperson on the shelf. We design creative and professional packaging that reflects your brand and helps your product stand out on the shelf. We combine structural ergonomics with stunning graphic design to build packaging that demands attention, protects your product, and perfectly communicates premium value.", turnaround: "3–5 Business Days", portfolio: ["Product Boxes", "Eco Packaging"], features: ["3D Mockups", "Die-cut Templates", "Eco-friendly", "Retail Ready"], price: "$299+" },
+    'seo': { category: "Digital Marketing", title: "SEO Optimization", desc: "Result-driven keyword and technical optimization to elevate search rankings and organic growth.", whyChoose: "Over 90% of all online experiences begin with a search engine—if you aren't on page one, you are practically invisible. BIZBLOOMS delivers result-driven SEO strategies tailored to your business goals. From keyword optimization and technical SEO to content strategy and performance tracking, we focus on improving your online presence, attracting the right audience, and helping your business grow consistently.", turnaround: "7–14 days setup", portfolio: ["Rank Improvement", "Keyword Strategy"], features: ["On-page SEO", "Link Building", "Local SEO", "Analytics"], price: "$869/mo" },
+    'ppc': { category: "Digital Marketing", title: "PPC Campaign Management", desc: "Targeted, data-driven ad campaigns on search and social channels for immediate lead generation.", whyChoose: "Pay-per-click advertising offers the fastest route to revenue, but unoptimized campaigns turn budgets into expensive guesswork. BIZBLOOMS creates data-driven PPC campaigns designed to maximize your return on investment. From audience targeting and keyword research to ad creation and campaign optimization, we focus on delivering high-performing ads that increase conversions.", turnaround: "3–7 days launch", portfolio: ["Google Ads", "Meta Ads"], features: ["Keyword Research", "Ad Copy", "Landing Pages", "Conversion Tracking"], price: "$779/mo" },
+    'social-media': { category: "Digital Marketing", title: "Social Media Management", desc: "Strategic content planning, graphic execution, and real-time community interaction to grow your brand.", whyChoose: "True brand loyalty is built through consistent, meaningful audience engagement, not arbitrary posting schedules. BIZBLOOMS provides creative and results-focused social media solutions designed to grow your brand online. From content planning and graphic design to audience engagement and advertising campaigns, we help businesses create a strong digital presence that delivers measurable growth.", turnaround: "5–10 days setup", portfolio: ["Instagram Growth", "LinkedIn Engagement"], features: ["Content Calendar", "Engagement", "Reporting", "Influencer Outreach"], price: "$549/mo" },
+    'email-marketing': { category: "Digital Marketing", title: "Email Marketing", desc: "Personalized, segmented campaigns crafted to build direct relationships and maximize customer retention.", whyChoose: "Email marketing consistently boasts one of the highest ROIs in the digital space. BIZBLOOMS creates strategic email marketing campaigns designed to engage your audience and drive results. From professional email design and content creation to audience segmentation and campaign optimization, we help businesses improve customer communication and maximize conversions.", turnaround: "3–7 days setup", portfolio: ["Welcome Series", "Newsletters"], features: ["Templates", "Automation", "A/B Testing", "Analytics"], price: "$299/mo" },
+    'analytics': { category: "Digital Marketing", title: "Analytics & Reporting", desc: "Comprehensive performance audits and clear metrics to power smarter, data-driven decisions.", whyChoose: "You simply cannot scale what you do not accurately measure. BIZBLOOMS provides detailed analytics and transparent reporting to help businesses measure success and optimize performance. We track important data, analyze campaign results, and deliver actionable insights that support smarter business decisions and continuous digital growth.", turnaround: "3–5 days setup", portfolio: ["Dashboard Setup", "Custom Reports"], features: ["Dashboard Setup", "Goal Tracking", "Custom Reports", "Consulting"], price: "$399/mo" },
+    'animation': { category: "Media Production", title: "Animation Services", desc: "High-quality explainer animations and promotional videos to simplify ideas and engage audiences.", whyChoose: "Complex business models or technical processes can be incredibly difficult to explain in plain text. BIZBLOOMS creates high-quality animations tailored to your brand and marketing goals. From promotional videos and motion graphics to explainer animations and social media content, we focus on delivering visually impactful animations that strengthen your brand identity and improve audience engagement.", turnaround: "7–21 days", portfolio: ["Explainer Video", "Logo Animation"], features: ["Storyboarding", "Voiceover", "SFX", "HD Export"], price: "$1049+" },
+    'motion-graphics': { category: "Media Production", title: "Motion Graphics", desc: "Dynamic layout typography and visual designs engineered to enhance brand storytelling.", whyChoose: "In modern video production, static layouts feel dated. BIZBLOOMS designs professional motion graphics tailored to your brand identity and marketing goals. From promotional videos and social media content to explainer visuals and advertisements, we create high-impact visuals that enhance engagement and strengthen your brand communication.", turnaround: "5–14 days", portfolio: ["Title Sequences", "Lower Thirds"], features: ["Kinetic Typography", "Lower Thirds", "Logo Animation", "Transitions"], price: "$359+" },
+    'commercials': { category: "Media Production", title: "Commercial Production", desc: "Compelling video production from scripting to post-production tailored for digital ads and TV.", whyChoose: "A masterful commercial has the unique power to completely transform your business image. BIZBLOOMS produces high-quality commercial content tailored to your brand message and target audience. From concept development and scripting to filming, editing, and post-production, we create compelling commercials that effectively communicate your value and strengthen your brand presence.", turnaround: "10–25 days", portfolio: ["TV Commercial", "Digital Ad"], features: ["Scriptwriting", "Filming", "Editing", "Color Grading"], price: "$2499+" },
+    'writing': { category: "Publishing & Writing", title: "Professional Writing", desc: "End-to-end research, structuring, and digital manuscript writing tailored to your brand voice.", whyChoose: "Premium web or book copy establishes your brand as the absolute authority in your niche. BIZBLOOMS provides end-to-end author book writing services tailored to your ideas and goals. From concept development and research to writing, editing, and final manuscript preparation, we transform your vision into a professionally structured book that reflects your voice.", turnaround: "4–10 weeks", portfolio: ["Blog Posts", "Articles"], features: ["Research", "Outline", "Drafting", "Revisions"], price: "$748+" },
+    'ghostwriting': { category: "Publishing & Writing", title: "Ghostwriting", desc: "Confidential writing services transforming your concepts and notes into polished, original content.", whyChoose: "You possess industry-defining insights, but finding extensive time to draft a book can be impossible. BIZBLOOMS offers confidential and professional ghostwriting services tailored to your ideas and goals. Our team transforms your concepts, notes, and vision into well-structured, engaging content that reflects your voice while ensuring quality, clarity, and originality.", turnaround: "4–12 weeks", portfolio: ["E-Books", "Articles"], features: ["NDA Protected", "Voice Matching", "Editing", "Formatting"], price: "$1299+" },
+    'editing': { category: "Publishing & Writing", title: "Editing Services", desc: "Deep grammatical refinement, structural tuning, and proofreading for pristine readability.", whyChoose: "Even the best writers benefit from an objective, professional eye. BIZBLOOMS provides professional editing services focused on clarity, consistency, and quality. We refine your content by correcting grammar, improving structure, and enhancing tone to ensure your message is polished, impactful, and aligned with your brand voice.", turnaround: "2–6 days", portfolio: ["Manuscript Editing", "Proofreading"], features: ["Grammar", "Clarity", "Consistency", "Style Guide"], price: "$199+" },
+    'formatting': { category: "Publishing & Writing", title: "Formatting", desc: "Organizing spacing, font choices, layouts, and alignments for clean digital or print presentation.", whyChoose: "Brilliant writing can be completely overshadowed by clumsy formatting. BIZBLOOMS provides professional formatting services that ensure your content is visually appealing and well-structured. We organize layouts, align styles, and standardize designs to create polished documents that reflect your brand identity and improve readability.", turnaround: "1–4 days", portfolio: ["E-Book Formatting", "Print Layout"], features: ["ePub/Mobi", "Print PDF", "Table of Contents", "Hyphenation"], price: "$139+" },
+    'cover-design': { category: "Publishing & Writing", title: "Cover Design", desc: "Bespoke digital and print cover art combining typography and imagery to maximize clicks.", whyChoose: "Audiences absolutely judge digital publications by their covers at first glance. BIZBLOOMS creates high-quality, custom cover designs tailored to your brand identity and content. We focus on modern, eye-catching visuals that communicate your message clearly and make your publication stand out in a competitive market.", turnaround: "2–6 days", portfolio: ["E-Book Covers", "Print Covers"], features: ["3D Mockup", "Typography", "Stock Images", "Source Files"], price: "$169+" },
+    'business-websites': { category: "Website Development", title: "Business Websites", desc: "Bespoke, responsive corporate websites engineered to anchor your online presence and capture leads.", whyChoose: "Your corporate website is your primary global headquarters online—it should work as hard as your best sales representative. We develop responsive, hyper-fast, bespoke business sites built on modern, secure frameworks. Every layout we deploy is intentionally optimized for intuitive user experience, clean aesthetics, and maximizing lead captures.", turnaround: "15-20 Days", portfolio: ["Corporate Site", "Portfolio"], features: ["CMS", "Mobile Optimized", "SEO Ready", "Contact Forms"], price: "$1599+" },
+    'ecommerce': { category: "Website Development", title: "E-Commerce Platforms", desc: "Robust digital storefronts with secure checkouts and streamlined inventory systems.", whyChoose: "Operating a successful digital store requires flawless security, fast page loading, and an effortless checkout experience. We build robust, scalable e-commerce systems equipped with advanced inventory logistics tracking, secure multi-currency payment gateways, and highly optimized conversion funnels built to minimize cart abandonment.", turnaround: "20-30 Days", portfolio: ["Online Store", "Dropshipping"], features: ["Product Catalog", "Payment Gateway", "Shipping Calc", "Admin Panel"], price: "$2699+" },
+    'mobile-app': { category: "Mobile Applications", title: "Mobile Application", desc: "High-performance native or cross-platform iOS and Android apps with intuitive UI/UX workflows.", whyChoose: "With mobile interactions dominating global internet traffic, a native app places your business directly into your customer's pocket. BIZBLOOMS develops high-performance mobile applications tailored to your business needs. We focus on user-friendly design, smooth functionality, strong security, and scalable architecture to ensure your app delivers a seamless experience across Android and iOS platforms.", turnaround: "15–45 days", portfolio: ["iOS Apps", "Android Apps"], features: ["UI/UX Design", "Push Notifications", "API Ready", "Store Deployment"], price: "$4999+" },
+    'crm-development': { category: "CRM Solutions", title: "CRM Development", desc: "Bespoke system architecture built to manage workflows, tracking data, and operations under one engine.", whyChoose: "Off-the-shelf software packages often force you to awkwardly reinvent your internal operational workflows. BIZBLOOMS builds custom CRM solutions tailored to your business workflow and industry needs. We focus on automation, data management, user-friendly dashboards, and scalable architecture to help you improve efficiency, strengthen customer relationships, and drive business growth.", turnaround: "15–40 days", portfolio: ["Custom CRM", "Industry CRM"], features: ["Lead Tracking", "Reports", "Automation", "Integrations"], price: "$5999+" }
+        };
+
+        // Add other required service stubs (to avoid missing references)
+        const additionalServices = ['crm-implementation', 'lead-management', 'app-maintenance', 'app-deployment', 'cloud-hosting', 'domain-management', 'security-ssl', 'maintenance-support', 'api-integration', 'custom-development', 'landing-pages', 'website-redesign', 'maintenance'];
+        additionalServices.forEach(svc => {
+            if(!allServices[svc]) allServices[svc] = { category: "Enterprise Solutions", title: svc.replace('-',' ').replace(/\b\w/g, l => l.toUpperCase()), desc: "Premium corporate-grade solution tailored to your business needs.", whyChoose: "BizBlooms delivers unmatched quality and strategic insight for complex business challenges.", turnaround: "Varies by scope", features: ["Consultation", "Custom Strategy", "Implementation", "Support"], price: "Contact for pricing" };
+        });
+        
+        const servicePagesContainer = document.getElementById('service-pages-container');
+        for (const [id, data] of Object.entries(allServices)) {
+            const pageDiv = document.createElement('div');
+            pageDiv.id = `page-${id}`;
+            pageDiv.className = 'page';
+            pageDiv.innerHTML = generateModernServiceHTML(id, data);
+            servicePagesContainer.appendChild(pageDiv);
+        }
+        
+        // Create contact page if missing
+        if(!document.getElementById('page-contact')) {
+            const contactDiv = document.createElement('div');
+            contactDiv.id = 'page-contact';
+            contactDiv.className = 'page';
+            contactDiv.innerHTML = `<div class="bg-white min-h-screen"><div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]"><button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>Back</button></div><div class="service-gradient-bg text-white py-28 text-center"><h1 class="text-5xl font-bold">Let's Connect</h1><p class="text-zinc-300 mt-4">contactus@bizblooms.com | +971 56 841 0679</p></div><div class="max-w-2xl mx-auto py-16 px-6"><form class="space-y-6" onsubmit="event.preventDefault(); window.open('https://wa.me/971567346526?text='+encodeURIComponent('New inquiry'),'_blank');"><input type="text" placeholder="Full name" class="w-full border p-3 rounded-lg"><input type="email" placeholder="Email" class="w-full border p-3 rounded-lg"><textarea rows="4" placeholder="Project details" class="w-full border p-3 rounded-lg"></textarea><button type="submit" class="bg-black text-white py-3 w-full rounded-lg font-bold">Send via WhatsApp</button></form></div></div>`;
+            servicePagesContainer.appendChild(contactDiv);
+        }
+        
+        window.showPage = function(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            if (pageId === 'home') {
+                document.getElementById('page-home').classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                return;
+            }
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else {
+                document.getElementById('page-home').classList.add('active');
+            }
+        };
+        
+        window.nextLogoSlide = nextLogoSlide;
+        window.prevLogoSlide = prevLogoSlide;
+        window.handleInquiry = function(e, title) { e.preventDefault(); window.open(`https://wa.me/971567346526?text=*${title}* Inquiry`, '_blank'); };
+    </script>
+<script>
+    // Global slideshow functions with auto‑advance
+    window.prevWorkSample = function(slideshowId) {
+        var track = document.getElementById(slideshowId);
+        if (!track) return;
+        var currentIdx = parseInt(track.getAttribute('data-current') || '0');
+        var total = track.children.length;
+        currentIdx = (currentIdx - 1 + total) % total;
+        goToSlide(slideshowId, currentIdx, total);
+        resetAutoSlide(slideshowId);
+    };
+    
+    window.nextWorkSample = function(slideshowId) {
+        var track = document.getElementById(slideshowId);
+        if (!track) return;
+        var currentIdx = parseInt(track.getAttribute('data-current') || '0');
+        var total = track.children.length;
+        currentIdx = (currentIdx + 1) % total;
+        goToSlide(slideshowId, currentIdx, total);
+        resetAutoSlide(slideshowId);
+    };
+    
+    function goToSlide(slideshowId, newIdx, total) {
+        var track = document.getElementById(slideshowId);
+        if (!track) return;
+        track.style.transform = 'translateX(-' + (newIdx * 100) + '%)';
+        track.setAttribute('data-current', newIdx);
+        updateDotsForSlideshow(slideshowId, newIdx, total);
+    }
+    
+    function updateDotsForSlideshow(slideshowId, currentIdx, total) {
+        var dotsDiv = document.getElementById('dots-' + slideshowId);
+        if (!dotsDiv) return;
+        dotsDiv.innerHTML = '';
+        for (var i = 0; i < total; i++) {
+            var dot = document.createElement('button');
+            dot.className = 'h-2 rounded-full transition-all ' + (i === currentIdx ? 'bg-amber-500 w-6' : 'bg-zinc-300 w-2');
+            dot.onclick = (function(index) {
+                return function() {
+                    var track = document.getElementById(slideshowId);
+                    if (track) {
+                        var totalSlides = track.children.length;
+                        goToSlide(slideshowId, index, totalSlides);
+                        resetAutoSlide(slideshowId);
+                    }
+                };
+            })(i);
+            dotsDiv.appendChild(dot);
+        }
+    }
+    
+    // Auto‑slide variables
+    var autoSlideIntervals = {};
+    
+    function startAutoSlide(slideshowId) {
+        if (autoSlideIntervals[slideshowId]) clearInterval(autoSlideIntervals[slideshowId]);
+        autoSlideIntervals[slideshowId] = setInterval(function() {
+            var track = document.getElementById(slideshowId);
+            if (track && track.children.length > 0) {
+                var currentIdx = parseInt(track.getAttribute('data-current') || '0');
+                var total = track.children.length;
+                var nextIdx = (currentIdx + 1) % total;
+                goToSlide(slideshowId, nextIdx, total);
+            }
+        }, 5000); // Change slide every 5 seconds
+    }
+    
+    function resetAutoSlide(slideshowId) {
+        if (autoSlideIntervals[slideshowId]) {
+            clearInterval(autoSlideIntervals[slideshowId]);
+            startAutoSlide(slideshowId);
+        }
+    }
+    
+    function initAllSlideshows() {
+        document.querySelectorAll('[id^="samples-"]').forEach(function(track) {
+            var slideshowId = track.id;
+            var total = track.children.length;
+            if (total > 0) {
+                track.setAttribute('data-current', '0');
+                track.style.transform = 'translateX(0%)';
+                updateDotsForSlideshow(slideshowId, 0, total);
+                startAutoSlide(slideshowId);
+            }
+        });
+    }
+    
+    // Run when page loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAllSlideshows);
+    } else {
+        initAllSlideshows();
+    }
+    
+    // Also re‑init after showPage() switches to a service page
+    var originalShowPage = window.showPage;
+    window.showPage = function(pageId) {
+        originalShowPage(pageId);
+        setTimeout(initAllSlideshows, 100);
+    };
+</script>
+</body>
+</html>

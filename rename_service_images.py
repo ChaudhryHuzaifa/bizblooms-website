@@ -16,12 +16,11 @@ def get_image_files(source_folder):
     extensions = ('.jpg', '.jpeg', '.png', '.webp', '.bmp', '.tiff')
     files = [f for f in os.listdir(source_folder) if f.lower().endswith(extensions)]
     files.sort()
-    if len(files) != 7:
-        print(f"⚠️ Warning: Found {len(files)} images in '{source_folder}', expected 7.")
-        proceed = input("Continue anyway? (y/n): ").strip().lower()
-        if proceed != 'y':
-            exit()
-    return files[:7]
+    if not files:
+        print(f"❌ No image files found in '{source_folder}'.")
+        return []
+    print(f"📸 Found {len(files)} image(s) in '{source_folder}'.")
+    return files
 
 def convert_to_jpg(input_path, output_path):
     """Convert any image to JPG (RGB, white background for transparency)."""
@@ -29,9 +28,7 @@ def convert_to_jpg(input_path, output_path):
         with Image.open(input_path) as img:
             # Convert RGBA to RGB (fill transparent areas with white)
             if img.mode in ('RGBA', 'LA', 'P'):
-                # Create a white background
                 rgb_img = Image.new('RGB', img.size, (255, 255, 255))
-                # Paste the image using alpha as mask if available
                 if img.mode == 'RGBA':
                     rgb_img.paste(img, mask=img.split()[-1])
                 elif img.mode == 'P':
@@ -49,8 +46,9 @@ def convert_to_jpg(input_path, output_path):
         return False
 
 def rename_and_convert(service_id, source_folder, dest_folder, image_files):
-    """Convert each image to JPG and save as service-id-N.jpg."""
+    """Convert each image to JPG and save as service-id-N.jpg (N from 1 to total)."""
     converted = []
+    total = len(image_files)
     for idx, old_name in enumerate(image_files, start=1):
         old_path = Path(source_folder) / old_name
         new_name = f"{service_id}-{idx}.jpg"
@@ -70,17 +68,17 @@ def rename_and_convert(service_id, source_folder, dest_folder, image_files):
         else:
             print(f"❌ Failed to convert {old_name}")
 
-    print(f"\n📦 Done! {len(converted)} images converted to JPG for service '{service_id}'.")
+    print(f"\n📦 Done! {len(converted)} image(s) converted to JPG for service '{service_id}'.")
     print(f"   Destination: {dest_folder}")
 
 def main():
     print("=" * 60)
-    print("📸 Service Image Converter → JPG & Renamer")
+    print("📸 Service Image Converter → JPG & Renamer (any number of images)")
     print("=" * 60)
 
     # Source folder (where your raw images are)
     default_source = "source_images"
-    source = input(f"Source folder containing the 7 images (default: '{default_source}'): ").strip()
+    source = input(f"Source folder containing the images (default: '{default_source}'): ").strip()
     if not source:
         source = default_source
     if not os.path.isdir(source):
@@ -102,10 +100,9 @@ def main():
     # Get image files from source
     image_files = get_image_files(source)
     if not image_files:
-        print("❌ No image files found in source folder.")
         return
 
-    print(f"\n📂 Found {len(image_files)} images:")
+    print(f"\n📂 Found {len(image_files)} image(s):")
     for f in image_files:
         print(f"   - {f}")
 

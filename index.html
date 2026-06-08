@@ -1276,15 +1276,18 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
             return `
             <div class="bg-white min-h-screen">
                 <!-- Sophisticated Back Button -->
-                <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
-                    <button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm font-medium hover:opacity-90 transition-all duration-300">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
-                        Back to Home
-                    </button>
-                </div>
-                
+                            
                 <!-- Hero Section - Premium Dark Gradient -->
                 <div class="service-gradient-bg text-white py-28 lg:py-36 relative">
+    <div class="absolute top-0 left-0 right-0 z-20 pt-6 pb-2 px-4 sm:px-6">
+        <button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm font-medium hover:opacity-90 transition-all duration-300">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            <span class="sr-only">Back to Home</span>
+        </button>
+    </div>
                     <div class="max-w-7xl mx-auto px-6 relative z-10">
                         <div class="max-w-3xl" data-aos="fade-up">
                             <span class="feature-badge inline-block mb-6">${s.category}</span>
@@ -1344,7 +1347,7 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
         <div class="relative max-w-5xl mx-auto">
             <div class="overflow-hidden rounded-2xl">
                 <div id="${slideshowId}" class="flex transition-transform duration-500 ease-in-out">
-                    ${(() => {
+                   ${(() => {
     // Group images: first slide 4 images, second slide 4 images (total 8)
     const slides = [];
     if (workSampleImages.length >= 4) {
@@ -1418,14 +1421,81 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
         }
         
         // Create contact page if missing
-        if(!document.getElementById('page-contact')) {
-            const contactDiv = document.createElement('div');
-            contactDiv.id = 'page-contact';
-            contactDiv.className = 'page';
-            contactDiv.innerHTML = `<div class="bg-white min-h-screen"><div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]"><button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>Back</button></div><div class="service-gradient-bg text-white py-28 text-center"><h1 class="text-5xl font-bold">Let's Connect</h1><p class="text-zinc-300 mt-4">contactus@bizblooms.com | +971 56 841 0679</p></div><div class="max-w-2xl mx-auto py-16 px-6"><form class="space-y-6" onsubmit="event.preventDefault(); window.open('https://wa.me/971567346526?text='+encodeURIComponent('New inquiry'),'_blank');"><input type="text" placeholder="Full name" class="w-full border p-3 rounded-lg"><input type="email" placeholder="Email" class="w-full border p-3 rounded-lg"><textarea rows="4" placeholder="Project details" class="w-full border p-3 rounded-lg"></textarea><button type="submit" class="bg-black text-white py-3 w-full rounded-lg font-bold">Send via WhatsApp</button></form></div></div>`;
-            servicePagesContainer.appendChild(contactDiv);
-        }
-        
+        // Create contact page – redesigned corporate email form (no inline script)
+if(!document.getElementById('page-contact')) {
+    const contactDiv = document.createElement('div');
+    contactDiv.id = 'page-contact';
+    contactDiv.className = 'page';
+    contactDiv.innerHTML = `
+<div class="bg-white min-h-screen">
+    <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+        <button onclick="event.preventDefault(); showPage('home')" style="color: #FACC15;" class="group inline-flex items-center gap-2 text-sm font-medium hover:opacity-80 transition-all">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Back to Home
+        </button>
+    </div>
+
+    <div class="service-gradient-bg text-white py-20 lg:py-28 relative">
+        <div class="max-w-7xl mx-auto px-6 text-center relative z-10">
+            <span class="feature-badge inline-block mb-4">GET IN TOUCH</span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight">Let’s Work Together</h1>
+            <div class="accent-line mx-auto my-6"></div>
+            <p class="text-zinc-300 max-w-2xl mx-auto text-lg">Have a project in mind? We’re ready to bring your ideas to life. Fill out the form below and we’ll get back to you within 24 hours.</p>
+        </div>
+    </div>
+
+    <div class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-12 lg:gap-16">
+            <div data-aos="fade-right">
+                <div class="inline-flex items-center gap-2 bg-amber-50 text-amber-600 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full mb-6">Reach us</div>
+                <h2 class="text-3xl font-bold text-zinc-900 mb-6">Let’s start a conversation</h2>
+                <p class="text-zinc-600 mb-8">Whether you have a question, a project proposal, or just want to say hello – we’d love to hear from you.</p>
+                <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                        <div><h3 class="font-bold text-zinc-900">Email us</h3><a href="mailto:contactus@bizblooms.com" class="text-zinc-600 hover:text-amber-500">contactus@bizblooms.com</a></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                        <div><h3 class="font-bold text-zinc-900">Call us</h3><a href="tel:+971568410679" class="text-zinc-600 hover:text-amber-500">+971 56 841 0679</a></div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center flex-shrink-0"><svg class="w-5 h-5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg></div>
+                        <div><h3 class="font-bold text-zinc-900">Visit us</h3><p class="text-zinc-600">Dubai, United Arab Emirates</p></div>
+                    </div>
+                </div>
+            </div>
+            <div data-aos="fade-left">
+                <div class="bg-zinc-50 rounded-2xl p-6 lg:p-8 shadow-sm border border-zinc-100">
+                    <h3 class="text-xl font-bold text-zinc-900 mb-6">Send us a message</h3>
+                    <form id="contact-form" class="space-y-5" onsubmit="sendContactEmail(event)">
+                        <div><label class="block text-sm font-medium text-zinc-700 mb-1">Full name *</label><input type="text" id="contact-name" required class="w-full px-4 py-3 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-amber-500"></div>
+                        <div><label class="block text-sm font-medium text-zinc-700 mb-1">Email address *</label><input type="email" id="contact-email" required class="w-full px-4 py-3 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-amber-500"></div>
+                        <div><label class="block text-sm font-medium text-zinc-700 mb-1">Phone number</label><input type="tel" id="contact-phone" class="w-full px-4 py-3 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-amber-500"></div>
+                        <div><label class="block text-sm font-medium text-zinc-700 mb-1">Message *</label><textarea id="contact-message" rows="5" required class="w-full px-4 py-3 border border-zinc-200 rounded-xl focus:ring-2 focus:ring-amber-500"></textarea></div>
+                        <button type="submit" class="w-full bg-[#FACC15] text-black font-bold py-3.5 rounded-xl hover:bg-black hover:text-[#FACC15] transition-all duration-300 shadow-md">Send Message →</button>
+                    </form>
+                    <p class="text-xs text-zinc-500 text-center mt-4">We’ll respond within 24 hours. Your data is safe with us.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="py-16 border-t border-zinc-100 bg-white">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="inline-flex items-center gap-2 bg-white text-zinc-700 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm mb-6">Our Location</div>
+            <h2 class="text-3xl font-bold mb-4">Visit Our <span class="text-amber-500">Office</span></h2>
+            <div class="w-full h-64 rounded-2xl overflow-hidden shadow-md mt-6">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d231238.56893487377!2d55.12319355!3d25.20484935!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3e5f43496ad9c645%3A0xbde66e5084293482!2sDubai%2C%20United%20Arab%20Emirates!5e0!3m2!1sen!2s!4v1710000000000!5m2!1sen!2s" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </div>
+</div>`;
+    servicePagesContainer.appendChild(contactDiv);
+}    
         window.showPage = function(pageId) {
             document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
             if (pageId === 'home') {
@@ -1546,6 +1616,22 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
         originalShowPage(pageId);
         setTimeout(initAllSlideshows, 100);
     };
+// Email function for contact page
+window.sendContactEmail = function(event) {
+    event.preventDefault();
+    var name = document.getElementById('contact-name').value;
+    var email = document.getElementById('contact-email').value;
+    var phone = document.getElementById('contact-phone').value;
+    var message = document.getElementById('contact-message').value;
+    var subject = "New inquiry from " + name;
+    var body = "Name: " + name + "%0A";
+    body += "Email: " + email + "%0A";
+    if (phone) body += "Phone: " + phone + "%0A";
+    body += "%0A%0A" + message;
+    window.location.href = "mailto:contactus@bizblooms.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    alert("Your email client will open. Please send the message to complete your inquiry.");
+    document.getElementById('contact-form').reset();
+};
 </script>
 <script>
     // --- Mobile Menu Logic ---

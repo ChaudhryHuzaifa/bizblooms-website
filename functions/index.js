@@ -1,60 +1,66 @@
-const functions = require("firebase-functions");
-const admin = require("firebase-admin");
-const axios = require("axios");
-
+const functions = require('firebase-functions');
+const admin = require('firebase-admin');
 admin.initializeApp();
 
-const BOT_TOKEN = functions.config().telegram.bot_token;
-const ADMIN_CHAT_ID = functions.config().telegram.chat_id;
-const TELEGRAM_API = `https://api.telegram.org/bot${BOT_TOKEN}`;
+const db = admin.database();
 
-exports.telegramTwoWay = functions.database
-    .ref("/chatMessages/{sessionId}/{messageId}")
+/**
+ * Trigger when a new message is added under /messages/{chatId}
+ */
+exports.onNewMessage = functions.database
+    .ref('/messages/{chatId}/{messageId}')
     .onCreate(async (snapshot, context) => {
         const message = snapshot.val();
-        const sessionId = context.params.sessionId;
+        // Only send notification for user messages, not admin replies
+        if (message.sender !== 'user') return null;
 
-        // Visitor message → send Telegram notification
-        if (message.sender === "user") {
-            const alertText = "🔔 *New chat message*\n"
-                + "*Session:* `" + sessionId + "`\n"
-                + "*Message:* " + message.text + "\n\n"
-                + "_Reply directly to this message._";
-            await axios.post(TELEGRAM_API + "/sendMessage", {
-                chat_id: ADMIN_CHAT_ID,
-                text: alertText,
-                parse_mode: "Markdown",
-                reply_markup: JSON.stringify({ force_reply: true }),
-            });
+        const chatId = context.params.chatId;
+
+        // Get visitor name from the chat record
+        let visitorName = 'A visitor';
+        try {
+            const chatSnap = await db.ref(`chats/${chatId}`).once('value');
+            const chat = chatSnap.val();
+            if (chat && chat.visitorName) visitorName = chat.visitorName;
+        } catch (err) {
+            functions.logger.warn('Could not fetch visitor name:', err);
         }
 
-        // Admin reply (coming from Telegram) → send back to website visitor
-        if (message.sender === "admin") {
-            const sessionRef = admin.database().ref("/chatMessages/" + sessionId);
-            await sessionRef.push({
-                text: message.text,
-                timestamp: Date.now(),
-                sender: "bot",
-            });
+        // Get admin FCM token (stored at admins/admin1/token)
+        let adminToken = null;
+        try {
+            const tokenSnap = await db.ref('admins/admin1/token').once('value');
+            adminToken = tokenSnap.val();
+        } catch (err) {
+            functions.logger.warn('Could not fetch admin token:', err);
+        }
+
+        if (!adminToken) {
+            functions.logger.log('No admin token found');
+            return null;
+        }
+
+        const payload = {
+            notification: {
+                title: `New message from ${visitorName}`,
+                body: message.text.length > 100 ? message.text.slice(0, 97) + '...' : message.text,
+                click_action: '/admin/chat'
+            },
+            data: {
+                chatId: chatId,
+                visitorName: visitorName
+            }
+        };
+
+        try {
+            await admin.messaging().send({ token: adminToken, ...payload });
+            functions.logger.log('Notification sent to admin');
+        } catch (err) {
+            functions.logger.error('FCM send error:', err);
+            // If token is invalid, remove it from database
+            if (err.code === 'messaging/invalid-registration-token') {
+                await db.ref('admins/admin1/token').remove();
+            }
         }
         return null;
     });
-
-exports.telegramWebhook = functions.https.onRequest(async (req, res) => {
-    const update = req.body;
-    if (update.message && update.message.reply_to_message
-        && update.message.from.id.toString() === ADMIN_CHAT_ID) {
-        const originalText = update.message.reply_to_message.text;
-        const sessionMatch = originalText.match(/Session:\s*`([^`]+)`/);
-        if (sessionMatch) {
-            const sessionId = sessionMatch[1];
-            const adminReply = update.message.text;
-            await admin.database().ref("/chatMessages/" + sessionId).push({
-                text: adminReply,
-                timestamp: Date.now(),
-                sender: "admin",
-            });
-        }
-    }
-    res.sendStatus(200);
-});

@@ -1715,9 +1715,11 @@ window.sendContactEmail = function(event) {
     });
 </script>
 <!-- ========== CUSTOM CHAT WIDGET (Firebase Realtime) ========== -->
-<!-- ========== CHAT WIDGET - FULL FIREBASE CHAT + PUSH NOTIFICATIONS ========== -->
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
 <style>
-    #biz-chat-bubble {
+    #simple-chat-bubble {
         position: fixed;
         bottom: 24px;
         right: 24px;
@@ -1730,11 +1732,15 @@ window.sendContactEmail = function(event) {
         align-items: center;
         justify-content: center;
         box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        z-index: 10000;
+        z-index: 999999;
+        font-size: 28px;
         transition: transform 0.2s;
     }
-    #biz-chat-bubble:hover { transform: scale(1.05); background: #eab308; }
-    #biz-chat-window {
+    #simple-chat-bubble:hover {
+        transform: scale(1.05);
+        background: #eab308;
+    }
+    #simple-chat-window {
         position: fixed;
         bottom: 96px;
         right: 24px;
@@ -1746,10 +1752,12 @@ window.sendContactEmail = function(event) {
         display: none;
         flex-direction: column;
         overflow: hidden;
-        z-index: 10001;
+        z-index: 999999;
     }
-    #biz-chat-window.open { display: flex; }
-    .biz-chat-header {
+    #simple-chat-window.open {
+        display: flex !important;
+    }
+    .simple-chat-header {
         background: #0A0A0A;
         color: white;
         padding: 16px;
@@ -1758,15 +1766,15 @@ window.sendContactEmail = function(event) {
         align-items: center;
         border-bottom: 1px solid #FACC15;
     }
-    .biz-chat-header h3 { margin: 0; font-size: 1rem; }
-    .biz-chat-header button {
+    .simple-chat-header h3 { margin: 0; font-size: 1rem; }
+    .simple-chat-header button {
         background: none;
         border: none;
         color: #9ca3af;
         cursor: pointer;
         font-size: 1.2rem;
     }
-    .biz-chat-messages {
+    .simple-chat-messages {
         flex: 1;
         overflow-y: auto;
         padding: 16px;
@@ -1775,31 +1783,32 @@ window.sendContactEmail = function(event) {
         flex-direction: column;
         gap: 12px;
     }
-    .biz-message {
+    .simple-message {
         max-width: 80%;
         padding: 8px 12px;
         border-radius: 18px;
         font-size: 0.85rem;
+        word-break: break-word;
     }
-    .biz-message.user {
+    .simple-message.user {
         background: #FACC15;
         color: #000;
         align-self: flex-end;
         border-bottom-right-radius: 4px;
     }
-    .biz-message.admin {
+    .simple-message.admin {
         background: #e5e7eb;
         color: #1f2937;
         align-self: flex-start;
         border-bottom-left-radius: 4px;
     }
-    .biz-chat-input {
+    .simple-chat-input {
         display: flex;
         padding: 12px;
         border-top: 1px solid #e5e7eb;
         background: white;
     }
-    .biz-chat-input input {
+    .simple-chat-input input {
         flex: 1;
         border: 1px solid #e5e7eb;
         border-radius: 24px;
@@ -1807,7 +1816,7 @@ window.sendContactEmail = function(event) {
         outline: none;
         font-size: 0.85rem;
     }
-    .biz-chat-input button {
+    .simple-chat-input button {
         background: #FACC15;
         border: none;
         border-radius: 24px;
@@ -1817,106 +1826,75 @@ window.sendContactEmail = function(event) {
         font-weight: bold;
     }
     @media (max-width: 480px) {
-        #biz-chat-window { width: calc(100vw - 32px); right: 16px; bottom: 80px; }
+        #simple-chat-window { width: calc(100vw - 32px); right: 16px; bottom: 80px; }
     }
 </style>
 
-<div id="biz-chat-bubble">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-    </svg>
-</div>
-<div id="biz-chat-window">
-    <div class="biz-chat-header">
+<div id="simple-chat-bubble">💬</div>
+<div id="simple-chat-window">
+    <div class="simple-chat-header">
         <h3>BizBlooms Support</h3>
-        <button id="biz-close-chat">✕</button>
+        <button id="simple-close-chat">✕</button>
     </div>
-    <div class="biz-chat-messages" id="biz-chat-messages"></div>
-    <div class="biz-chat-input">
-        <input type="text" id="biz-chat-input" placeholder="Type your message...">
-        <button id="biz-send-chat">Send</button>
+    <div class="simple-chat-messages" id="simple-chat-messages"></div>
+    <div class="simple-chat-input">
+        <input type="text" id="simple-chat-input" placeholder="Type your message..." autocomplete="off">
+        <button id="simple-send-chat">Send</button>
     </div>
 </div>
 
 <script>
-    // --- Open/Close (working) ---
-    const bubble = document.getElementById('biz-chat-bubble');
-    const chatWin = document.getElementById('biz-chat-window');
-    const closeChat = document.getElementById('biz-close-chat');
-    bubble.onclick = () => chatWin.classList.add('open');
-    closeChat.onclick = () => chatWin.classList.remove('open');
+    (function() {
+        // 1. FIREBASE INITIALIZATION
+        const firebaseConfig = {
+            apiKey: "AIzaSyDSruMdz78WfZW0lrEGx1koy4IzhP8z3DQ",
+            authDomain: "bizblooms-chat.firebaseapp.com",
+            databaseURL: "https://bizblooms-chat-default-rtdb.firebaseio.com",
+            projectId: "bizblooms-chat",
+            storageBucket: "bizblooms-chat.firebasestorage.app",
+            messagingSenderId: "252646417654",
+            appId: "1:252646417654:web:29b4e8b97474ae72b478d7"
+        };
 
-    // --- Firebase Chat Logic (full) ---
-    if (typeof firebase !== 'undefined') {
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
         const db = firebase.database();
-        const auth = firebase.auth();
-        const messaging = firebase.messaging();
 
-        // Visitor session
-        let sessionId = localStorage.getItem('bizChatSession');
-        if (!sessionId) {
-            sessionId = 'visitor_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
-            localStorage.setItem('bizChatSession', sessionId);
-        }
-        let visitorName = localStorage.getItem('bizChatName');
-        if (!visitorName) {
-            visitorName = 'Guest_' + Math.floor(Math.random() * 10000);
-            localStorage.setItem('bizChatName', visitorName);
+        // 2. VISITOR SESSION MANAGEMENT
+        let chatId = localStorage.getItem('bizblooms_chat_id');
+        if (!chatId) {
+            chatId = 'visitor_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+            localStorage.setItem('bizblooms_chat_id', chatId);
         }
 
-        // Create chat entry
-        const chatRef = db.ref(`chats/${sessionId}`);
-        chatRef.once('value', (snap) => {
-            if (!snap.exists()) {
-                chatRef.set({
-                    visitorId: sessionId,
-                    visitorName: visitorName,
-                    status: 'active',
-                    createdAt: Date.now(),
-                    lastMessage: '',
-                    unreadCount: 0
-                });
-            } else {
-                chatRef.update({ visitorName: visitorName });
-            }
-        });
+        // 3. UI ELEMENTS
+        var bubble = document.getElementById('simple-chat-bubble');
+        var windowDiv = document.getElementById('simple-chat-window');
+        var closeBtn = document.getElementById('simple-close-chat');
+        const sendBtn = document.getElementById('simple-send-chat');
+        const inputField = document.getElementById('simple-chat-input');
+        const messagesDiv = document.getElementById('simple-chat-messages');
 
-        // Listen for messages
-        const messagesRef = db.ref(`messages/${sessionId}`).orderByChild('timestamp');
-        messagesRef.on('child_added', (snapshot) => {
-            const msg = snapshot.val();
-            const msgDiv = document.createElement('div');
-            msgDiv.className = `biz-message ${msg.sender === 'user' ? 'user' : 'admin'}`;
-            const time = new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            msgDiv.innerHTML = `<div>${escapeHtml(msg.text)}<div style="font-size:10px; opacity:0.7; margin-top:4px;">${time}</div></div>`;
-            document.getElementById('biz-chat-messages').appendChild(msgDiv);
-            document.getElementById('biz-chat-messages').scrollTop = document.getElementById('biz-chat-messages').scrollHeight;
-            if (msg.sender === 'admin') {
-                chatRef.child('unreadCount').set(0);
-            }
-        });
-
-        // Send message
-        const sendBtn = document.getElementById('biz-send-chat');
-        const input = document.getElementById('biz-chat-input');
-        function sendMessage() {
-            const text = input.value.trim();
-            if (!text) return;
-            const newMsgRef = db.ref(`messages/${sessionId}`).push();
-            newMsgRef.set({
-                text: text,
-                sender: 'user',
-                timestamp: Date.now(),
-                chatId: sessionId
-            }).then(() => {
-                input.value = '';
-                chatRef.update({ lastMessage: text, lastMessageTime: Date.now(), unreadCount: 0 });
+        // 4. UI OPEN/CLOSE LOGIC
+        if (bubble && windowDiv && closeBtn) {
+            bubble.addEventListener('click', function(e) {
+                e.preventDefault();
+                windowDiv.classList.add('open');
+                // Brief delay allows browser layout adjustment before triggering the scroll calculation
+                setTimeout(function() {
+                    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+                }, 50);
+            });
+            closeBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                windowDiv.classList.remove('open');
             });
         }
-        sendBtn.onclick = sendMessage;
-        input.onkeypress = (e) => { if (e.key === 'Enter') sendMessage(); };
 
+        // Helper to prevent script injection strings
         function escapeHtml(str) {
+            if (!str) return '';
             return str.replace(/[&<>]/g, function(m) {
                 if (m === '&') return '&amp;';
                 if (m === '<') return '&lt;';
@@ -1925,143 +1903,55 @@ window.sendContactEmail = function(event) {
             });
         }
 
-        // ========== ADMIN DASHBOARD (only at /admin/chat) with PUSH NOTIFICATIONS ==========
-        if (window.location.pathname === '/admin/chat') {
-            document.getElementById('biz-chat-bubble').style.display = 'none';
-            let adminDiv = document.getElementById('bizAdminDashboard');
-            if (!adminDiv) {
-                adminDiv = document.createElement('div');
-                adminDiv.id = 'bizAdminDashboard';
-                document.body.appendChild(adminDiv);
-            }
-            adminDiv.innerHTML = `
-                <div class="min-h-screen bg-gray-100">
-                    <div id="adminAuthPanel" class="flex items-center justify-center min-h-screen bg-gray-900">
-                        <div class="bg-white p-6 rounded-xl w-96"><h2 class="text-xl font-bold mb-4">Admin Login</h2><input id="adminEmail" type="email" placeholder="Email" class="w-full border p-2 mb-2"><input id="adminPwd" type="password" placeholder="Password" class="w-full border p-2 mb-4"><button id="adminLoginBtn" class="bg-black text-white w-full py-2 rounded">Login</button><p class="text-xs text-center mt-2">Use your Firebase Auth user</p></div>
-                    </div>
-                    <div id="adminDashPanel" class="hidden flex h-screen">
-                        <div class="w-80 bg-white border-r flex flex-col">
-                            <div class="p-3 bg-black text-white flex justify-between items-center">
-                                <span>Chats</span>
-                                <button id="enablePushBtn" class="text-xs bg-amber-500 text-black px-2 py-1 rounded">Enable Push</button>
-                            </div>
-                            <div id="adminChatList" class="flex-1 overflow-auto"></div>
-                        </div>
-                        <div class="flex-1 flex flex-col">
-                            <div id="adminChatHeader" class="bg-white p-3 border-b">Select a chat</div>
-                            <div id="adminMsgArea" class="flex-1 overflow-auto p-3"></div>
-                            <div class="bg-white p-3 flex"><input id="adminReply" type="text" class="flex-1 border rounded-full px-3 py-1" disabled><button id="adminSendReply" class="bg-amber-400 px-4 ml-2 rounded-full" disabled>Send</button></div>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            const authPanel = document.getElementById('adminAuthPanel');
-            const dashPanel = document.getElementById('adminDashPanel');
-            let currentChatId = null;
-            let msgListener = null;
-
-            // Push notification helper
-            async function initPushNotifications() {
-                if (!auth.currentUser) return;
-                const permission = await Notification.requestPermission();
-                if (permission !== 'granted') {
-                    console.warn('Push permission denied');
-                    return;
-                }
-                try {
-                    const token = await messaging.getToken({
-                        vapidKey: 'BDepy9n-beCUil610ewsSoC0AX43rVzkp7HUoEx9-vzzYvVNjf4qgY25xkF6mBNncVQfMfijQBvF9hDHyE5CwpM'
-                    });
-                    if (token) {
-                        await db.ref(`adminTokens/${auth.currentUser.uid}`).set({ token, updatedAt: Date.now() });
-                        alert('Push notifications enabled!');
-                    }
-                } catch (err) {
-                    console.error('Push error:', err);
-                }
-                messaging.onMessage((payload) => {
-                    new Notification(payload.notification.title, { body: payload.notification.body });
-                });
-            }
-
-            document.getElementById('adminLoginBtn').onclick = async () => {
-                const email = document.getElementById('adminEmail').value;
-                const pwd = document.getElementById('adminPwd').value;
-                try {
-                    await auth.signInWithEmailAndPassword(email, pwd);
-                    authPanel.classList.add('hidden');
-                    dashPanel.classList.remove('hidden');
-                    loadChatList();
-                    initPushNotifications(); // auto enable on login
-                } catch(e) { alert('Login failed: ' + e.message); }
-            };
-            document.getElementById('enablePushBtn').onclick = () => initPushNotifications();
-
-            function loadChatList() {
-                db.ref('chats').on('value', snap => {
-                    const chats = [];
-                    snap.forEach(c => { let val = c.val(); val.id = c.key; chats.push(val); });
-                    chats.sort((a,b)=>(b.lastMessageTime||0)-(a.lastMessageTime||0));
-                    const listDiv = document.getElementById('adminChatList');
-                    listDiv.innerHTML = '';
-                    chats.forEach(chat => {
-                        const div = document.createElement('div');
-                        div.className = `p-3 border-b cursor-pointer hover:bg-gray-100 ${currentChatId===chat.id?'bg-yellow-100':''}`;
-                        div.innerHTML = `<div><b>${escapeHtml(chat.visitorName)}</b> ${chat.unreadCount?`<span class="bg-red-500 text-white rounded-full px-1 text-xs">${chat.unreadCount}</span>`:''}</div><div class="text-xs text-gray-500">${escapeHtml(chat.lastMessage||'')}</div>`;
-                        div.onclick = () => selectChat(chat.id, chat.visitorName);
-                        listDiv.appendChild(div);
-                    });
-                });
-            }
-            function selectChat(chatId, name) {
-                if (msgListener) msgListener.off();
-                currentChatId = chatId;
-                document.getElementById('adminChatHeader').innerHTML = `<b>${escapeHtml(name)}</b>`;
-                const replyInput = document.getElementById('adminReply');
-                const sendReply = document.getElementById('adminSendReply');
-                replyInput.disabled = false;
-                sendReply.disabled = false;
-                const msgQuery = db.ref(`messages/${chatId}`).orderByChild('timestamp');
-                msgListener = msgQuery.on('child_added', snap => {
-                    const msg = snap.val();
-                    const container = document.getElementById('adminMsgArea');
-                    const div = document.createElement('div');
-                    div.className = `flex ${msg.sender==='admin'?'justify-end':'justify-start'} m-2`;
-                    div.innerHTML = `<div class="${msg.sender==='admin'?'bg-amber-400':'bg-white'} p-2 rounded-lg max-w-[70%]">${escapeHtml(msg.text)}<div class="text-[10px] text-gray-500">${new Date(msg.timestamp).toLocaleTimeString()}</div></div>`;
-                    container.appendChild(div);
-                    container.scrollTop = container.scrollHeight;
-                    if (msg.sender === 'user') db.ref(`chats/${chatId}/unreadCount`).set(0);
-                });
-                document.getElementById('adminMsgArea').innerHTML = '';
-                db.ref(`chats/${chatId}/unreadCount`).set(0);
-            }
-            document.getElementById('adminSendReply').onclick = async () => {
-                const reply = document.getElementById('adminReply').value.trim();
-                if (!reply || !currentChatId) return;
-                await db.ref(`messages/${currentChatId}`).push().set({ text: reply, sender: 'admin', timestamp: Date.now(), chatId: currentChatId });
-                await db.ref(`chats/${currentChatId}`).update({ lastMessage: reply, lastMessageTime: Date.now() });
-                document.getElementById('adminReply').value = '';
-            };
-        }
-    } else {
-        console.warn('Firebase not loaded – chat will not persist');
-        // Local fallback
-        const messagesDiv = document.getElementById('biz-chat-messages');
-        const sendBtn = document.getElementById('biz-send-chat');
-        const input = document.getElementById('biz-chat-input');
-        sendBtn.onclick = () => {
-            const text = input.value.trim();
+        // 5. SEND MESSAGE FUNCTION
+        function sendMessage() {
+            const text = inputField.value.trim();
             if (!text) return;
-            const msgDiv = document.createElement('div');
-            msgDiv.className = 'biz-message user';
-            msgDiv.innerText = text;
-            messagesDiv.appendChild(msgDiv);
-            input.value = '';
+
+            const timestamp = Date.now();
+
+            // Push message to log
+            db.ref('messages/' + chatId).push({
+                text: text,
+                sender: 'user',
+                timestamp: timestamp,
+                chatId: chatId
+            });
+
+            // Update active session summary for the admin panel
+            const chatRef = db.ref('chats/' + chatId);
+            chatRef.once('value', function(snapshot) {
+                const currentUnread = (snapshot.exists() && snapshot.val().unreadCount) ? snapshot.val().unreadCount : 0;
+                chatRef.update({
+                    lastMessage: text,
+                    lastMessageTime: timestamp,
+                    visitorName: 'Visitor ' + chatId.substring(8, 12),
+                    unreadCount: currentUnread + 1
+                });
+            });
+
+            inputField.value = '';
+        }
+
+        sendBtn.addEventListener('click', sendMessage);
+        inputField.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // 6. REAL-TIME INCOMING/OUTGOING MESSAGE LISTENER
+        db.ref('messages/' + chatId).orderByChild('timestamp').on('child_added', function(snapshot) {
+            const msg = snapshot.val();
+            if (!msg) return;
+
+            const div = document.createElement('div');
+            div.className = 'simple-message ' + (msg.sender === 'user' ? 'user' : 'admin');
+            div.innerHTML = '<div>' + escapeHtml(msg.text) + '</div>';
+            
+            messagesDiv.appendChild(div);
             messagesDiv.scrollTop = messagesDiv.scrollHeight;
-        };
-        input.onkeypress = (e) => { if (e.key === 'Enter') sendBtn.onclick(); };
-    }
+        });
+
+    })();
 </script>
 </body>
 </html>

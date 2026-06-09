@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BizBlooms Admin</title>
+  <!-- PWA manifest -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#eab308">
+  <!-- Firebase SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: #f3f4f6; }
+    /* LOGIN */
+    #login { max-width: 360px; margin: 100px auto; background: #fff; padding: 20px; border-radius: 12px; }
+    /* APP LAYOUT */
+    #app { display: none; height: 100vh; }
+    /* SIDEBAR */
+    #sidebar { width: 320px; background: #fff; border-right: 1px solid #ddd; display: flex; flex-direction: column; }
+    #chats { overflow: auto; flex: 1; }
+    .chat { padding: 12px; border-bottom: 1px solid #eee; cursor: pointer; }
+    .chat.active { background: #fef3c7; }
+    .chat small { display: block; color: #666; font-size: 12px; }
+    /* CHAT AREA */
+    #chatbox { flex: 1; display: flex; flex-direction: column; }
+    #header { padding: 12px; background: #fff; border-bottom: 1px solid #ddd; font-weight: bold; }
+    #messages { flex: 1; overflow: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .msg { padding: 10px; border-radius: 10px; max-width: 70%; font-size: 14px; }
+    .me { background: #eab308; align-self: flex-end; }
+    .them { background: #e5e7eb; align-self: flex-start; }
+    #input { display: flex; padding: 10px; background: #fff; border-top: 1px solid #ddd; }
+    #input input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 30px; }
+    #input button { margin-left: 10px; padding: 10px 20px; background: #eab308; border: none; border-radius: 30px; cursor: pointer; }
+    /* MOBILE */
+    @media (max-width: 768px) {
+      #app { flex-direction: column; }
+      #sidebar { width: 100%; height: 40%; }
+      #chatbox { height: 60%; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="login">
+  <h3>🔐 Admin Login</h3>
+  <input id="email" type="email" placeholder="Email" style="width:100%; padding:10px; margin-bottom:10px">
+  <input id="password" type="password" placeholder="Password" style="width:100%; padding:10px; margin-bottom:10px">
+  <button onclick="login()" style="width:100%; padding:10px; background:#000; color:white; border:none; border-radius:8px">Login</button>
+</div>
+
+<div id="app">
+  <div id="sidebar">
+    <div style="padding:10px; font-weight:bold;">📋 Chats</div>
+    <div id="chats"></div>
+  </div>
+  <div id="chatbox">
+    <div id="header">Select a chat</div>
+    <div id="messages"></div>
+    <div id="input">
+      <input id="msgInput" type="text" placeholder="Type a reply..." disabled>
+      <button id="sendBtn" disabled onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ========== FIREBASE CONFIG (REPLACE WITH YOUR ACTUAL CONFIG) ==========
+  const firebaseConfig = {
+    apiKey: "AIzaSyDSruMdz78WfZW0lrEGx1koy4IzhP8z3DQ",
+    authDomain: "bizblooms-chat.firebaseapp.com",
+    databaseURL: "https://bizblooms-chat-default-rtdb.firebaseio.com",
+    projectId: "bizblooms-chat",
+    storageBucket: "bizblooms-chat.firebasestorage.app",
+    messagingSenderId: "252646417654",
+    appId: "1:252646417654:web:29b4e8b97474ae72b478d7"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const db = firebase.database();
+  const auth = firebase.auth();
+  const messaging = firebase.messaging();
+
+  let currentChatId = null;
+  let messagesListener = null;
+
+  // DOM elements
+  const loginDiv = document.getElementById('login');
+  const appDiv = document.getElementById('app');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const chatsContainer = document.getElementById('chats');
+  const headerDiv = document.getElementById('header');
+  const messagesDiv = document.getElementById('messages');
+  const msgInput = document.getElementById('msgInput');
+  const sendButton = document.getElementById('sendBtn');
+
+  // ========== LOGIN ==========
+  window.login = async () => {
+    try {
+      await auth.signInWithEmailAndPassword(emailInput.value, passwordInput.value);
+    } catch (err) {
+      alert(err.message);
+    }
+  };
+
+  // ========== AUTH STATE ==========
+  auth.onAuthStateChanged(async user => {
+    if (user) {
+      loginDiv.style.display = 'none';
+      appDiv.style.display = 'flex';
+      loadChats();
+      registerPushNotifications();   // request permission and store token
+    } else {
+      loginDiv.style.display = 'block';
+      appDiv.style.display = 'none';
+      if (messagesListener) messagesListener.off();
+    }
+  });
+
+  // ========== PUSH NOTIFICATION REGISTRATION ==========
+  async function registerPushNotifications() {
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission !== 'granted') return;
+
+      const token = await messaging.getToken({
+        vapidKey: 'BDepy9n-beCUil610ewsSoC0AX43rVzkp7HUoEx9-vzzYvVNjf4qgY25xkF6mBNncVQfMfijQBvF9hDHyE5CwpM'
+      });
+      if (token) {
+        // Save admin token under a fixed node (single admin)
+        await db.ref('admins/admin1').set({ token, updatedAt: Date.now() });
+        console.log('Push token saved');
+      }
+    } catch (err) {
+      console.error('Push registration error:', err);
+    }
+  }
+
+  // ========== REAL-TIME CHAT LIST ==========
+  function loadChats() {
+    const chatsRef = db.ref('chats');
+    chatsRef.on('value', (snapshot) => {
+      const data = snapshot.val() || {};
+      chatsContainer.innerHTML = '';
+      const chatsArray = Object.entries(data).map(([id, chat]) => ({ id, ...chat }));
+      // Sort by latest message
+      chatsArray.sort((a, b) => (b.lastMessageTime || 0) - (a.lastMessageTime || 0));
+
+      chatsArray.forEach(chat => {
+        const div = document.createElement('div');
+        div.className = `chat ${currentChatId === chat.id ? 'active' : ''}`;
+        div.innerHTML = `
+          <b>${escapeHtml(chat.visitorName || 'Visitor')}</b>
+          <small>${escapeHtml(chat.lastMessage || 'No messages yet')}</small>
+        `;
+        div.onclick = () => openChat(chat.id, chat.visitorName);
+        chatsContainer.appendChild(div);
+      });
+    });
+  }
+
+  // ========== OPEN A CHAT ==========
+  function openChat(chatId, visitorName) {
+    if (messagesListener) messagesListener.off();
+    currentChatId = chatId;
+    headerDiv.innerText = `💬 ${escapeHtml(visitorName)}`;
+    msgInput.disabled = false;
+    sendButton.disabled = false;
+    messagesDiv.innerHTML = '';
+
+    const msgQuery = db.ref(`messages/${chatId}`).orderByChild('timestamp');
+    messagesListener = msgQuery.on('child_added', (snap) => {
+      const msg = snap.val();
+      displayMessage(msg.text, msg.sender === 'admin' ? 'me' : 'them', msg.timestamp);
+    });
+
+    // Mark unread as 0 when opened
+    db.ref(`chats/${chatId}/unreadCount`).set(0);
+  }
+
+  // ========== DISPLAY A MESSAGE IN CHAT ==========
+  function displayMessage(text, senderClass, timestamp) {
+    const div = document.createElement('div');
+    div.className = `msg ${senderClass}`;
+    const time = new Date(timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    div.innerHTML = `<div>${escapeHtml(text)}</div><small style="opacity:0.6; font-size:10px">${time}</small>`;
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  // ========== SEND ADMIN REPLY ==========
+  window.sendMessage = async () => {
+    const text = msgInput.value.trim();
+    if (!text || !currentChatId) return;
+    try {
+      await db.ref(`messages/${currentChatId}`).push({
+        text: text,
+        sender: 'admin',
+        timestamp: Date.now(),
+        chatId: currentChatId
+      });
+      await db.ref(`chats/${currentChatId}`).update({
+        lastMessage: text,
+        lastMessageTime: Date.now(),
+        unreadCount: 0
+      });
+      msgInput.value = '';
+      msgInput.focus();
+    } catch (err) {
+      console.error('Send error:', err);
+    }
+  };
+
+  // Helper: escape HTML
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, (m) => {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // Enter key to send
+  msgInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // Register service worker for PWA & background notifications
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+</script>
+</body>
+</html>

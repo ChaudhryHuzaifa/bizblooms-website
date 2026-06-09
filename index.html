@@ -1714,5 +1714,216 @@ window.sendContactEmail = function(event) {
         link.addEventListener('click', closeMobileMenu);
     });
 </script>
+<!-- ========== CUSTOM CHAT WIDGET (Firebase Realtime) ========== -->
+<style>
+    .chat-bubble {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        background: #FACC15;
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        z-index: 1000;
+    }
+    .chat-bubble:hover { transform: scale(1.05); background: #eab308; }
+    .chat-window {
+        position: fixed;
+        bottom: 96px;
+        right: 24px;
+        width: 360px;
+        height: 500px;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        z-index: 1001;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(20px);
+    }
+    .chat-window.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .chat-header {
+        background: #0A0A0A;
+        color: white;
+        padding: 16px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #FACC15;
+    }
+    .chat-header h3 { font-size: 1rem; font-weight: bold; margin: 0; }
+    .chat-header button { background: none; border: none; color: #9ca3af; cursor: pointer; font-size: 1.2rem; }
+    .chat-messages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 16px;
+        background: #f9fafb;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+    .message {
+        max-width: 80%;
+        padding: 8px 12px;
+        border-radius: 18px;
+        font-size: 0.85rem;
+        line-height: 1.4;
+    }
+    .message.user {
+        background: #FACC15;
+        color: #000;
+        align-self: flex-end;
+        border-bottom-right-radius: 4px;
+    }
+    .message.bot {
+        background: #e5e7eb;
+        color: #1f2937;
+        align-self: flex-start;
+        border-bottom-left-radius: 4px;
+    }
+    .chat-input {
+        display: flex;
+        padding: 12px;
+        border-top: 1px solid #e5e7eb;
+        background: white;
+    }
+    .chat-input input {
+        flex: 1;
+        border: 1px solid #e5e7eb;
+        border-radius: 24px;
+        padding: 8px 16px;
+        outline: none;
+        font-size: 0.85rem;
+    }
+    .chat-input button {
+        background: #FACC15;
+        border: none;
+        border-radius: 24px;
+        padding: 8px 16px;
+        margin-left: 8px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.2s;
+    }
+    .chat-input button:hover { background: #eab308; }
+    @media (max-width: 480px) {
+        .chat-window { width: calc(100vw - 32px); right: 16px; bottom: 80px; }
+    }
+</style>
+
+<div id="chatWidget">
+    <div class="chat-bubble" id="chatBubble">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    </div>
+    <div class="chat-window" id="chatWindow">
+        <div class="chat-header">
+            <h3>BizBlooms Support</h3>
+            <button id="closeChat">✕</button>
+        </div>
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Type your message...">
+            <button id="sendChat">Send</button>
+        </div>
+    </div>
+</div>
+
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+    import { getDatabase, ref, push, onChildAdded } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-database.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyDSruMdz78WfZW0lrEGx1koy4IzhP8z3DQ",
+        authDomain: "bizblooms-chat.firebaseapp.com",
+        projectId: "bizblooms-chat",
+        storageBucket: "bizblooms-chat.firebasestorage.app",
+        messagingSenderId: "252646417654",
+        appId: "1:252646417654:web:29b4e8b97474ae72b478d7"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // --- Session management: use sessionStorage (clears when tab is closed) ---
+    let sessionId = sessionStorage.getItem('chatSessionId');
+    if (!sessionId) {
+        sessionId = 'session_' + Date.now() + '_' + Math.random().toString(36).substr(2, 8);
+        sessionStorage.setItem('chatSessionId', sessionId);
+    }
+    const messagesRef = ref(db, 'chatMessages/' + sessionId);
+
+    // --- DOM elements ---
+    const bubble = document.getElementById('chatBubble');
+    const windowChat = document.getElementById('chatWindow');
+    const closeBtn = document.getElementById('closeChat');
+    const sendBtn = document.getElementById('sendChat');
+    const input = document.getElementById('chatInput');
+    const messagesDiv = document.getElementById('chatMessages');
+
+    let isOpen = false;
+
+    bubble.addEventListener('click', () => {
+        isOpen = !isOpen;
+        windowChat.classList.toggle('open', isOpen);
+        if (isOpen) messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+    closeBtn.addEventListener('click', () => {
+        isOpen = false;
+        windowChat.classList.remove('open');
+    });
+
+    // --- Send message (save to Firebase + notify Pipedream) ---
+    async function sendMessage() {
+        const text = input.value.trim();
+        if (!text) return;
+        input.value = '';
+
+        try {
+            // 1. Save to Firebase Realtime Database (private session)
+            await push(messagesRef, {
+                text: text,
+                timestamp: Date.now(),
+                sender: 'user'
+            });
+
+            // 2. Notify your Pipedream workflow (instant Telegram alert)
+            // 🔁 REPLACE THE URL BELOW WITH YOUR WORKFLOW 1 WEBHOOK URL
+            await fetch("https://eo2cp2o214xhvk1.m.pipedream.net", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    sessionId: sessionId,
+                    message: text
+                })
+            });
+        } catch (e) {
+            console.error('Error:', e);
+            alert('Message could not be sent. Check console.');
+        }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    input.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+
+    // --- Listen for new messages (both user and bot replies) ---
+    onChildAdded(messagesRef, (snapshot) => {
+        const data = snapshot.val();
+        const messageDiv = document.createElement('div');
+        messageDiv.className = `message ${data.sender === 'user' ? 'user' : 'bot'}`;
+        messageDiv.textContent = data.text;
+        messagesDiv.appendChild(messageDiv);
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    });
+</script>
 </body>
 </html>

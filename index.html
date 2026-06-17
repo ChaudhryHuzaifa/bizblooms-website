@@ -1881,7 +1881,6 @@ window.sendContactEmail = function(event) {
             bubble.addEventListener('click', function(e) {
                 e.preventDefault();
                 windowDiv.classList.add('open');
-                // Brief delay allows browser layout adjustment before triggering the scroll calculation
                 setTimeout(function() {
                     messagesDiv.scrollTop = messagesDiv.scrollHeight;
                 }, 50);
@@ -1909,8 +1908,9 @@ window.sendContactEmail = function(event) {
             if (!text) return;
 
             const timestamp = Date.now();
+            const visitorName = 'Visitor ' + chatId.substring(8, 12);
 
-            // Push message to log
+            // A. Push message to Firebase (Existing Realtime Storage)
             db.ref('messages/' + chatId).push({
                 text: text,
                 sender: 'user',
@@ -1918,14 +1918,26 @@ window.sendContactEmail = function(event) {
                 chatId: chatId
             });
 
-            // Update active session summary for the admin panel
+            // B. Send to Pipedream Webhook (Reliable Payload Format)
+            fetch('https://eop9bn26ddastln.m.pipedream.net', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    chatId: chatId,
+                    message: text,
+                    timestamp: timestamp,
+                    visitorName: visitorName
+                })
+            }).catch(err => console.error("Pipedream bridge error:", err));
+
+            // C. Update active session summary for the admin panel
             const chatRef = db.ref('chats/' + chatId);
             chatRef.once('value', function(snapshot) {
                 const currentUnread = (snapshot.exists() && snapshot.val().unreadCount) ? snapshot.val().unreadCount : 0;
                 chatRef.update({
                     lastMessage: text,
                     lastMessageTime: timestamp,
-                    visitorName: 'Visitor ' + chatId.substring(8, 12),
+                    visitorName: visitorName,
                     unreadCount: currentUnread + 1
                 });
             });

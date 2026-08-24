@@ -379,6 +379,28 @@
             font-size: 0.85rem;
             display: inline-block;
         }
+/* Force Chatwoot to be fully interactive */
+.chatwoot-widget-iframe,
+.chatwoot--iframe-wrapper,
+.chatwoot--frame,
+#chatwoot-widget-iframe,
+.chatwoot-widget-iframe iframe,
+.chatwoot--frame iframe {
+    pointer-events: auto !important;
+    z-index: 999999 !important;
+}
+
+/* Ensure the input and textarea inside the iframe are clickable */
+.chatwoot-widget-iframe input,
+.chatwoot-widget-iframe textarea,
+.chatwoot-widget-iframe [contenteditable] {
+    pointer-events: auto !important;
+}
+
+/* If the widget is inside a div with class 'chatwoot--widget', also override */
+.chatwoot--widget {
+    pointer-events: auto !important;
+}
     </style>
 </head>
 <body class="bg-[#1a1a1a] text-zinc-800 antialiased overflow-x-hidden selection:bg-[#FACC15] selection:text-black">

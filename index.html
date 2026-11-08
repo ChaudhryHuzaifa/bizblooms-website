@@ -1203,55 +1203,54 @@
             </div>
         </div>
 
-        <!-- Right Section: Numbers in framed cards, then Email/WhatsApp/Payments in a secondary row -->
-        <div class="flex flex-col w-full gap-6 lg:pt-2">
+       <!-- Right Section: Numbers in framed cards, then Email/WhatsApp/Payments in a secondary row -->
+<div class="flex flex-col w-full gap-6 lg:pt-2">
 
-            <!-- Row 1: WhatsApp Numbers – Two framed country cards (UAE & Pakistan) -->
-<div>
-    <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">CONTACT US</p>
-    <div class="flex flex-wrap items-stretch gap-3 mt-2">
+    <!-- Row 1: WhatsApp Numbers – Two framed country cards (UAE & Pakistan) -->
+    <div>
+        <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">CONTACT US</p>
+        <div class="flex flex-wrap items-stretch gap-3 mt-2">
 
-        <!-- UAE Card -->
-        <div class="flex-1 min-w-[120px] bg-zinc-900/30 border border-zinc-800/60 rounded-lg p-3 text-center">
-            <img src="uae.webp" alt="UAE" class="h-8 w-auto mx-auto block" onerror="this.style.display='none'">
-            <p class="text-xs font-bold text-zinc-300 uppercase mt-1">UAE</p>
-            <p class="text-[13px] text-white font-semibold">+971 56 841 0679</p>
+            <!-- UAE Card -->
+            <div class="flex-1 min-w-[120px] bg-zinc-900/30 border border-zinc-800/60 rounded-lg p-3 text-center">
+                <img src="uae.webp" alt="UAE" class="h-8 w-auto mx-auto block" onerror="this.style.display='none'">
+                <p class="text-xs font-bold text-zinc-300 uppercase mt-1">UAE</p>
+                <!-- Kept the 2 numbers as requested previously, adjust if you only want one -->
+                <p class="text-[13px] text-white font-semibold">+971 56 841 0679</p>
+            </div>
+
+            <!-- Pakistan Card -->
+            <div class="flex-1 min-w-[120px] bg-zinc-900/30 border border-zinc-800/60 rounded-lg p-3 text-center">
+                <img src="pakistan.webp" alt="Pakistan" class="h-8 w-auto mx-auto block" onerror="this.style.display='none'">
+                <p class="text-xs font-bold text-zinc-300 uppercase mt-1">Pakistan</p>
+                <p class="text-[13px] text-white font-semibold mt-1">Support: +92 345 1254750</p>
+                <p class="text-[13px] text-white font-semibold">Sales: +92 335 0236232</p>
+            </div>
+
         </div>
-
-        <!-- Pakistan Card -->
-        <div class="flex-1 min-w-[120px] bg-zinc-900/30 border border-zinc-800/60 rounded-lg p-3 text-center">
-            <img src="pakistan.webp" alt="Pakistan" class="h-8 w-auto mx-auto block" onerror="this.style.display='none'">
-            <p class="text-xs font-bold text-zinc-300 uppercase mt-1">Pakistan</p>
-            <p class="text-[13px] text-white font-semibold mt-1">Support: +92 345 1254750</p>
-            <p class="text-[13px] text-white font-semibold">Sales: +92 335 0236232</p>
-        </div>
-
     </div>
+
+    <!-- Row 2: Email, WhatsApp Link, Payments (moved to the side / bottom) -->
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-zinc-800/50">
+        <!-- Email -->
+        <div>
+            <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">EMAIL</p>
+            <a href="mailto:contactus@bizblooms.com" class="text-sm text-white font-semibold hover:text-[#FACC15] transition-colors">contactus@bizblooms.com</a>
+        </div>
+        <!-- WhatsApp Link -->
+        <div>
+            <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">WHATSAPP</p>
+            <a href="https://wa.me/971567346526" target="_blank" class="text-sm text-[#FACC15] font-semibold hover:underline">GET CONNECTED</a>
+        </div>
+        <!-- Payments -->
+        <div class="pr-14 sm:pr-0"> <!-- Added padding to avoid overlapping with the chat widget -->
+            <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">WE ACCEPT SECURE PAYMENTS</p>
+            <img src="payments.png" alt="We Accept Secure Payments" class="h-6 w-auto object-contain bg-white rounded p-0.5" onerror="this.style.display='none'">
+        </div>
+    </div>
+
 </div>
-                </div>
-            </div>
-            <!-- Row 2: Email, WhatsApp Link, Payments (moved to the side / bottom) -->
-            <div class="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-zinc-800/50">
-                <!-- Email -->
-                <div>
-                    <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">EMAIL</p>
-                    <a href="mailto:contactus@bizblooms.com" class="text-sm text-white font-semibold hover:text-[#FACC15] transition-colors">contactus@bizblooms.com</a>
-                </div>
-                <!-- WhatsApp Link -->
-                <div>
-                    <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">WHATSAPP</p>
-                    <a href="https://wa.me/971567346526" target="_blank" class="text-sm text-[#FACC15] font-semibold hover:underline">GET CONNECTED</a>
-                </div>
-                <!-- Payments -->
-                <div>
-                    <p class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider mb-1">WE ACCEPT SECURE PAYMENTS</p>
-                    <img src="payments.png" alt="We Accept Secure Payments" class="h-6 w-auto object-contain bg-white rounded p-0.5" onerror="this.style.display='none'">
-                </div>
-            </div>
-
-        </div>
-    </div>
-
+</div>
     <!-- Bottom Bar -->
     <div class="bg-black py-6">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -1270,7 +1269,6 @@
         </div>
     </div>
 </footer>
-
     <a href="https://wa.me/971567346526?text=Hello%20BizBlooms%20Team%2C%20I%20would%20like%20to%20discuss%20digital%20solutions%20for%20my%20business." target="_blank" class="fixed bottom-6 right-6 z-50 flex items-center justify-center w-14 h-14 bg-[#FACC15] text-black rounded-full shadow-2xl hover:scale-110 transition-transform"><svg class="w-6 h-6 fill-current" viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397 0 11.93 0c3.166.001 6.141 1.233 8.379 3.473 2.238 2.24 3.466 5.217 3.465 8.385-.004 6.581-5.34 11.93-11.873 11.93-2.007-.001-3.98-.51-5.725-1.486L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.725 1.451 5.405 0 9.801-4.394 9.804-9.799.002-2.618-1.015-5.08-2.864-6.932C16.406 4.022 13.947 3 11.332 3 5.928 3 1.532 7.394 1.53 12.8c-.001 1.637.428 3.237 1.242 4.65l-.993 3.627 3.72-.976s.013.007.148.053zM16.715 13.915c-.29-.145-1.713-.846-1.978-.942-.265-.096-.458-.145-.65.145-.192.291-.745.942-.913 1.134-.167.192-.335.215-.625.07-2.924-1.46-3.83-2.42-4.52-3.602-.167-.285-.018-.439.127-.584.13-.13.29-.34.435-.51.145-.17.192-.29.29-.485.097-.194.048-.364-.025-.51-.072-.145-.65-1.564-.89-2.14-.234-.563-.493-.487-.674-.496-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.07.149.194 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.713-.69 1.954-1.359.24-.669.24-1.243.168-1.359-.071-.117-.264-.19-.554-.334z"/></svg></a>
 
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>

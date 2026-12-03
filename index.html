@@ -15,125 +15,169 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
     
     <style>
-        body { 
-            font-family: 'Inter', sans-serif; 
+    /* =========================================================
+       1. GLOBAL & BASE STYLES
+       ========================================================= */
+    body { 
+        font-family: 'Inter', sans-serif; 
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #1a1a1a; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 2px; }
+
+    /* =========================================================
+       2. PERFECT MOBILE MENU LOGIC
+       ========================================================= */
+    #mobile-menu {
+        transform: translateX(100%);
+    }
+    #menu-toggle:checked ~ #mobile-menu {
+        transform: translateX(0);
+    }
+    #menu-toggle:checked ~ #menu-overlay { 
+        opacity: 1; 
+        pointer-events: auto; 
+    }
+
+    /* =========================================================
+       3. HEADER & NAVIGATION (Black, See-through, Left Logo)
+       ========================================================= */
+    .white-header,
+    header {
+        background: rgba(10, 10, 10, 0.72) !important;
+        backdrop-filter: blur(10px) !important;
+        border-bottom: 1px solid rgba(250, 204, 21, 0.18) !important;
+    }
+
+    .white-header a,
+    .white-header button,
+    header a,
+    header button {
+        color: #FACC15 !important;
+    }
+
+    .white-header a:hover,
+    .white-header button:hover,
+    header a:hover,
+    header button:hover {
+        background-color: rgba(250, 204, 21, 0.15) !important;
+        color: #fde047 !important;
+    }
+
+    /* Push logo to the left without breaking mobile view */
+    .white-header > div > a:first-child,
+    header > div > a:first-child {
+        margin-right: auto !important; 
+        margin-left: 0 !important; 
+        padding-left: 0 !important;
+    }
+
+    /* Logo Size */
+    .logo-large,
+    .logo-large img,
+    header a:first-child img,
+    .white-header a:first-child img {
+        height: 2rem !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: none !important;
+        object-fit: contain !important;
+    }
+    
+    @media (min-width: 1024px) {
+        .logo-large,
+        .logo-large img,
+        header a:first-child img,
+        .white-header a:first-child img {
+            height: 2.75rem !important;
         }
-        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
-        .custom-scrollbar::-webkit-scrollbar-track { background: #1a1a1a; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 2px; }
-        
-        #mobile-menu {
-    transform: translateX(100%);
-}
+    }
 
-#menu-toggle:checked ~ #mobile-menu {
-    transform: translateX(0);
-}
-        #menu-toggle:checked ~ #menu-overlay { opacity: 1; pointer-events: auto; }
+    /* Remove hover effect from logo */
+    .white-header > div > a:first-child:hover,
+    header > div > a:first-child:hover,
+    a[onclick*="showPage('home')"]:hover {
+        background-color: transparent !important;
+        padding: 0 !important;
+        color: #FACC15 !important;
+        transform: none !important;
+    }
+    
+    .white-header > div > a:first-child img,
+    header > div > a:first-child img {
+        pointer-events: none;
+    }
 
-        .corporate-card {
-            transition: all 0.3s ease;
-        }
-        .corporate-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
-        }
+    /* =========================================================
+       4. SERVICES DROPDOWN (Flicker-free)
+       ========================================================= */
+    .services-trigger {
+        position: relative;
+        padding-bottom: 8px;
+        margin-bottom: -8px;
+    }
 
-/* See-through black header & yellow text */
-.white-header,
-header {
-    background: rgba(10, 10, 10, 0.72) !important;
-    backdrop-filter: blur(10px) !important;
-    border-bottom: 1px solid rgba(250, 204, 21, 0.18) !important;
-}
+    .services-trigger button {
+        padding: 0.5rem 0.75rem;
+        border-radius: 8px;
+        background-color: transparent;
+        color: #FACC15 !important;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
 
-.white-header a,
-.white-header button,
-header a,
-header button {
-    color: #FACC15 !important;
-}
+    .services-trigger:hover button {
+        background-color: rgba(250, 204, 21, 0.15) !important;
+        color: #fde047 !important;
+    }
 
-.white-header a:hover,
-.white-header button:hover,
-header a:hover,
-header button:hover {
-    background-color: rgba(250, 204, 21, 0.15) !important;
-    color: #fde047 !important;
-}
+    .services-dropdown {
+        position: absolute;
+        top: calc(100% - 4px);
+        left: 0;
+        background: rgba(17, 17, 17, 0.96);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(250, 204, 21, 0.25);
+        border-radius: 12px;
+        padding: 0.5rem 0;
+        min-width: 220px;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 0.15s ease, visibility 0.15s ease;
+        transition-delay: 0.15s;
+        z-index: 100;
+        box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
+    }
 
-/* Services trigger & dropdown (flicker-free) */
-.services-trigger {
-    position: relative;
-    padding-bottom: 8px;
-    margin-bottom: -8px;
-}
+    .services-trigger:hover .services-dropdown,
+    .services-trigger:focus-within .services-dropdown {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition-delay: 0s;
+    }
 
-.services-trigger button {
-    padding: 0.5rem 0.75rem;
-    border-radius: 8px;
-    background-color: transparent;
-    color: #FACC15 !important;
-    transition: background-color 0.2s ease, color 0.2s ease;
-}
+    .white-header .services-dropdown a,
+    header .services-dropdown a,
+    .services-dropdown a {
+        display: block;
+        padding: 0.6rem 1.25rem !important;
+        border-radius: 0 !important;
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #FACC15 !important;
+        background-color: transparent !important;
+        transition: background-color 0.12s ease, color 0.12s ease;
+    }
 
-.services-trigger {
-    position: relative;
-}
-
-.services-dropdown {
-    position: absolute;
-    top: calc(100% - 4px);
-    left: 0;
-    background: rgba(17, 17, 17, 0.96);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(250, 204, 21, 0.25);
-    border-radius: 12px;
-    padding: 0.5rem 0;
-    min-width: 220px;
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-    transition: opacity 0.15s ease, visibility 0.15s ease;
-    transition-delay: 0.15s;
-    z-index: 100;
-    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
-}
-
-.services-dropdown::before {
-    content: none;
-}
-
-.services-trigger:hover .services-dropdown,
-.services-trigger:focus-within .services-dropdown {
-    opacity: 1;
-    visibility: visible;
-    pointer-events: auto;
-    transition-delay: 0s;
-}
-
-.white-header .services-dropdown a,
-header .services-dropdown a,
-.services-dropdown a {
-    display: block;
-    padding: 0.6rem 1.25rem !important;
-    border-radius: 0 !important;
-    font-size: 0.7rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: #FACC15 !important;
-    background-color: transparent !important;
-    transition: background-color 0.12s ease, color 0.12s ease;
-}
-
-.white-header .services-dropdown a:hover,
-header .services-dropdown a:hover,
-.services-dropdown a:hover {
-    background-color: #FACC15 !important;
-    color: #000000 !important;
-}
-
+    .white-header .services-dropdown a:hover,
+    header .services-dropdown a:hover,
+    .services-dropdown a:hover {
+        background-color: #FACC15 !important;
+        color: #000000 !important;
+    }
 /* =========================================================
    1. Force Logo Size & Left Alignment
    ========================================================= */

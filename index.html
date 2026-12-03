@@ -39,158 +39,156 @@
             box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
         }
 
-        /* Services Dropdown Styles - White background */
- /* Services Dropdown Styles - White background */
-        .services-dropdown {
-            position: absolute;
-            top: 100%;
-            left: 0;
-            background: #ffffff;
-            border: 1px solid #e5e7eb;
-            border-radius: 12px;
-            padding: 0.75rem 0;
-            min-width: 220px;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-10px);
-            transition: all 0.2s ease;
-            z-index: 100;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-        }
-
-        .services-dropdown a {
-            display: block;
-            padding: 0.5rem 1.25rem;
-            font-size: 0.7rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: #1f2937;
-            transition: all 0.15s ease;
-        }
-
-        .services-dropdown a:hover {
-            background: #000000;
-            color: #FACC15;
-        }
-
-        .services-trigger:hover .services-dropdown {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-        }
-/* Navigation bar hover effect - Black background with yellow text */
-.services-trigger:hover button {
-    background-color: #000000 !important;
-    color: #FACC15 !important;
-    padding: 0.5rem 0.75rem !important;
-    border-radius: 8px !important;
-    transition: all 0.2s ease !important;
+/* See-through black header & yellow text */
+.white-header,
+header {
+    background: rgba(10, 10, 10, 0.72) !important;
+    backdrop-filter: blur(10px) !important;
+    border-bottom: 1px solid rgba(250, 204, 21, 0.18) !important;
 }
-/* Fix dropdown flickering for first items */
+
+.white-header a,
+.white-header button,
+header a,
+header button {
+    color: #FACC15 !important;
+}
+
+.white-header a:hover,
+.white-header button:hover,
+header a:hover,
+header button:hover {
+    background-color: rgba(250, 204, 21, 0.15) !important;
+    color: #fde047 !important;
+}
+
+/* Services trigger & dropdown (flicker-free) */
 .services-trigger {
-    padding-bottom: 0;
+    position: relative;
+    padding-bottom: 8px;
+    margin-bottom: -8px;
+}
+
+.services-trigger button {
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    background-color: transparent;
+    color: #FACC15 !important;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.services-trigger {
+    position: relative;
 }
 
 .services-dropdown {
-    top: calc(100% - 5px);
+    position: absolute;
+    top: calc(100% - 4px);
+    left: 0;
+    background: rgba(17, 17, 17, 0.96);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(250, 204, 21, 0.25);
+    border-radius: 12px;
+    padding: 0.5rem 0;
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.15s ease, visibility 0.15s ease;
     transition-delay: 0.15s;
+    z-index: 100;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.35);
 }
 
-.services-trigger:hover .services-dropdown {
+.services-dropdown::before {
+    content: none;
+}
+
+.services-trigger:hover .services-dropdown,
+.services-trigger:focus-within .services-dropdown {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
     transition-delay: 0s;
 }
 
-.services-trigger::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 0;
-    width: 100%;
-    height: 20px;
-    background: transparent;
-    pointer-events: auto;
+.white-header .services-dropdown a,
+header .services-dropdown a,
+.services-dropdown a {
+    display: block;
+    padding: 0.6rem 1.25rem !important;
+    border-radius: 0 !important;
+    font-size: 0.7rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #FACC15 !important;
+    background-color: transparent !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
 }
-        /* Navigation bar hover effect - Black background with yellow text */
-        .services-trigger:hover button {
-            background-color: #000000 !important;
-            color: #FACC15 !important;
-            padding: 0.5rem 0.75rem !important;
-            border-radius: 8px !important;
-            transition: all 0.2s ease !important;
-        }
 
-        .white-header nav a:not(.text-[#FACC15]):hover {
-            background-color: #000000 !important;
-            color: #FACC15 !important;
-            padding: 0.5rem 0.75rem !important;
-            border-radius: 8px !important;
-            transition: all 0.2s ease !important;
-        }
+.white-header .services-dropdown a:hover,
+header .services-dropdown a:hover,
+.services-dropdown a:hover {
+    background-color: #FACC15 !important;
+    color: #000000 !important;
+}
 
-        /* Remove hover effect from logo - IMPORTANT */
-        .white-header a:first-child:hover,
-        header a:first-child:hover,
-        a[onclick*="showPage('home')"]:hover {
-            background-color: transparent !important;
-            padding: 0 !important;
-            color: inherit !important;
-            transform: none !important;
-        }
-        
-        .white-header a:first-child img {
-            pointer-events: none;
-        }
+/* =========================================================
+   1. Force Logo Size & Left Alignment
+   ========================================================= */
+/* --- Logo Size Adjustment --- */
+.logo-large,
+.logo-large img,
+header a:first-child img,
+.white-header a:first-child img {
+    height: 2rem !important;      /* 32px - Mobile size */
+    width: auto !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+}
 
-        .social-icon {
-            transition: all 0.2s ease;
-        }
-        .social-icon:hover {
-            transform: translateY(-2px);
-            opacity: 0.8;
-        }
-        
-        /* Page routing */
-        .page {
-            display: none;
-        }
-        .page.active {
-            display: block;
-        }
-        
-        /* Client Logo Slideshow */
-        .client-logo-slide {
-            transition: opacity 0.5s ease-in-out;
-        }
+@media (min-width: 1024px) {
+    .logo-large,
+    .logo-large img,
+    header a:first-child img,
+    .white-header a:first-child img {
+        height: 2.75rem !important;  /* 44px - Desktop size */
+    }
+}
 
-        /* Hero hover effect for service pages */
-        .service-hero {
-            transition: all 0.5s ease;
-        }
-        .service-hero:hover {
-            transform: scale(1.02);
-            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.25);
-        }
+/* Push the logo to the far left */
+.white-header > div > a:first-child,
+header > div > a:first-child {
+    margin-right: auto !important;   /* Pushes everything else to the right */
+    margin-left: 0 !important;       /* Sticks to the left edge */
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;       /* Prevents the logo from getting squished */
+}
 
-        /* White header styles */
-        .white-header {
-            background: #ffffff !important;
-            backdrop-filter: none !important;
-            border-bottom: 1px solid #e5e7eb !important;
-        }
-        .white-header a, .white-header button {
-            color: #1f2937 !important;
-        }
-        .white-header a:hover, .white-header button:hover {
-            background-color: #000000 !important;
-            color: #FACC15 !important;
-        }
+.white-header > div > a:first-child,
+header > div > a:first-child {
+    margin-right: auto;
+    padding-left: 0 !important;
+}
 
-        /* Larger logo */
-        .logo-large {
-            height: 3.5rem !important;
-            width: auto !important;
-        }
+.white-header > div > a:first-child:hover,
+header > div > a:first-child:hover,
+a[onclick*="showPage('home')"]:hover {
+    background-color: transparent !important;
+    padding: 0 !important;
+    color: #FACC15 !important;
+    transform: none !important;
+}
+
+.white-header > div > a:first-child img,
+header > div > a:first-child img {
+    pointer-events: none;
+}
         @media (min-width: 1024px) {
             .logo-large {
                 height: 4.5rem !important;
@@ -401,6 +399,66 @@
 .chatwoot--widget {
     pointer-events: auto !important;
 }
+
+/* =========================================================
+   PAGE ROUTING
+   Every .page hidden by default; only the .active one shows.
+   showPage('…') in JS toggles the .active class on the
+   matching <div id="page-…"> element.
+   ========================================================= */
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+/* =========================================================
+   FORCE LOGO TO FAR LEFT
+   ========================================================= */
+
+/* 1. Force the header and its inner container to align left */
+header, 
+.white-header,
+header > div,
+.white-header > div {
+    justify-content: flex-start !important;
+    max-width: 100% !important; /* Overrides Tailwind's max-w-7xl center constraints */
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+/* 2. Push the logo flush to the left (with a tiny bit of breathing room) */
+header > a:first-child,
+header > div > a:first-child,
+.white-header > a:first-child,
+.white-header > div > a:first-child {
+    margin-left: 1.5rem !important; /* Change to 0 for absolute edge, or 1.5rem for a small gap */
+    margin-right: auto !important;  /* This pushes the nav links to the right */
+    padding-left: 0 !important;
+}
+
+/* 3. Ensure the navigation stays on the right */
+header nav,
+.white-header nav {
+    margin-left: auto !important;
+}
+
+/* 4. Keep the header using flexbox */
+header, 
+.white-header {
+    display: flex !important;
+    align-items: center !important;
+}
+/* Hide any floating WhatsApp buttons so they don't flash before Chatwoot loads */
+a[href*="wa.me"][style*="position: fixed"],
+a[href*="wa.me"][class*="fixed"],
+a[href*="wa.me"][class*="floating"],
+div[class*="whatsapp"],
+a[class*="whatsapp"] {
+    display: none !important;
+}
     </style>
 </head>
 <body class="bg-[#1a1a1a] text-zinc-800 antialiased overflow-x-hidden selection:bg-[#FACC15] selection:text-black">
@@ -410,7 +468,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-auto py-3 lg:h-24 lg:py-0 flex flex-col lg:flex-row items-center justify-between gap-3">
             
             <a href="#" onclick="showPage('home'); return false;" class="flex items-center select-none group">
-                <img src="logo.png" alt="BizBlooms Logo" 
+                <img src="logo1.png" alt="BizBlooms Logo" 
                      class="logo-large object-contain"
                      onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'text-2xl font-extrabold tracking-tight text-gray-900 leading-none\'>BIZBL<span class=\'text-[#FACC15]\'>O</span>OMS</div>'">
             </a>
@@ -617,7 +675,12 @@
                     <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white uppercase">POWERING YOUR<br><span class="text-[#FACC15]">DIGITAL</span></h1>
                     <div class="space-y-1"><p class="text-xl sm:text-2xl md:text-3xl font-bold text-white/90 tracking-tight">SOLUTIONS FOR</p><p class="text-2xl sm:text-3xl md:text-4xl font-black text-[#FACC15] tracking-tight">DIGITAL GROWTH</p><p class="text-sm text-zinc-400 font-medium tracking-wide flex items-center gap-2"><span class="w-2 h-2 bg-[#FACC15] rounded-full"></span> MODERN BUSINESS</p></div>
                     <p class="text-zinc-300 text-sm sm:text-base max-w-lg leading-relaxed">We are a full-service digital solutions company helping businesses build their brand, reach more customers, and grow online.</p>
-                    <div class="flex flex-wrap items-center gap-4 pt-4"><button onclick="setTimeout(() => document.getElementById('what-we-do').scrollIntoView({behavior:'smooth'}), 100)" class="bg-[#FACC15] text-black font-bold uppercase tracking-wider text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-yellow-400 transition-all flex items-center gap-2 group cursor-pointer shadow-lg shadow-yellow-500/20">Get a Free Consultation <span class="group-hover:translate-x-1 transition-transform">→</span></button></div>
+                    <div class="flex flex-wrap items-center gap-4 pt-4">
+    <a href="https://wa.me/971568410679" target="_blank" rel="noopener noreferrer" class="inline-flex bg-[#FACC15] text-black font-bold uppercase tracking-wider text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-yellow-400 transition-all items-center gap-2 group cursor-pointer shadow-lg shadow-yellow-500/20">
+        Get a Free Consultation 
+        <span class="group-hover:translate-x-1 transition-transform">→</span>
+    </a>
+</div>
                     <p class="text-zinc-500 text-xs font-medium pt-4 flex items-center gap-2"><span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>Trusted by businesses worldwide</p>
                 </div>
             </div>
@@ -1045,134 +1108,230 @@
     </div>
 
     <!-- PRICING PAGE -->
-    <div id="page-pricing" class="page">
-        <div class="bg-white min-h-screen">
-            <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
-    <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
-            <line x1="19" y1="12" x2="5" y2="12"></line>
-            <polyline points="12 19 5 12 12 5"></polyline>
-        </svg>
-    </button>
-</div>
-            
-            <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
-                <div class="max-w-7xl mx-auto px-4 text-center">
-                    <p class="text-[#FACC15] text-xs font-bold mb-2">INVESTMENT</p>
-                    <h1 class="text-4xl sm:text-5xl font-black mb-4">Pricing List</h1>
-                    <p class="text-zinc-300 max-w-2xl mx-auto">High-quality digital solutions at budget-friendly prices.</p>
-                </div>
-            </section>
-            
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
-                <div class="space-y-12">
-                    <!-- Branding & Design -->
-                    <div>
-                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Branding &amp; Design</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-zinc-50">
-                                    <tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr>
-                                </thead>
-                                <tbody class="divide-y divide-zinc-100">
-                                    <tr><td class="p-3 text-zinc-600">Basic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$199.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Wordmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Lettermark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$149.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Brandmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$229.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Combination Mark</td><td class="p-3 text-right font-semibold text-amber-600">$289.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Emblem Logo</td><td class="p-3 text-right font-semibold text-amber-600">$239.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Mascot Logo</td><td class="p-3 text-right font-semibold text-amber-600">$429.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Abstract Logo</td><td class="p-3 text-right font-semibold text-amber-600">$299.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Dynamic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$589.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Minimalist Logo</td><td class="p-3 text-right font-semibold text-amber-600">$139.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Stationery Design</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Stationery Printing</td><td class="p-3 text-right font-semibold text-amber-600">$189.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Merchandising Design</td><td class="p-3 text-right font-semibold text-amber-600">$286.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Marketing Material</td><td class="p-3 text-right font-semibold text-amber-600">$159.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Book Cover Design</td><td class="p-3 text-right font-semibold text-amber-600">$139.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">E-Book Design</td><td class="p-3 text-right font-semibold text-amber-600">$169.99</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Digital Marketing -->
-                    <div>
-                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Digital Marketing</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
-                                <tbody class="divide-y divide-zinc-100">
-                                    <tr><td class="p-3 text-zinc-600">Social Media Page Setup</td><td class="p-3 text-right font-semibold text-amber-600">$129.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Social Media Management</td><td class="p-3 text-right font-semibold text-amber-600">$549.99/month</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Social Media Marketing Campaigns</td><td class="p-3 text-right font-semibold text-amber-600">$1,029.99/month</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">PPC Advertising</td><td class="p-3 text-right font-semibold text-amber-600">$779.99/month</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">SEO</td><td class="p-3 text-right font-semibold text-amber-600">$869.99/month</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Content Writing</td><td class="p-3 text-right font-semibold text-amber-600">$29.99/article</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Media Production -->
-                    <div>
-                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Media &amp; Content Production</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
-                                <tbody class="divide-y divide-zinc-100">
-                                    <tr><td class="p-3 text-zinc-600">Animated Clips</td><td class="p-3 text-right font-semibold text-amber-600">$239.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Animated Videos</td><td class="p-3 text-right font-semibold text-amber-600">$1,049.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Video Editing</td><td class="p-3 text-right font-semibold text-amber-600">$359.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Channel Monetization</td><td class="p-3 text-right font-semibold text-amber-600">$559.99</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Publishing & Writing -->
-                    <div>
-                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Publishing &amp; Writing</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
-                                <tbody class="divide-y divide-zinc-100">
-                                    <tr><td class="p-3 text-zinc-600">E-Book Writing</td><td class="p-3 text-right font-semibold text-amber-600">$748.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">E-Book Publishing</td><td class="p-3 text-right font-semibold text-amber-600">$279.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Resume Writing</td><td class="p-3 text-right font-semibold text-amber-600">$49.99</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- Website Development -->
-                    <div>
-                        <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Website Development</h2>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-sm">
-                                <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
-                                <tbody class="divide-y divide-zinc-100">
-                                    <tr><td class="p-3 text-zinc-600">Static Website</td><td class="p-3 text-right font-semibold text-amber-600">$499.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Dynamic Website</td><td class="p-3 text-right font-semibold text-amber-600">$1,389.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">E-Commerce Website</td><td class="p-3 text-right font-semibold text-amber-600">$2,699.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Business/Corporate Website</td><td class="p-3 text-right font-semibold text-amber-600">$1,599.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Portfolio Website</td><td class="p-3 text-right font-semibold text-amber-600">$589.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Landing Page</td><td class="p-3 text-right font-semibold text-amber-600">$229.99</td></tr>
-                                    <tr><td class="p-3 text-zinc-600">Web Applications</td><td class="p-3 text-right font-semibold text-amber-600">$8,499.99</td></tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    
-                    <!-- More pricing sections... -->
-                    <div class="text-center pt-8">
-                        <p class="text-zinc-500 text-sm">* Prices are subject to change based on project requirements. Contact us for a custom quote.</p>
+<div id="page-pricing" class="page">
+    <div class="bg-white min-h-screen">
+        <div class="pt-6 pb-2 px-4 sm:px-6 bg-[#1a1a1a]">
+            <button onclick="event.preventDefault(); showPage('home')" aria-label="Back to Home" style="color: #FACC15 !important;" class="group inline-flex items-center cursor-pointer bg-transparent border-none hover:opacity-80 transition-all">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" class="transition-transform group-hover:-translate-x-1">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </button>
+        </div>
+        
+        <section class="bg-[#1a1a1a] text-white py-20 service-hero transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl">
+            <div class="max-w-7xl mx-auto px-4 text-center">
+                <p class="text-[#FACC15] text-xs font-bold mb-2">INVESTMENT</p>
+                <h1 class="text-4xl sm:text-5xl font-black mb-4">Pricing List</h1>
+                <p class="text-zinc-300 max-w-2xl mx-auto">High-quality digital solutions at budget-friendly entry-level prices. All amounts in USD.</p>
+            </div>
+        </section>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+            <div class="space-y-12">
+                
+                <!-- Branding & Design -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Branding &amp; Design</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50">
+                                <tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">Basic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$49</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Wordmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$39</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Lettermark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$39</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Brandmark Logo</td><td class="p-3 text-right font-semibold text-amber-600">$59</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Combination Mark</td><td class="p-3 text-right font-semibold text-amber-600">$79</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Emblem Logo</td><td class="p-3 text-right font-semibold text-amber-600">$69</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Mascot Logo</td><td class="p-3 text-right font-semibold text-amber-600">$129</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Abstract Logo</td><td class="p-3 text-right font-semibold text-amber-600">$89</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Dynamic Logo</td><td class="p-3 text-right font-semibold text-amber-600">$179</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Minimalist Logo</td><td class="p-3 text-right font-semibold text-amber-600">$39</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Brand Identity Package</td><td class="p-3 text-right font-semibold text-amber-600">$99</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Stationery Design</td><td class="p-3 text-right font-semibold text-amber-600">$49</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Stationery Printing Design</td><td class="p-3 text-right font-semibold text-amber-600">$59</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Merchandising Design</td><td class="p-3 text-right font-semibold text-amber-600">$79</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Social Media Design</td><td class="p-3 text-right font-semibold text-amber-600">$19</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Packaging Design</td><td class="p-3 text-right font-semibold text-amber-600">$79</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Marketing Material</td><td class="p-3 text-right font-semibold text-amber-600">$29</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Book Cover Design</td><td class="p-3 text-right font-semibold text-amber-600">$49</td></tr>
+                                <tr><td class="p-3 text-zinc-600">E-Book Design</td><td class="p-3 text-right font-semibold text-amber-600">$69</td></tr>
+                            </tbody>
+                        </table>
                     </div>
                 </div>
+                
+                <!-- Digital Marketing -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Digital Marketing</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">Social Media Page Setup</td><td class="p-3 text-right font-semibold text-amber-600">$39</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Social Media Management</td><td class="p-3 text-right font-semibold text-amber-600">$149/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Social Media Marketing Campaigns</td><td class="p-3 text-right font-semibold text-amber-600">$249/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">PPC Advertising Management</td><td class="p-3 text-right font-semibold text-amber-600">$149/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">SEO</td><td class="p-3 text-right font-semibold text-amber-600">$199/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Content Writing</td><td class="p-3 text-right font-semibold text-amber-600">$12/article</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Email Marketing</td><td class="p-3 text-right font-semibold text-amber-600">$99/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Analytics &amp; Reporting</td><td class="p-3 text-right font-semibold text-amber-600">$39/mo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Media & Content Production -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Media &amp; Content Production</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">Animated Clips</td><td class="p-3 text-right font-semibold text-amber-600">$69</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Animated Videos</td><td class="p-3 text-right font-semibold text-amber-600">$249</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Video Editing</td><td class="p-3 text-right font-semibold text-amber-600">$49</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Channel Monetization Assistance</td><td class="p-3 text-right font-semibold text-amber-600">$149</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Motion Graphics</td><td class="p-3 text-right font-semibold text-amber-600">$79</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Commercials</td><td class="p-3 text-right font-semibold text-amber-600">$199</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Publishing & Writing -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Publishing &amp; Writing</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">E-Book Writing</td><td class="p-3 text-right font-semibold text-amber-600">$299</td></tr>
+                                <tr><td class="p-3 text-zinc-600">E-Book Publishing</td><td class="p-3 text-right font-semibold text-amber-600">$99</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Resume Writing</td><td class="p-3 text-right font-semibold text-amber-600">$19</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Ghostwriting</td><td class="p-3 text-right font-semibold text-amber-600">$299</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Editing &amp; Proofreading</td><td class="p-3 text-right font-semibold text-amber-600">$25/1k words</td></tr>
+                                <tr><td class="p-3 text-zinc-600">E-Book Formatting</td><td class="p-3 text-right font-semibold text-amber-600">$39</td></tr>
+                                <tr><td class="p-3 text-zinc-600">E-Book Cover Design</td><td class="p-3 text-right font-semibold text-amber-600">$49</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Website Development & Technical -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Website Development &amp; Technical</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">Static Website</td><td class="p-3 text-right font-semibold text-amber-600">$199</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Dynamic Website</td><td class="p-3 text-right font-semibold text-amber-600">$499</td></tr>
+                                <tr><td class="p-3 text-zinc-600">E-Commerce Website</td><td class="p-3 text-right font-semibold text-amber-600">$899</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Business/Corporate Website</td><td class="p-3 text-right font-semibold text-amber-600">$699</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Portfolio Website</td><td class="p-3 text-right font-semibold text-amber-600">$249</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Landing Page</td><td class="p-3 text-right font-semibold text-amber-600">$99</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Web Applications</td><td class="p-3 text-right font-semibold text-amber-600">$1,999</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Custom Development</td><td class="p-3 text-right font-semibold text-amber-600">$999</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Website Redesign</td><td class="p-3 text-right font-semibold text-amber-600">$149</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Website Maintenance</td><td class="p-3 text-right font-semibold text-amber-600">$29/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Web Hosting</td><td class="p-3 text-right font-semibold text-amber-600">$8/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Technical Support</td><td class="p-3 text-right font-semibold text-amber-600">$25/hr</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Mobile Applications -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Mobile Applications</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">Mobile App Development</td><td class="p-3 text-right font-semibold text-amber-600">$1,499</td></tr>
+                                <tr><td class="p-3 text-zinc-600">App Maintenance</td><td class="p-3 text-right font-semibold text-amber-600">$49/mo</td></tr>
+                                <tr><td class="p-3 text-zinc-600">App Deployment</td><td class="p-3 text-right font-semibold text-amber-600">$99/platform</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- CRM Solutions -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">CRM Solutions</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50"><tr><th class="text-left p-3 font-semibold">Service</th><th class="text-right p-3 font-semibold">Starting Price</th></tr></thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr><td class="p-3 text-zinc-600">CRM Development</td><td class="p-3 text-right font-semibold text-amber-600">$999</td></tr>
+                                <tr><td class="p-3 text-zinc-600">CRM Implementation</td><td class="p-3 text-right font-semibold text-amber-600">$199</td></tr>
+                                <tr><td class="p-3 text-zinc-600">Lead Management</td><td class="p-3 text-right font-semibold text-amber-600">$99/mo</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Recommended Packages -->
+                <div>
+                    <h2 class="text-2xl font-bold text-zinc-900 mb-6 pb-2 border-b border-amber-200">Recommended Monthly Packages</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm">
+                            <thead class="bg-zinc-50">
+                                <tr>
+                                    <th class="text-left p-3 font-semibold">Service</th>
+                                    <th class="text-left p-3 font-semibold">Starter</th>
+                                    <th class="text-left p-3 font-semibold">Growth</th>
+                                    <th class="text-left p-3 font-semibold">Advanced</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-zinc-100">
+                                <tr>
+                                    <td class="p-3 text-zinc-600 font-medium">Social Media Management</td>
+                                    <td class="p-3 text-zinc-600">$149/mo<br><span class="text-xs text-zinc-400">1 platform, 8 posts</span></td>
+                                    <td class="p-3 text-zinc-600">$299/mo<br><span class="text-xs text-zinc-400">2 platforms, 12 posts + 4 reels</span></td>
+                                    <td class="p-3 text-zinc-600">$499/mo<br><span class="text-xs text-zinc-400">2 platforms, 20 posts + 8 reels</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-zinc-600 font-medium">SEO</td>
+                                    <td class="p-3 text-zinc-600">$199/mo<br><span class="text-xs text-zinc-400">Basic audit + on-page work</span></td>
+                                    <td class="p-3 text-zinc-600">$399/mo<br><span class="text-xs text-zinc-400">Keyword plan + content optimisation</span></td>
+                                    <td class="p-3 text-zinc-600">$699/mo<br><span class="text-xs text-zinc-400">Broader technical + content SEO</span></td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 text-zinc-600 font-medium">PPC Management</td>
+                                    <td class="p-3 text-zinc-600">$149/mo<br><span class="text-xs text-zinc-400">1 platform, basic optimisation</span></td>
+                                    <td class="p-3 text-zinc-600">$299/mo<br><span class="text-xs text-zinc-400">Campaign management + reporting</span></td>
+                                    <td class="p-3 text-zinc-600">$499/mo<br><span class="text-xs text-zinc-400">Multiple campaigns / deeper optimisation</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="mt-16 bg-zinc-50 p-6 sm:p-8 rounded-2xl border border-zinc-200">
+                    <h3 class="text-lg font-bold text-zinc-900 mb-4">Important Commercial Terms</h3>
+                    <ul class="list-disc pl-5 space-y-3 text-sm text-zinc-600">
+                        <li><strong>Revisions:</strong> Exact number of included revision rounds will be stated. A new concept or change in approved direction is chargeable.</li>
+                        <li><strong>Delivery:</strong> Turnaround times start after payment and receipt of the complete brief.</li>
+                        <li><strong>Ownership:</strong> Final approved deliverables and source files transfer to the client upon full payment.</li>
+                        <li><strong>Recurring services:</strong> Billing dates, minimum terms, cancellation notices, and rollover policies will be agreed upon in writing.</li>
+                        <li><strong>Third-party costs:</strong> Ad spend, domain registration, hosting upgrades, paid plugins, stock media, app-store fees, and platform licences are excluded unless expressly included.</li>
+                        <li><strong>Results:</strong> We do not guarantee search rankings, sales, ad performance, channel monetisation approval, or app-store approval.</li>
+                    </ul>
+                    <div class="mt-8 text-center border-t border-zinc-200 pt-6">
+                        <p class="text-zinc-500 text-sm">* Prices are strategic suggested entry prices in USD. Complex custom work will be quoted after a discovery call and written scope.</p>
+                        <p class="text-zinc-900 font-bold mt-2">BizBlooms • Powering Your Digital Growth</p>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
-
+</div>
     <div id="service-pages-container"></div>
 
     <!-- FOOTER -->
@@ -1240,7 +1399,7 @@
         <!-- WhatsApp Link -->
         <div>
             <p class="text-[11px] font-bold text-zinc-500 uppercase tracking-wider">WHATSAPP</p>
-            <a href="https://wa.me/971567346526" target="_blank" class="text-sm text-[#FACC15] font-semibold hover:underline">GET CONNECTED</a>
+            <a href="https://wa.me/971568410679" target="_blank" class="text-sm text-[#FACC15] font-semibold hover:underline">GET CONNECTED</a>
         </div>
         <!-- Payments -->
         <div class="pr-14 sm:pr-0"> <!-- Added padding to avoid overlapping with the chat widget -->

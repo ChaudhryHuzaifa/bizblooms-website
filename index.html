@@ -1475,46 +1475,266 @@ const slideshowId = `samples-${serviceId.replace(/-/g, '')}`;
         }
 
         // Override service page generation with modern design
-        const allServices = {
-    'logo-design': { category: "Branding & Design", title: "Logo Design", desc: "Clean, modern, and memorable logos that serve as the professional face of your business.", whyChoose: "Your logo is the definitive face of your business and the foundation of your first impressions. At BizBlooms, we design clean, modern, and professional logos that match your brand identity and help your business stand out. We don't just sketch graphics; we engineer strategic visual marks rooted in market research. We craft icons that immediately communicate your company's core values, command industry authority, and remain unforgettable to your target audience.", turnaround: "3–5 Business Days", portfolio: ["TechNova Logo", "GreenLeaf Emblem", "FinEdge Symbol"], features: ["Custom Concepts", "Vector Files", "Full Ownership", "Revision Rounds"], price: "$199+" },
-    'brand-identity': { category: "Branding & Design", title: "Brand Identity", desc: "Comprehensive visual systems including custom color palettes, typography, and style guidelines.", whyChoose: "A premium brand identity goes far beyond a single logo—it is the entire visual and emotional ecosystem. We create strong and consistent brand identities that reflect your business values and connect with your target audience. We design comprehensive, cohesive corporate design systems, color theories, and typographic guidelines that guarantee your brand retains a striking, unified personality across all digital and print mediums.", turnaround: "3–5 Business Days", portfolio: ["Orionix Identity", "Leafora Visuals"], features: ["Color Palette", "Typography", "Brand Guidelines", "Asset Kit"], price: "$499+" },
-    'stationery': { category: "Branding & Design", title: "Stationery & Merchandising", desc: "Professional communication materials and impactful merchandise to boost physical brand visibility.", whyChoose: "Every physical asset your client touches should exude quality and professionalism. At BizBlooms, we create professional stationery and impactful merchandising designs that reflect your brand identity and help your business stand out across all platforms. Whether it is a premium business card or corporate gear, we ensure your real-world touchpoints leave an undeniably professional mark.", turnaround: "3–5 Business Days", portfolio: ["Corporate Kit", "Merchandise Set"], features: ["Business Cards", "Letterhead", "Envelopes", "Mockups"], price: "$159+" },
-    'social-media-design': { category: "Branding & Design", title: "Social Media Design", desc: "Eye-catching, cohesive graphics tailored to maximize audience interaction across digital platforms.", whyChoose: "In endlessly crowded social feeds, generic templates get scrolled past instantly. We create modern, eye-catching social media designs that strengthen your brand presence and help you connect with your audience. By balancing modern aesthetics with optimized layout hierarchies, we help your channels capture attention, drive higher engagement, and convert casual scrollers into loyal advocates.", turnaround: "3–5 Business Days", portfolio: ["Instagram Templates", "Facebook Covers"], features: ["Post Templates", "Story Designs", "Ad Creatives", "Carousels"], price: "$129+" },
-    'packaging-design': { category: "Branding & Design", title: "Packaging Design", desc: "Creative structural and graphic packaging built to stand out on the shelf and influence buyers.", whyChoose: "Product packaging is the ultimate unboxing experience and the silent salesperson on the shelf. We design creative and professional packaging that reflects your brand and helps your product stand out on the shelf. We combine structural ergonomics with stunning graphic design to build packaging that demands attention, protects your product, and perfectly communicates premium value.", turnaround: "3–5 Business Days", portfolio: ["Product Boxes", "Eco Packaging"], features: ["3D Mockups", "Die-cut Templates", "Eco-friendly", "Retail Ready"], price: "$299+" },
-    'seo': { category: "Digital Marketing", title: "SEO Optimization", desc: "Result-driven keyword and technical optimization to elevate search rankings and organic growth.", whyChoose: "Over 90% of all online experiences begin with a search engine—if you aren't on page one, you are practically invisible. BIZBLOOMS delivers result-driven SEO strategies tailored to your business goals. From keyword optimization and technical SEO to content strategy and performance tracking, we focus on improving your online presence, attracting the right audience, and helping your business grow consistently.", turnaround: "7–14 days setup", portfolio: ["Rank Improvement", "Keyword Strategy"], features: ["On-page SEO", "Link Building", "Local SEO", "Analytics"], price: "$869/mo" },
-    'ppc': { category: "Digital Marketing", title: "PPC Campaign Management", desc: "Targeted, data-driven ad campaigns on search and social channels for immediate lead generation.", whyChoose: "Pay-per-click advertising offers the fastest route to revenue, but unoptimized campaigns turn budgets into expensive guesswork. BIZBLOOMS creates data-driven PPC campaigns designed to maximize your return on investment. From audience targeting and keyword research to ad creation and campaign optimization, we focus on delivering high-performing ads that increase conversions.", turnaround: "3–7 days launch", portfolio: ["Google Ads", "Meta Ads"], features: ["Keyword Research", "Ad Copy", "Landing Pages", "Conversion Tracking"], price: "$779/mo" },
-    'social-media': { category: "Digital Marketing", title: "Social Media Management", desc: "Strategic content planning, graphic execution, and real-time community interaction to grow your brand.", whyChoose: "True brand loyalty is built through consistent, meaningful audience engagement, not arbitrary posting schedules. BIZBLOOMS provides creative and results-focused social media solutions designed to grow your brand online. From content planning and graphic design to audience engagement and advertising campaigns, we help businesses create a strong digital presence that delivers measurable growth.", turnaround: "5–10 days setup", portfolio: ["Instagram Growth", "LinkedIn Engagement"], features: ["Content Calendar", "Engagement", "Reporting", "Influencer Outreach"], price: "$549/mo" },
-    'email-marketing': { category: "Digital Marketing", title: "Email Marketing", desc: "Personalized, segmented campaigns crafted to build direct relationships and maximize customer retention.", whyChoose: "Email marketing consistently boasts one of the highest ROIs in the digital space. BIZBLOOMS creates strategic email marketing campaigns designed to engage your audience and drive results. From professional email design and content creation to audience segmentation and campaign optimization, we help businesses improve customer communication and maximize conversions.", turnaround: "3–7 days setup", portfolio: ["Welcome Series", "Newsletters"], features: ["Templates", "Automation", "A/B Testing", "Analytics"], price: "$299/mo" },
-    'analytics': { category: "Digital Marketing", title: "Analytics & Reporting", desc: "Comprehensive performance audits and clear metrics to power smarter, data-driven decisions.", whyChoose: "You simply cannot scale what you do not accurately measure. BIZBLOOMS provides detailed analytics and transparent reporting to help businesses measure success and optimize performance. We track important data, analyze campaign results, and deliver actionable insights that support smarter business decisions and continuous digital growth.", turnaround: "3–5 days setup", portfolio: ["Dashboard Setup", "Custom Reports"], features: ["Dashboard Setup", "Goal Tracking", "Custom Reports", "Consulting"], price: "$399/mo" },
-    'animation': { category: "Media Production", title: "Animation Services", desc: "High-quality explainer animations and promotional videos to simplify ideas and engage audiences.", whyChoose: "Complex business models or technical processes can be incredibly difficult to explain in plain text. BIZBLOOMS creates high-quality animations tailored to your brand and marketing goals. From promotional videos and motion graphics to explainer animations and social media content, we focus on delivering visually impactful animations that strengthen your brand identity and improve audience engagement.", turnaround: "7–21 days", portfolio: ["Explainer Video", "Logo Animation"], features: ["Storyboarding", "Voiceover", "SFX", "HD Export"], price: "$1049+" },
-    'motion-graphics': { category: "Media Production", title: "Motion Graphics", desc: "Dynamic layout typography and visual designs engineered to enhance brand storytelling.", whyChoose: "In modern video production, static layouts feel dated. BIZBLOOMS designs professional motion graphics tailored to your brand identity and marketing goals. From promotional videos and social media content to explainer visuals and advertisements, we create high-impact visuals that enhance engagement and strengthen your brand communication.", turnaround: "5–14 days", portfolio: ["Title Sequences", "Lower Thirds"], features: ["Kinetic Typography", "Lower Thirds", "Logo Animation", "Transitions"], price: "$359+" },
-    'commercials': { category: "Media Production", title: "Commercial Production", desc: "Compelling video production from scripting to post-production tailored for digital ads and TV.", whyChoose: "A masterful commercial has the unique power to completely transform your business image. BIZBLOOMS produces high-quality commercial content tailored to your brand message and target audience. From concept development and scripting to filming, editing, and post-production, we create compelling commercials that effectively communicate your value and strengthen your brand presence.", turnaround: "10–25 days", portfolio: ["TV Commercial", "Digital Ad"], features: ["Scriptwriting", "Filming", "Editing", "Color Grading"], price: "$2499+" },
-    'writing': { category: "Publishing & Writing", title: "Professional Writing", desc: "End-to-end research, structuring, and digital manuscript writing tailored to your brand voice.", whyChoose: "Premium web or book copy establishes your brand as the absolute authority in your niche. BIZBLOOMS provides end-to-end author book writing services tailored to your ideas and goals. From concept development and research to writing, editing, and final manuscript preparation, we transform your vision into a professionally structured book that reflects your voice.", turnaround: "4–10 weeks", portfolio: ["Blog Posts", "Articles"], features: ["Research", "Outline", "Drafting", "Revisions"], price: "$748+" },
-    'ghostwriting': { category: "Publishing & Writing", title: "Ghostwriting", desc: "Confidential writing services transforming your concepts and notes into polished, original content.", whyChoose: "You possess industry-defining insights, but finding extensive time to draft a book can be impossible. BIZBLOOMS offers confidential and professional ghostwriting services tailored to your ideas and goals. Our team transforms your concepts, notes, and vision into well-structured, engaging content that reflects your voice while ensuring quality, clarity, and originality.", turnaround: "4–12 weeks", portfolio: ["E-Books", "Articles"], features: ["NDA Protected", "Voice Matching", "Editing", "Formatting"], price: "$1299+" },
-    'editing': { category: "Publishing & Writing", title: "Editing Services", desc: "Deep grammatical refinement, structural tuning, and proofreading for pristine readability.", whyChoose: "Even the best writers benefit from an objective, professional eye. BIZBLOOMS provides professional editing services focused on clarity, consistency, and quality. We refine your content by correcting grammar, improving structure, and enhancing tone to ensure your message is polished, impactful, and aligned with your brand voice.", turnaround: "2–6 days", portfolio: ["Manuscript Editing", "Proofreading"], features: ["Grammar", "Clarity", "Consistency", "Style Guide"], price: "$199+" },
-    'formatting': { category: "Publishing & Writing", title: "Formatting", desc: "Organizing spacing, font choices, layouts, and alignments for clean digital or print presentation.", whyChoose: "Brilliant writing can be completely overshadowed by clumsy formatting. BIZBLOOMS provides professional formatting services that ensure your content is visually appealing and well-structured. We organize layouts, align styles, and standardize designs to create polished documents that reflect your brand identity and improve readability.", turnaround: "1–4 days", portfolio: ["E-Book Formatting", "Print Layout"], features: ["ePub/Mobi", "Print PDF", "Table of Contents", "Hyphenation"], price: "$139+" },
-    'cover-design': { category: "Publishing & Writing", title: "Cover Design", desc: "Bespoke digital and print cover art combining typography and imagery to maximize clicks.", whyChoose: "Audiences absolutely judge digital publications by their covers at first glance. BIZBLOOMS creates high-quality, custom cover designs tailored to your brand identity and content. We focus on modern, eye-catching visuals that communicate your message clearly and make your publication stand out in a competitive market.", turnaround: "2–6 days", portfolio: ["E-Book Covers", "Print Covers"], features: ["3D Mockup", "Typography", "Stock Images", "Source Files"], price: "$169+" },
-    'business-websites': { category: "Website Development", title: "Business Websites", desc: "Bespoke, responsive corporate websites engineered to anchor your online presence and capture leads.", whyChoose: "Your corporate website is your primary global headquarters online—it should work as hard as your best sales representative. We develop responsive, hyper-fast, bespoke business sites built on modern, secure frameworks. Every layout we deploy is intentionally optimized for intuitive user experience, clean aesthetics, and maximizing lead captures.", turnaround: "15-20 Days", portfolio: ["Corporate Site", "Portfolio"], features: ["CMS", "Mobile Optimized", "SEO Ready", "Contact Forms"], price: "$1599+" },
-    'ecommerce': { category: "Website Development", title: "E-Commerce Platforms", desc: "Robust digital storefronts with secure checkouts and streamlined inventory systems.", whyChoose: "Operating a successful digital store requires flawless security, fast page loading, and an effortless checkout experience. We build robust, scalable e-commerce systems equipped with advanced inventory logistics tracking, secure multi-currency payment gateways, and highly optimized conversion funnels built to minimize cart abandonment.", turnaround: "20-30 Days", portfolio: ["Online Store", "Dropshipping"], features: ["Product Catalog", "Payment Gateway", "Shipping Calc", "Admin Panel"], price: "$2699+" },
-    'mobile-app': { category: "Mobile Applications", title: "Mobile Application", desc: "High-performance native or cross-platform iOS and Android apps with intuitive UI/UX workflows.", whyChoose: "With mobile interactions dominating global internet traffic, a native app places your business directly into your customer's pocket. BIZBLOOMS develops high-performance mobile applications tailored to your business needs. We focus on user-friendly design, smooth functionality, strong security, and scalable architecture to ensure your app delivers a seamless experience across Android and iOS platforms.", turnaround: "15–45 days", portfolio: ["iOS Apps", "Android Apps"], features: ["UI/UX Design", "Push Notifications", "API Ready", "Store Deployment"], price: "$4999+" },
-    'crm-development': { category: "CRM Solutions", title: "CRM Development", desc: "Bespoke system architecture built to manage workflows, tracking data, and operations under one engine.", whyChoose: "Off-the-shelf software packages often force you to awkwardly reinvent your internal operational workflows. BIZBLOOMS builds custom CRM solutions tailored to your business workflow and industry needs. We focus on automation, data management, user-friendly dashboards, and scalable architecture to help you improve efficiency, strengthen customer relationships, and drive business growth.", turnaround: "15–40 days", portfolio: ["Custom CRM", "Industry CRM"], features: ["Lead Tracking", "Reports", "Automation", "Integrations"], price: "$5999+" }
-        };
+const allServices = {
+    'logo-design': {
+        category: "Branding & Design",
+        title: "Logo Design",
+        desc: "Clean, modern, and memorable logos that serve as the professional face of your business.",
+        whyChoose: "Your logo is the definitive face of your business and the foundation of your first impressions. At BizBlooms, we design clean, modern, and professional logos that match your brand identity and help your business stand out. We don't just sketch graphics; we engineer strategic visual marks rooted in market research. We craft icons that immediately communicate your company's core values, command industry authority, and remain unforgettable to your target audience.",
+        turnaround: "3–5 Business Days",
+        portfolio: ["TechNova Logo", "GreenLeaf Emblem", "FinEdge Symbol"],
+        features: ["Custom Concepts", "Vector Files", "Full Ownership", "Revision Rounds"],
+        price: "Starting at $49"
+    },
+    'brand-identity': {
+        category: "Branding & Design",
+        title: "Brand Identity",
+        desc: "Comprehensive visual systems including custom color palettes, typography, and style guidelines.",
+        whyChoose: "A premium brand identity goes far beyond a single logo—it is the entire visual and emotional ecosystem. We create strong and consistent brand identities that reflect your business values and connect with your target audience. We design comprehensive, cohesive corporate design systems, color theories, and typographic guidelines that guarantee your brand retains a striking, unified personality across all digital and print mediums.",
+        turnaround: "3–5 Business Days",
+        portfolio: ["Orionix Identity", "Leafora Visuals"],
+        features: ["Color Palette", "Typography", "Brand Guidelines", "Asset Kit"],
+        price: "Starting at $99"
+    },
+    'stationery': {
+        category: "Branding & Design",
+        title: "Stationery & Merchandising",
+        desc: "Professional communication materials and impactful merchandise to boost physical brand visibility.",
+        whyChoose: "Every physical asset your client touches should exude quality and professionalism. At BizBlooms, we create professional stationery and impactful merchandising designs that reflect your brand identity and help your business stand out across all platforms. Whether it is a premium business card or corporate gear, we ensure your real-world touchpoints leave an undeniably professional mark.",
+        turnaround: "3–5 Business Days",
+        portfolio: ["Corporate Kit", "Merchandise Set"],
+        features: ["Business Cards", "Letterhead", "Envelopes", "Mockups"],
+        price: "Starting at $49"
+    },
+    'social-media-design': {
+        category: "Branding & Design",
+        title: "Social Media Design",
+        desc: "Eye-catching, cohesive graphics tailored to maximize audience interaction across digital platforms.",
+        whyChoose: "In endlessly crowded social feeds, generic templates get scrolled past instantly. We create modern, eye-catching social media designs that strengthen your brand presence and help you connect with your audience. By balancing modern aesthetics with optimized layout hierarchies, we help your channels capture attention, drive higher engagement, and convert casual scrollers into loyal advocates.",
+        turnaround: "3–5 Business Days",
+        portfolio: ["Instagram Templates", "Facebook Covers"],
+        features: ["Post Templates", "Story Designs", "Ad Creatives", "Carousels"],
+        price: "Starting at $19"
+    },
+    'packaging-design': {
+        category: "Branding & Design",
+        title: "Packaging Design",
+        desc: "Creative structural and graphic packaging built to stand out on the shelf and influence buyers.",
+        whyChoose: "Product packaging is the ultimate unboxing experience and the silent salesperson on the shelf. We design creative and professional packaging that reflects your brand and helps your product stand out on the shelf. We combine structural ergonomics with stunning graphic design to build packaging that demands attention, protects your product, and perfectly communicates premium value.",
+        turnaround: "3–5 Business Days",
+        portfolio: ["Product Boxes", "Eco Packaging"],
+        features: ["3D Mockups", "Die-cut Templates", "Eco-friendly", "Retail Ready"],
+        price: "Starting at $79"
+    },
+    'seo': {
+        category: "Digital Marketing",
+        title: "SEO Optimization",
+        desc: "Result-driven keyword and technical optimization to elevate search rankings and organic growth.",
+        whyChoose: "Over 90% of all online experiences begin with a search engine—if you aren't on page one, you are practically invisible. BIZBLOOMS delivers result-driven SEO strategies tailored to your business goals. From keyword optimization and technical SEO to content strategy and performance tracking, we focus on improving your online presence, attracting the right audience, and helping your business grow consistently.",
+        turnaround: "7–14 days setup",
+        portfolio: ["Rank Improvement", "Keyword Strategy"],
+        features: ["On-page SEO", "Link Building", "Local SEO", "Analytics"],
+        price: "Starting at $199/mo"
+    },
+    'ppc': {
+        category: "Digital Marketing",
+        title: "PPC Campaign Management",
+        desc: "Targeted, data-driven ad campaigns on search and social channels for immediate lead generation.",
+        whyChoose: "Pay-per-click advertising offers the fastest route to revenue, but unoptimized campaigns turn budgets into expensive guesswork. BIZBLOOMS creates data-driven PPC campaigns designed to maximize your return on investment. From audience targeting and keyword research to ad creation and campaign optimization, we focus on delivering high-performing ads that increase conversions.",
+        turnaround: "3–7 days launch",
+        portfolio: ["Google Ads", "Meta Ads"],
+        features: ["Keyword Research", "Ad Copy", "Landing Pages", "Conversion Tracking"],
+        price: "Starting at $149/mo"
+    },
+    'social-media': {
+        category: "Digital Marketing",
+        title: "Social Media Management",
+        desc: "Strategic content planning, graphic execution, and real-time community interaction to grow your brand.",
+        whyChoose: "True brand loyalty is built through consistent, meaningful audience engagement, not arbitrary posting schedules. BIZBLOOMS provides creative and results-focused social media solutions designed to grow your brand online. From content planning and graphic design to audience engagement and advertising campaigns, we help businesses create a strong digital presence that delivers measurable growth.",
+        turnaround: "5–10 days setup",
+        portfolio: ["Instagram Growth", "LinkedIn Engagement"],
+        features: ["Content Calendar", "Engagement", "Reporting", "Influencer Outreach"],
+        price: "Starting at $149/mo"
+    },
+    'email-marketing': {
+        category: "Digital Marketing",
+        title: "Email Marketing",
+        desc: "Personalized, segmented campaigns crafted to build direct relationships and maximize customer retention.",
+        whyChoose: "Email marketing consistently boasts one of the highest ROIs in the digital space. BIZBLOOMS creates strategic email marketing campaigns designed to engage your audience and drive results. From professional email design and content creation to audience segmentation and campaign optimization, we help businesses improve customer communication and maximize conversions.",
+        turnaround: "3–7 days setup",
+        portfolio: ["Welcome Series", "Newsletters"],
+        features: ["Templates", "Automation", "A/B Testing", "Analytics"],
+        price: "Starting at $99/mo"
+    },
+    'analytics': {
+        category: "Digital Marketing",
+        title: "Analytics & Reporting",
+        desc: "Comprehensive performance audits and clear metrics to power smarter, data-driven decisions.",
+        whyChoose: "You simply cannot scale what you do not accurately measure. BIZBLOOMS provides detailed analytics and transparent reporting to help businesses measure success and optimize performance. We track important data, analyze campaign results, and deliver actionable insights that support smarter business decisions and continuous digital growth.",
+        turnaround: "3–5 days setup",
+        portfolio: ["Dashboard Setup", "Custom Reports"],
+        features: ["Dashboard Setup", "Goal Tracking", "Custom Reports", "Consulting"],
+        price: "Starting at $39/mo"
+    },
+    'animation': {
+        category: "Media Production",
+        title: "Animation Services",
+        desc: "High-quality explainer animations and promotional videos to simplify ideas and engage audiences.",
+        whyChoose: "Complex business models or technical processes can be incredibly difficult to explain in plain text. BIZBLOOMS creates high-quality animations tailored to your brand and marketing goals. From promotional videos and motion graphics to explainer animations and social media content, we focus on delivering visually impactful animations that strengthen your brand identity and improve audience engagement.",
+        turnaround: "7–21 days",
+        portfolio: ["Explainer Video", "Logo Animation"],
+        features: ["Storyboarding", "Voiceover", "SFX", "HD Export"],
+        price: "Starting at $249"
+    },
+    'motion-graphics': {
+        category: "Media Production",
+        title: "Motion Graphics",
+        desc: "Dynamic layout typography and visual designs engineered to enhance brand storytelling.",
+        whyChoose: "In modern video production, static layouts feel dated. BIZBLOOMS designs professional motion graphics tailored to your brand identity and marketing goals. From promotional videos and social media content to explainer visuals and advertisements, we create high-impact visuals that enhance engagement and strengthen your brand communication.",
+        turnaround: "5–14 days",
+        portfolio: ["Title Sequences", "Lower Thirds"],
+        features: ["Kinetic Typography", "Lower Thirds", "Logo Animation", "Transitions"],
+        price: "Starting at $79"
+    },
+    'commercials': {
+        category: "Media Production",
+        title: "Commercial Production",
+        desc: "Compelling video production from scripting to post-production tailored for digital ads and TV.",
+        whyChoose: "A masterful commercial has the unique power to completely transform your business image. BIZBLOOMS produces high-quality commercial content tailored to your brand message and target audience. From concept development and scripting to filming, editing, and post-production, we create compelling commercials that effectively communicate your value and strengthen your brand presence.",
+        turnaround: "10–25 days",
+        portfolio: ["TV Commercial", "Digital Ad"],
+        features: ["Scriptwriting", "Filming", "Editing", "Color Grading"],
+        price: "Starting at $199"
+    },
+    'writing': {
+        category: "Publishing & Writing",
+        title: "Professional Writing",
+        desc: "End-to-end research, structuring, and digital manuscript writing tailored to your brand voice.",
+        whyChoose: "Premium web or book copy establishes your brand as the absolute authority in your niche. BIZBLOOMS provides end-to-end author book writing services tailored to your ideas and goals. From concept development and research to writing, editing, and final manuscript preparation, we transform your vision into a professionally structured book that reflects your voice.",
+        turnaround: "4–10 weeks",
+        portfolio: ["Blog Posts", "Articles"],
+        features: ["Research", "Outline", "Drafting", "Revisions"],
+        price: "Starting at $299"
+    },
+    'ghostwriting': {
+        category: "Publishing & Writing",
+        title: "Ghostwriting",
+        desc: "Confidential writing services transforming your concepts and notes into polished, original content.",
+        whyChoose: "You possess industry-defining insights, but finding extensive time to draft a book can be impossible. BIZBLOOMS offers confidential and professional ghostwriting services tailored to your ideas and goals. Our team transforms your concepts, notes, and vision into well-structured, engaging content that reflects your voice while ensuring quality, clarity, and originality.",
+        turnaround: "4–12 weeks",
+        portfolio: ["E-Books", "Articles"],
+        features: ["NDA Protected", "Voice Matching", "Editing", "Formatting"],
+        price: "Starting at $299"
+    },
+    'editing': {
+        category: "Publishing & Writing",
+        title: "Editing Services",
+        desc: "Deep grammatical refinement, structural tuning, and proofreading for pristine readability.",
+        whyChoose: "Even the best writers benefit from an objective, professional eye. BIZBLOOMS provides professional editing services focused on clarity, consistency, and quality. We refine your content by correcting grammar, improving structure, and enhancing tone to ensure your message is polished, impactful, and aligned with your brand voice.",
+        turnaround: "2–6 days",
+        portfolio: ["Manuscript Editing", "Proofreading"],
+        features: ["Grammar", "Clarity", "Consistency", "Style Guide"],
+        price: "Starting at $25/1,000 words"
+    },
+    'formatting': {
+        category: "Publishing & Writing",
+        title: "Formatting",
+        desc: "Organizing spacing, font choices, layouts, and alignments for clean digital or print presentation.",
+        whyChoose: "Brilliant writing can be completely overshadowed by clumsy formatting. BIZBLOOMS provides professional formatting services that ensure your content is visually appealing and well-structured. We organize layouts, align styles, and standardize designs to create polished documents that reflect your brand identity and improve readability.",
+        turnaround: "1–4 days",
+        portfolio: ["E-Book Formatting", "Print Layout"],
+        features: ["ePub/Mobi", "Print PDF", "Table of Contents", "Hyphenation"],
+        price: "Starting at $39"
+    },
+    'cover-design': {
+        category: "Publishing & Writing",
+        title: "Cover Design",
+        desc: "Bespoke digital and print cover art combining typography and imagery to maximize clicks.",
+        whyChoose: "Audiences absolutely judge digital publications by their covers at first glance. BIZBLOOMS creates high-quality, custom cover designs tailored to your brand identity and content. We focus on modern, eye-catching visuals that communicate your message clearly and make your publication stand out in a competitive market.",
+        turnaround: "2–6 days",
+        portfolio: ["E-Book Covers", "Print Covers"],
+        features: ["3D Mockup", "Typography", "Stock Images", "Source Files"],
+        price: "Starting at $49"
+    },
+    'business-websites': {
+        category: "Website Development",
+        title: "Business Websites",
+        desc: "Bespoke, responsive corporate websites engineered to anchor your online presence and capture leads.",
+        whyChoose: "Your corporate website is your primary global headquarters online—it should work as hard as your best sales representative. We develop responsive, hyper-fast, bespoke business sites built on modern, secure frameworks. Every layout we deploy is intentionally optimized for intuitive user experience, clean aesthetics, and maximizing lead captures.",
+        turnaround: "15–20 Days",
+        portfolio: ["Corporate Site", "Portfolio"],
+        features: ["CMS", "Mobile Optimized", "SEO Ready", "Contact Forms"],
+        price: "Starting at $699"
+    },
+    'ecommerce': {
+        category: "Website Development",
+        title: "E-Commerce Platforms",
+        desc: "Robust digital storefronts with secure checkouts and streamlined inventory systems.",
+        whyChoose: "Operating a successful digital store requires flawless security, fast page loading, and an effortless checkout experience. We build robust, scalable e-commerce systems equipped with advanced inventory logistics tracking, secure multi-currency payment gateways, and highly optimized conversion funnels built to minimize cart abandonment.",
+        turnaround: "20–30 Days",
+        portfolio: ["Online Store", "Dropshipping"],
+        features: ["Product Catalog", "Payment Gateway", "Shipping Calc", "Admin Panel"],
+        price: "Starting at $899"
+    },
+    'mobile-app': {
+        category: "Mobile Applications",
+        title: "Mobile Application",
+        desc: "High-performance native or cross-platform iOS and Android apps with intuitive UI/UX workflows.",
+        whyChoose: "With mobile interactions dominating global internet traffic, a native app places your business directly into your customer's pocket. BIZBLOOMS develops high-performance mobile applications tailored to your business needs. We focus on user-friendly design, smooth functionality, strong security, and scalable architecture to ensure your app delivers a seamless experience across Android and iOS platforms.",
+        turnaround: "15–45 days",
+        portfolio: ["iOS Apps", "Android Apps"],
+        features: ["UI/UX Design", "Push Notifications", "API Ready", "Store Deployment"],
+        price: "Starting at $1,499"
+    },
+    'crm-development': {
+        category: "CRM Solutions",
+        title: "CRM Development",
+        desc: "Bespoke system architecture built to manage workflows, tracking data, and operations under one engine.",
+        whyChoose: "Off-the-shelf software packages often force you to awkwardly reinvent your internal operational workflows. BIZBLOOMS builds custom CRM solutions tailored to your business workflow and industry needs. We focus on automation, data management, user-friendly dashboards, and scalable architecture to help you improve efficiency, strengthen customer relationships, and drive business growth.",
+        turnaround: "15–40 days",
+        portfolio: ["Custom CRM", "Industry CRM"],
+        features: ["Lead Tracking", "Reports", "Automation", "Integrations"],
+        price: "Starting at $999"
+    }
+};
 
-        // Add other required service stubs (to avoid missing references)
-        const additionalServices = ['crm-implementation', 'lead-management', 'app-maintenance', 'app-deployment', 'cloud-hosting', 'domain-management', 'security-ssl', 'maintenance-support', 'api-integration', 'custom-development', 'landing-pages', 'website-redesign', 'maintenance'];
-        additionalServices.forEach(svc => {
-            if(!allServices[svc]) allServices[svc] = { category: "Enterprise Solutions", title: svc.replace('-',' ').replace(/\b\w/g, l => l.toUpperCase()), desc: "Premium corporate-grade solution tailored to your business needs.", whyChoose: "BizBlooms delivers unmatched quality and strategic insight for complex business challenges.", turnaround: "Varies by scope", features: ["Consultation", "Custom Strategy", "Implementation", "Support"], price: "Contact for pricing" };
-        });
-        
-        const servicePagesContainer = document.getElementById('service-pages-container');
-        for (const [id, data] of Object.entries(allServices)) {
-            const pageDiv = document.createElement('div');
-            pageDiv.id = `page-${id}`;
-            pageDiv.className = 'page';
-            pageDiv.innerHTML = generateModernServiceHTML(id, data);
-            servicePagesContainer.appendChild(pageDiv);
-        }
-        
+// Add other required service stubs (to avoid missing references)
+const additionalServices = ['crm-implementation', 'lead-management', 'app-maintenance', 'app-deployment', 'cloud-hosting', 'domain-management', 'security-ssl', 'maintenance-support', 'api-integration', 'custom-development', 'landing-pages', 'website-redesign', 'maintenance'];
+
+// Prices pulled from the pricing PDF where available; others remain "Contact for pricing"
+const additionalServicePrices = {
+    'crm-implementation': "Starting at $199",
+    'lead-management': "Starting at $99/mo",
+    'app-maintenance': "Starting at $49/mo",
+    'app-deployment': "Starting at $99/platform",
+    'custom-development': "Starting at $999",
+    'landing-pages': "Starting at $99",
+    'website-redesign': "Starting at $149",
+    'maintenance': "Starting at $29/mo"
+};
+
+additionalServices.forEach(svc => {
+    if (!allServices[svc]) {
+        allServices[svc] = {
+            category: "Enterprise Solutions",
+            title: svc.replace(/-/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
+            desc: "Premium corporate-grade solution tailored to your business needs.",
+            whyChoose: "BizBlooms delivers unmatched quality and strategic insight for complex business challenges.",
+            turnaround: "Varies by scope",
+            features: ["Consultation", "Custom Strategy", "Implementation", "Support"],
+            price: additionalServicePrices[svc] || "Contact for pricing"
+        };
+    }
+});
+
+const servicePagesContainer = document.getElementById('service-pages-container');
+for (const [id, data] of Object.entries(allServices)) {
+    const pageDiv = document.createElement('div');
+    pageDiv.id = `page-${id}`;
+    pageDiv.className = 'page';
+    pageDiv.innerHTML = generateModernServiceHTML(id, data);
+    servicePagesContainer.appendChild(pageDiv);
+}        
         // Create contact page if missing
 // Create contact page – redesigned corporate email form (no inline script)
 if(!document.getElementById('page-contact')) {

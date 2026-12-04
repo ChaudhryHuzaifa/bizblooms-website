@@ -649,13 +649,50 @@
     <!-- PAGE: HOME -->
     <div id="page-home" class="page active">
         <!-- HERO SECTION -->
-<section class="relative w-full overflow-hidden bg-[#1a1a1a]">
-    <img 
-        src="hero-background.jpg" 
-        alt="BizBlooms Hero" 
-        class="w-full h-auto min-h-[50vh] md:min-h-[80vh] object-cover block" 
-        onerror="this.onerror=null; this.src='https://placehold.co/1920x800/1a1a1a/FACC15?text=Hero+Image';"
-    >
+<section class="relative w-full bg-[#1a1a1a] min-h-[85vh] lg:min-h-[calc(100vh-96px)] flex items-center overflow-hidden">
+    
+    <!-- VIDEO BACKGROUND -->
+    <div class="absolute inset-0 w-full h-full z-0 pointer-events-none">
+        <video 
+            autoplay 
+            loop 
+            muted 
+            playsinline 
+            preload="auto"
+            class="w-full h-full object-cover object-right opacity-30 sm:opacity-50 lg:opacity-100 transition-opacity duration-300">
+            <source src="hero.mp4" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- GRADIENT OVERLAY -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#1a1a1a] via-[#1a1a1a]/90 sm:via-[#1a1a1a]/70 lg:via-[#1a1a1a]/40 to-transparent z-10 pointer-events-none"></div>
+    
+    <!-- TEXT CONTENT -->
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 py-16 lg:py-24 w-full">
+        <div class="w-full lg:w-1/2 space-y-6 text-left flex flex-col items-start">
+            
+            <!-- BIGGER LOGO ALIGNED WITH TEXT -->
+            <img src="logo1.png" alt="BizBlooms Logo" class="h-20 sm:h-28 md:h-32 w-auto object-contain object-left block -ml-1 sm:-ml-2 md:-ml-8 mb-1">
+
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.1] text-white uppercase">POWERING YOUR<br><span class="text-[#FACC15]">DIGITAL</span></h1>
+            <div class="space-y-1">
+                <p class="text-xl sm:text-2xl md:text-3xl font-bold text-white/90 tracking-tight">SOLUTIONS FOR</p>
+                <p class="text-2xl sm:text-3xl md:text-4xl font-black text-[#FACC15] tracking-tight">DIGITAL GROWTH</p>
+                <p class="text-sm text-zinc-400 font-medium tracking-wide flex items-center gap-2">
+                    <span class="w-2 h-2 bg-[#FACC15] rounded-full"></span> MODERN BUSINESS
+                </p>
+            </div>
+            <p class="text-zinc-300 text-sm sm:text-base max-w-lg leading-relaxed">We are a full-service digital solutions company helping businesses build their brand, reach more customers, and grow online.</p>
+            <div class="flex flex-wrap items-center gap-4 pt-4">
+                <button onclick="setTimeout(() => document.getElementById('what-we-do').scrollIntoView({behavior:'smooth'}), 100)" class="bg-[#FACC15] text-black font-bold uppercase tracking-wider text-xs sm:text-sm px-6 sm:px-8 py-3 sm:py-4 rounded-full hover:bg-yellow-400 transition-colors flex items-center gap-2 group cursor-pointer shadow-lg shadow-yellow-500/20">
+                    Get a Free Consultation <span class="group-hover:translate-x-1 transition-transform">→</span>
+                </button>
+            </div>
+            <p class="text-zinc-500 text-xs font-medium pt-4 flex items-center gap-2">
+                <span class="inline-block w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>Trusted by businesses worldwide
+            </p>
+        </div>
+    </div>
 </section>
         <!-- INTRODUCTION SECTION -->
         <section id="introduction" class="bg-white text-zinc-900 py-20 border-b border-zinc-100">

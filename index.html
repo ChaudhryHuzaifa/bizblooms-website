@@ -16,21 +16,53 @@
     
     <style>
     /* =========================================================
-       1. GLOBAL & BASE STYLES
+       1. GLOBAL & BASE STYLES (Hard stop for horizontal scrolling)
        ========================================================= */
-    body { 
+    html, body { 
         font-family: 'Inter', sans-serif; 
+        overflow-x: hidden !important; /* Prevents ANY horizontal scroll globally */
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
+    
     .custom-scrollbar::-webkit-scrollbar { width: 4px; }
     .custom-scrollbar::-webkit-scrollbar-track { background: #1a1a1a; }
     .custom-scrollbar::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 2px; }
 
     /* =========================================================
-       2. PERFECT MOBILE MENU LOGIC
+       2. PERFECT MOBILE MENU (Restored Scroll, Fixed Button Width)
        ========================================================= */
     #mobile-menu {
         transform: translateX(100%);
+        z-index: 99999 !important;
+        width: 100% !important; /* Changed from 100vw to avoid scrollbar width issues */
+        max-width: 100% !important;
+        right: 0 !important;
+        left: auto !important;
+        position: fixed !important;
+        top: 0 !important;
+        height: 100vh !important;
+        background-color: #0A0A0A !important;
+        overflow-y: auto !important; 
+        overflow-x: hidden !important; 
+        display: flex !important;
+        flex-direction: column !important;
     }
+    
+    /* Forces padding to be included in width calculations */
+    #mobile-menu, #mobile-menu * {
+        box-sizing: border-box !important;
+    }
+
+    @media (min-width: 640px) {
+        #mobile-menu {
+            width: 450px !important;
+            max-width: 450px !important;
+        }
+    }
+
     #menu-toggle:checked ~ #mobile-menu {
         transform: translateX(0);
     }
@@ -38,15 +70,110 @@
         opacity: 1; 
         pointer-events: auto; 
     }
+    #menu-overlay {
+        z-index: 99998 !important;
+    }
+
+    /* --- Navigation Container --- */
+    #mobile-menu nav {
+        flex: 1 !important; 
+        display: flex !important;
+        flex-direction: column !important;
+        padding-left: 1.5rem !important; 
+        padding-right: 2rem !important; /* Increased right padding for safety */
+        width: 100% !important;
+        overflow-x: hidden !important;
+    }
+
+    #mobile-menu details {
+        width: 100% !important;
+        display: block !important;
+    }
+
+    /* Top-level links & Accordion Headers */
+    #mobile-menu > nav > a,
+    #mobile-menu summary {
+        display: flex !important;
+        justify-content: space-between !important; 
+        text-align: left !important;
+        width: 100% !important;
+        padding-top: 1rem !important; 
+        padding-bottom: 1rem !important;
+    }
+
+    #mobile-menu summary span {
+        text-align: left !important;
+        margin-right: auto !important;
+    }
+
+    /* Sub-menu items */
+    #mobile-menu .pl-5 {
+        padding-left: 1rem !important; 
+        padding-right: 0 !important;
+        padding-bottom: 0.75rem !important; 
+        width: 100% !important;
+    }
+
+    #mobile-menu .pl-5 a {
+        text-align: left !important; 
+        width: 100% !important;
+        display: block !important;
+        padding-top: 0.25rem !important;
+        padding-bottom: 0.25rem !important;
+    }
+
+    /* --- CONTACT US BUTTON FIX --- */
+    #mobile-menu .mt-8 {
+        display: flex !important;
+        justify-content: flex-start !important; 
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 2rem !important; 
+        padding-top: 1rem !important; 
+    }
+    
+    /* Target the button link specifically to stop overflow */
+    #mobile-menu .mt-8 a {
+        display: flex !important;
+        flex-direction: row !important;
+        justify-content: space-between !important; 
+        align-items: center !important;
+        width: 100% !important;
+        max-width: 95% !important; /* Shrinks the button slightly to ensure it never touches the edge */
+        margin: 0 !important;
+    }
+
+    /* Restore Logo Header and Footer spacing */
+    #mobile-menu > div:first-child {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1rem !important;
+    }
+    #mobile-menu > div:last-child {
+        padding-top: 1rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
 
     /* =========================================================
-       3. HEADER & NAVIGATION (Black, See-through, Left Logo)
+       3. HEADER & NAVIGATION (Fixing the blur bug)
        ========================================================= */
     .white-header,
     header {
         background: rgba(10, 10, 10, 0.72) !important;
-        backdrop-filter: blur(10px) !important;
         border-bottom: 1px solid rgba(250, 204, 21, 0.18) !important;
+        position: sticky;
+        top: 0;
+        z-index: 50;
+    }
+
+    .white-header::before,
+    header::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        backdrop-filter: blur(10px);
+        z-index: -1;
+        pointer-events: none;
     }
 
     .white-header a,
@@ -64,27 +191,57 @@
         color: #fde047 !important;
     }
 
-    /* Push logo to the left without breaking mobile view */
-    .white-header > div > a:first-child,
-    header > div > a:first-child {
-        margin-right: auto !important; 
-        margin-left: 0 !important; 
-        padding-left: 0 !important;
+    /* =========================================================
+       4. LOGO ALIGNMENT (Mobile Center, Desktop Left)
+       ========================================================= */
+    @media (max-width: 1279px) {
+        header > div {
+            display: flex !important;
+            justify-content: space-between !important;
+            position: relative !important;
+            width: 100% !important;
+        }
+        
+        header > div > a:first-child {
+            position: absolute !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            margin: 0 !important;
+        }
+        
+        header > div > label[for="menu-toggle"] {
+            margin-left: auto !important;
+            position: relative;
+            z-index: 50;
+        }
     }
 
-    /* Logo Size */
+    @media (min-width: 1280px) {
+        header > div > a:first-child {
+            margin-right: auto !important; 
+            margin-left: 0 !important; 
+            padding-left: 0 !important;
+        }
+        header nav {
+            margin-left: auto !important;
+        }
+    }
+
+    /* =========================================================
+       5. LOGO SIZE
+       ========================================================= */
     .logo-large,
     .logo-large img,
     header a:first-child img,
     .white-header a:first-child img {
-        height: 2rem !important;
+        height: 2.5rem !important; 
         width: auto !important;
         max-width: none !important;
         max-height: none !important;
         object-fit: contain !important;
     }
     
-    @media (min-width: 1024px) {
+    @media (min-width: 1280px) {
         .logo-large,
         .logo-large img,
         header a:first-child img,
@@ -100,7 +257,14 @@
         background-color: transparent !important;
         padding: 0 !important;
         color: #FACC15 !important;
-        transform: none !important;
+    }
+    
+    @media (max-width: 1279px) {
+        .white-header > div > a:first-child:hover,
+        header > div > a:first-child:hover,
+        a[onclick*="showPage('home')"]:hover {
+            transform: translateX(-50%) !important;
+        }
     }
     
     .white-header > div > a:first-child img,
@@ -109,7 +273,7 @@
     }
 
     /* =========================================================
-       4. SERVICES DROPDOWN (Flicker-free)
+       6. SERVICES DROPDOWN (Desktop Flicker-free)
        ========================================================= */
     .services-trigger {
         position: relative;
@@ -178,167 +342,7 @@
         background-color: #FACC15 !important;
         color: #000000 !important;
     }
-/* =========================================================
-   1. Force Logo Size & Left Alignment
-   ========================================================= */
-/* --- Logo Size Adjustment --- */
-.logo-large,
-.logo-large img,
-header a:first-child img,
-.white-header a:first-child img {
-    height: 2rem !important;      /* 32px - Mobile size */
-    width: auto !important;
-    max-width: none !important;
-    max-height: none !important;
-    object-fit: contain !important;
-}
-
-@media (min-width: 1024px) {
-    .logo-large,
-    .logo-large img,
-    header a:first-child img,
-    .white-header a:first-child img {
-        height: 2.75rem !important;  /* 44px - Desktop size */
-    }
-}
-
-/* Push the logo to the far left */
-.white-header > div > a:first-child,
-header > div > a:first-child {
-    margin-right: auto !important;   /* Pushes everything else to the right */
-    margin-left: 0 !important;       /* Sticks to the left edge */
-    padding-left: 0 !important;
-    padding-right: 0 !important;
-    display: flex !important;
-    align-items: center !important;
-    flex-shrink: 0 !important;       /* Prevents the logo from getting squished */
-}
-
-.white-header > div > a:first-child,
-header > div > a:first-child {
-    margin-right: auto;
-    padding-left: 0 !important;
-}
-
-.white-header > div > a:first-child:hover,
-header > div > a:first-child:hover,
-a[onclick*="showPage('home')"]:hover {
-    background-color: transparent !important;
-    padding: 0 !important;
-    color: #FACC15 !important;
-    transform: none !important;
-}
-
-.white-header > div > a:first-child img,
-header > div > a:first-child img {
-    pointer-events: none;
-}
-        @media (min-width: 1024px) {
-            .logo-large {
-                height: 4.5rem !important;
-            }
-        }
-
-        /* Footer styles */
-        .footer-text-large {
-            font-size: 0.8rem !important;
-            line-height: 1.5 !important;
-        }
-        .footer-links-large {
-            font-size: 0.7rem !important;
-            font-weight: 600 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.05em !important;
-        }
-        .footer-links-large a {
-            font-size: 0.7rem !important;
-            font-weight: 600 !important;
-        }
-        .copyright-large {
-            font-size: 0.7rem !important;
-            font-weight: 500 !important;
-            text-transform: uppercase !important;
-            letter-spacing: 0.05em !important;
-        }
-
-        /* Introduction cards - black background, yellow text, hover effect */
-        .intro-card {
-            background-color: #1a1a1a !important;
-            border: 1px solid #2a2a2a !important;
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-        .intro-card h4 {
-            color: #FACC15 !important;
-        }
-        .intro-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2);
-            border-color: #FACC15 !important;
-        }
-
-        /* Content page styles */
-        .content-page {
-            max-width: 900px;
-            margin: 0 auto;
-            padding: 60px 32px;
-        }
-        .content-page h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 1.5rem;
-            color: #111827;
-        }
-        .content-page h2 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-top: 2rem;
-            margin-bottom: 1rem;
-            color: #1f2937;
-        }
-        .content-page h3 {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-top: 1.5rem;
-            margin-bottom: 0.75rem;
-            color: #374151;
-        }
-        .content-page p {
-            color: #4b5563;
-            line-height: 1.6;
-            margin-bottom: 1rem;
-        }
-        .content-page ul, .content-page ol {
-            margin: 1rem 0;
-            padding-left: 1.5rem;
-            color: #4b5563;
-        }
-        .content-page li {
-            margin-bottom: 0.5rem;
-        }
-        .content-page table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 1.5rem 0;
-        }
-        .content-page th, .content-page td {
-            border: 1px solid #e5e7eb;
-            padding: 12px;
-            text-align: left;
-        }
-        .content-page th {
-            background-color: #f9fafb;
-            font-weight: 600;
-        }
-        .price-list-table {
-            font-size: 0.875rem;
-        }
-        .price-list-table td:last-child {
-            font-weight: 600;
-            color: #FACC15;
-        }
-
-        /* NEW: Modern Corporate Service Page Styles */
+/* NEW: Modern Corporate Service Page Styles */
         .service-gradient-bg {
             background: linear-gradient(135deg, #0A0A0A 0%, #1A1A1A 100%);
             position: relative;
@@ -421,89 +425,29 @@ header > div > a:first-child img {
             font-size: 0.85rem;
             display: inline-block;
         }
-/* Force Chatwoot to be fully interactive */
-.chatwoot-widget-iframe,
-.chatwoot--iframe-wrapper,
-.chatwoot--frame,
-#chatwoot-widget-iframe,
-.chatwoot-widget-iframe iframe,
-.chatwoot--frame iframe {
-    pointer-events: auto !important;
-    z-index: 999999 !important;
-}
+    /* =========================================================
+       7. UTILITIES, FOOTER, CHATWOOT & PAGE ROUTING
+       ========================================================= */
+    .page { display: none; }
+    .page.active { display: block; }
 
-/* Ensure the input and textarea inside the iframe are clickable */
-.chatwoot-widget-iframe input,
-.chatwoot-widget-iframe textarea,
-.chatwoot-widget-iframe [contenteditable] {
-    pointer-events: auto !important;
-}
+    .footer-text-large { font-size: 0.8rem !important; line-height: 1.5 !important; }
+    .footer-links-large { font-size: 0.7rem !important; font-weight: 600 !important; text-transform: uppercase !important; letter-spacing: 0.05em !important; }
+    .footer-links-large a { font-size: 0.7rem !important; font-weight: 600 !important; }
+    .copyright-large { font-size: 0.7rem !important; font-weight: 500 !important; text-transform: uppercase !important; letter-spacing: 0.05em !important; }
 
-/* If the widget is inside a div with class 'chatwoot--widget', also override */
-.chatwoot--widget {
-    pointer-events: auto !important;
-}
+    .intro-card { background-color: #1a1a1a !important; border: 1px solid #2a2a2a !important; transition: all 0.3s ease; cursor: default; }
+    .intro-card h4 { color: #FACC15 !important; }
+    .intro-card:hover { transform: translateY(-4px); box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.2); border-color: #FACC15 !important; }
 
-/* =========================================================
-   PAGE ROUTING
-   Every .page hidden by default; only the .active one shows.
-   showPage('…') in JS toggles the .active class on the
-   matching <div id="page-…"> element.
-   ========================================================= */
-.page {
-    display: none;
-}
-
-.page.active {
-    display: block;
-}
-
-/* =========================================================
-   FORCE LOGO TO FAR LEFT
-   ========================================================= */
-
-/* 1. Force the header and its inner container to align left */
-header, 
-.white-header,
-header > div,
-.white-header > div {
-    justify-content: flex-start !important;
-    max-width: 100% !important; /* Overrides Tailwind's max-w-7xl center constraints */
-    margin-left: 0 !important;
-    width: 100% !important;
-}
-
-/* 2. Push the logo flush to the left (with a tiny bit of breathing room) */
-header > a:first-child,
-header > div > a:first-child,
-.white-header > a:first-child,
-.white-header > div > a:first-child {
-    margin-left: 1.5rem !important; /* Change to 0 for absolute edge, or 1.5rem for a small gap */
-    margin-right: auto !important;  /* This pushes the nav links to the right */
-    padding-left: 0 !important;
-}
-
-/* 3. Ensure the navigation stays on the right */
-header nav,
-.white-header nav {
-    margin-left: auto !important;
-}
-
-/* 4. Keep the header using flexbox */
-header, 
-.white-header {
-    display: flex !important;
-    align-items: center !important;
-}
-/* Hide any floating WhatsApp buttons so they don't flash before Chatwoot loads */
-a[href*="wa.me"][style*="position: fixed"],
-a[href*="wa.me"][class*="fixed"],
-a[href*="wa.me"][class*="floating"],
-div[class*="whatsapp"],
-a[class*="whatsapp"] {
-    display: none !important;
-}
-    </style>
+    /* Chatwoot Fixes */
+    .chatwoot-widget-iframe, .chatwoot--iframe-wrapper, .chatwoot--frame, #chatwoot-widget-iframe, .chatwoot-widget-iframe iframe, .chatwoot--frame iframe { pointer-events: auto !important; z-index: 999999 !important; }
+    .chatwoot-widget-iframe input, .chatwoot-widget-iframe textarea, .chatwoot-widget-iframe [contenteditable] { pointer-events: auto !important; }
+    .chatwoot--widget { pointer-events: auto !important; }
+    
+    /* Hide floating WhatsApp button flash */
+    a[href*="wa.me"][style*="position: fixed"], a[href*="wa.me"][class*="fixed"], a[href*="wa.me"][class*="floating"], div[class*="whatsapp"], a[class*="whatsapp"] { display: none !important; }
+</style>
 </head>
 <body class="bg-[#1a1a1a] text-zinc-800 antialiased overflow-x-hidden selection:bg-[#FACC15] selection:text-black">
 
